@@ -91,45 +91,43 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
-    <div
-      ref="cardEl"
-      class="lookup-card"
-      :class="{ sheet }"
-      :style="position"
-      role="dialog"
-      :aria-label="`Dictionary: ${term}`"
-      tabindex="-1"
-    >
-      <div class="lookup-head">
-        <p class="aside-title">Dictionary</p>
-        <button type="button" class="lookup-close" aria-label="Close" @click="emit('close')">×</button>
-      </div>
-      <div class="lookup-body" aria-live="polite">
-        <p v-if="failed" class="lookup-note">
-          Wiktionary could not be reached.
-          <button type="button" class="lookup-retry" @click="load">Try again</button>
-        </p>
-        <p v-else-if="!result" class="lookup-note">Looking up “{{ term }}”…</p>
-        <template v-else-if="result.kind === 'entry'">
-          <section v-for="entry in [result.entry, result.lemma].filter((e) => e !== null)" :key="entry.word" class="lookup-entry">
-            <h3 class="lookup-title">{{ entry.word }}</h3>
-            <template v-for="g in entry.groups" :key="g.partOfSpeech">
-              <p class="lookup-pos">{{ g.partOfSpeech }}</p>
-              <ol class="lookup-senses">
-                <li v-for="(sense, i) in g.senses" :key="i">{{ sense }}</li>
-              </ol>
-            </template>
-          </section>
-        </template>
-        <p v-else class="lookup-note">“{{ term }}” is not in the dictionary.</p>
-      </div>
-      <div class="lookup-links">
-        <a v-if="result" :href="result.kind === 'entry' ? result.entry.url : result.url" target="_blank" rel="noopener noreferrer">
-          {{ result.kind === 'entry' ? 'Open in Wiktionary' : 'Search Wiktionary' }}
-        </a>
-        <a v-else-if="failed" :href="searchPageUrl(term)" target="_blank" rel="noopener noreferrer">Search Wiktionary</a>
-      </div>
+  <div
+    ref="cardEl"
+    class="lookup-card"
+    :class="{ sheet }"
+    :style="position"
+    role="dialog"
+    :aria-label="`Dictionary: ${term}`"
+    tabindex="-1"
+  >
+    <div class="lookup-head">
+      <p class="aside-title">Dictionary</p>
+      <button type="button" class="lookup-close" aria-label="Close" @click="emit('close')">×</button>
     </div>
-  </Teleport>
+    <div class="lookup-body" aria-live="polite">
+      <p v-if="failed" class="lookup-note">
+        Wiktionary could not be reached.
+        <button type="button" class="lookup-retry" @click="load">Try again</button>
+      </p>
+      <p v-else-if="!result" class="lookup-note">Looking up “{{ term }}”…</p>
+      <template v-else-if="result.kind === 'entry'">
+        <section v-for="entry in [result.entry, result.lemma].filter((e) => e !== null)" :key="entry.word" class="lookup-entry">
+          <h3 class="lookup-title">{{ entry.word }}</h3>
+          <template v-for="g in entry.groups" :key="g.partOfSpeech">
+            <p class="lookup-pos">{{ g.partOfSpeech }}</p>
+            <ol class="lookup-senses">
+              <li v-for="(sense, i) in g.senses" :key="i">{{ sense }}</li>
+            </ol>
+          </template>
+        </section>
+      </template>
+      <p v-else class="lookup-note">“{{ term }}” is not in the dictionary.</p>
+    </div>
+    <div class="lookup-links">
+      <a v-if="result" :href="result.kind === 'entry' ? result.entry.url : result.url" target="_blank" rel="noopener noreferrer">
+        {{ result.kind === 'entry' ? 'Open in Wiktionary' : 'Search Wiktionary' }}
+      </a>
+      <a v-else-if="failed" :href="searchPageUrl(term)" target="_blank" rel="noopener noreferrer">Search Wiktionary</a>
+    </div>
+  </div>
 </template>

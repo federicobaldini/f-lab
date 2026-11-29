@@ -347,7 +347,11 @@ onBeforeUnmount(() => {
     </div>
   </Teleport>
 
-  <LookupCard v-if="lookup" :term="lookup.term" :context="context" :anchor="lookup.anchor" @close="closeLookup" />
+  <Teleport to="body">
+    <Transition name="lookup">
+      <LookupCard v-if="lookup" :term="lookup.term" :context="context" :anchor="lookup.anchor" @close="closeLookup" />
+    </Transition>
+  </Teleport>
 
   <aside v-if="wide && marginCards.length" ref="marginEl" class="annotation-margin" aria-label="Comments">
     <div

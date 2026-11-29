@@ -1345,7 +1345,7 @@ select,
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 14%, transparent);
   font-family: var(--font-ui);
   font-size: 0.85rem;
   line-height: 1.5;
@@ -1372,18 +1372,21 @@ select,
 .lookup-head .aside-title {
   margin: 0;
 }
+/* Same round close button as the find bar. */
 .lookup-close {
-  padding: 0 0.2rem;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.4rem -0.5rem -0.4rem 0;
   border: 0;
+  border-radius: 999px;
   background: none;
-  color: var(--muted);
-  font-size: 1.2rem;
-  line-height: 1;
+  color: var(--ink);
+  font-size: 1.1rem;
   cursor: pointer;
 }
 .lookup-close:hover,
 .lookup-close:focus-visible {
-  color: var(--ink);
+  background: var(--surface-2);
 }
 .lookup-body {
   max-height: 14rem;
@@ -1393,7 +1396,7 @@ select,
   margin: 0.35rem 0 0;
   font-family: var(--font-prose);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 .lookup-entry + .lookup-entry {
@@ -1434,10 +1437,30 @@ select,
 .lookup-links:empty {
   display: none;
 }
+/* Like the Done action of a comment. */
 .lookup-links a {
   color: var(--accent);
   font-weight: 600;
   font-size: 0.8rem;
+  text-decoration: none;
+}
+.lookup-links a:hover {
+  text-decoration: underline;
+}
+/* The sheet slides up like the comment sheet; the card fades in by the selection. */
+.lookup-enter-active,
+.lookup-leave-active {
+  transition:
+    transform 0.25s ease,
+    opacity 0.15s ease;
+}
+.lookup-enter-from.sheet,
+.lookup-leave-to.sheet {
+  transform: translateY(100%);
+}
+.lookup-enter-from:not(.sheet),
+.lookup-leave-to:not(.sheet) {
+  opacity: 0;
 }
 .module-note {
   margin: 3rem 0 0;
