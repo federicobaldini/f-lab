@@ -13,19 +13,33 @@ import container from 'markdown-it-container'
 import texmath from 'markdown-it-texmath'
 import { texMacros } from '../src/viz/tex-macros'
 
-/** Environment kind → printed label. `numbered` environments share one counter per page. */
+/**
+ * Environment kind → printed label. `numbered` environments share one counter per page.
+ * See docs/style-guide.md for when to use each kind.
+ */
 export const ENVIRONMENTS = {
+  // mathematical
   definition: { label: 'Definition', numbered: true },
   theorem: { label: 'Theorem', numbered: true },
   lemma: { label: 'Lemma', numbered: true },
   proposition: { label: 'Proposition', numbered: true },
   corollary: { label: 'Corollary', numbered: true },
+  proof: { label: 'Proof', numbered: false },
+  // empirical sciences and engineering
+  law: { label: 'Law', numbered: true },
+  principle: { label: 'Principle', numbered: true },
+  model: { label: 'Model', numbered: true },
+  assumption: { label: 'Assumption', numbered: true },
+  derivation: { label: 'Derivation', numbered: false },
+  experiment: { label: 'Experiment', numbered: true },
+  check: { label: 'Check', numbered: false },
+  estimate: { label: 'Estimate', numbered: false },
+  // shared
   example: { label: 'Example', numbered: true },
   exercise: { label: 'Exercise', numbered: true },
+  solution: { label: 'Solution', numbered: false },
   remark: { label: 'Remark', numbered: false },
   intuition: { label: 'Intuition', numbered: false },
-  proof: { label: 'Proof', numbered: false },
-  solution: { label: 'Solution', numbered: false },
 } as const
 
 type EnvKind = keyof typeof ENVIRONMENTS

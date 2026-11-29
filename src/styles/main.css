@@ -27,6 +27,7 @@
   --env-definition: #2a7a5e;
   --env-remark: #8a6d2f;
   --env-example: #6a4c9c;
+  --env-evidence: #2a7f8f;
 
   --font-prose: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -61,6 +62,7 @@
     --env-definition: #6cc0a1;
     --env-remark: #d4b26a;
     --env-example: #b49ae6;
+    --env-evidence: #6cc3d1;
   }
 }
 :root[data-theme='dark'] {
@@ -88,6 +90,7 @@
   --env-definition: #6cc0a1;
   --env-remark: #d4b26a;
   --env-example: #b49ae6;
+  --env-evidence: #6cc3d1;
 }
 
 /* ───────────────────────── base ───────────────────────── */
@@ -555,13 +558,17 @@ code {
 .env-theorem,
 .env-lemma,
 .env-proposition,
-.env-corollary {
+.env-corollary,
+.env-law,
+.env-principle {
   border-left-color: var(--env-theorem);
 }
 .env-theorem .env-kind,
 .env-lemma .env-kind,
 .env-proposition .env-kind,
-.env-corollary .env-kind {
+.env-corollary .env-kind,
+.env-law .env-kind,
+.env-principle .env-kind {
   color: var(--env-theorem);
 }
 .env-theorem > p:not(.env-head),
@@ -570,19 +577,33 @@ code {
 .env-corollary > p:not(.env-head) {
   font-style: italic;
 }
-.env-definition {
+.env-definition,
+.env-model,
+.env-assumption {
   border-left-color: var(--env-definition);
 }
-.env-definition .env-kind {
+.env-definition .env-kind,
+.env-model .env-kind,
+.env-assumption .env-kind {
   color: var(--env-definition);
 }
+.env-experiment {
+  border-left-color: var(--env-evidence);
+}
+.env-experiment .env-kind {
+  color: var(--env-evidence);
+}
 .env-remark,
-.env-intuition {
+.env-intuition,
+.env-check,
+.env-estimate {
   border-left-color: var(--env-remark);
   background: transparent;
 }
 .env-remark .env-kind,
-.env-intuition .env-kind {
+.env-intuition .env-kind,
+.env-check .env-kind,
+.env-estimate .env-kind {
   color: var(--env-remark);
 }
 .env-example,
@@ -593,12 +614,14 @@ code {
 .env-exercise .env-kind {
   color: var(--env-example);
 }
-.env-proof {
+.env-proof,
+.env-derivation {
   background: transparent;
   border-left: none;
   padding: 0;
 }
-.env-proof .env-kind {
+.env-proof .env-kind,
+.env-derivation .env-kind {
   font-style: italic;
   text-transform: none;
   font-family: var(--font-prose);
