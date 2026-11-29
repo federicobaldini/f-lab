@@ -11,7 +11,7 @@ All code, comments, documentation and module content are written in **English**,
 Node ≥ 22.12 is required (see `.nvmrc`).
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `npm run dev` | build changed WASM crates, start the dev server |
 | `npm run check` | WASM build + `vue-tsc` + Vitest + `cargo test` + production build. **Run it before you declare any work done.** |
 | `npm test` | Vitest only (includes the registry integrity test) |
@@ -20,7 +20,7 @@ Node ≥ 22.12 is required (see `.nvmrc`).
 
 ## Layout
 
-```
+```text
 content/<domain>/<subject>/subject.ts         subject metadata
 content/<domain>/<subject>/<topic>/           one module (auto-discovered, nothing to register)
   meta.ts        defineModule({...}) — title, summary, level, status, order, prerequisites, tags, references
