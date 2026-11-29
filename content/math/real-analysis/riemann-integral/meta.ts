@@ -5,16 +5,11 @@ export default defineModule({
   summary:
     "Integration by upper and lower Darboux sums, which functions are integrable, and the fundamental theorem of calculus in its sharp forms.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 8,
   prerequisites: ['math/real-analysis/continuity'],
-  tags: ['real analysis'],
-  outline: [
-    "Partitions, Darboux sums, the Riemann–Darboux integral",
-    "Integrability of continuous and monotone functions; Riemann’s criterion",
-    "Lebesgue’s criterion (bounded, continuous almost everywhere), statement and examples",
-    "Fundamental theorem of calculus, both parts, with minimal hypotheses",
-    "The integral test for series (completing the Series module)",
-    "Visual: upper and lower sums under refinement, for Thomae’s function too",
+  tags: ['Riemann integral', 'Darboux sums', 'integrability', 'Lebesgue criterion', 'measure zero', 'fundamental theorem of calculus', 'integral test', 'Thomae function', 'Cantor set'],
+  references: [
+    { authors: 'S. Abbott', title: 'Understanding Analysis', note: '2nd ed., Springer UTM, Ch. 7', year: 2015 },
   ],
 })
