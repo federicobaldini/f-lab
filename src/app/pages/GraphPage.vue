@@ -24,17 +24,24 @@ type View = keyof typeof VIEWS
 const view = computed<View>(() => (param('view') === 'progress' ? 'progress' : 'status'))
 const setView = (v: View) => setQuery({ view: v === 'status' ? undefined : v })
 
-const domain = computed<DomainId | 'all'>({
-  get: () => {
-    const d = param('domain')
-    return d && d in DOMAINS ? (d as DomainId) : 'all'
-  },
-  set: (d) => {
-    // Keep the subject only if it belongs to the new domain.
-    const keep = d !== 'all' && subject.value !== 'all' && subjectById.get(subject.value)?.domain === d
-    setQuery({ domain: d === 'all' ? undefined : d, subject: keep ? subject.value : undefined })
-  },
+const DOMAIN_IDS = Object.keys(DOMAINS) as DomainId[]
+/** Checked domains. No `domain` parameter means all of them; otherwise it lists the checked ones, comma-separated. */
+const domains = computed<Set<DomainId>>(() => {
+  const d = param('domain')
+  if (d === undefined) return new Set(DOMAIN_IDS)
+  return new Set(d.split(',').filter((x): x is DomainId => x in DOMAINS))
 })
+const toggleDomain = (id: DomainId) => {
+  const next = new Set(domains.value)
+  if (next.has(id)) next.delete(id)
+  else next.add(id)
+  // Keep the subject only if its domain is still checked.
+  const keep = subject.value !== 'all' && next.has(subjectById.get(subject.value)!.domain)
+  setQuery({
+    domain: next.size === DOMAIN_IDS.length ? undefined : DOMAIN_IDS.filter((x) => next.has(x)).join(','),
+    subject: keep ? subject.value : undefined,
+  })
+}
 const subject = computed<string>({
   get: () => {
     const s = param('subject')
@@ -42,7 +49,7 @@ const subject = computed<string>({
   },
   set: (s) => setQuery({ subject: s === 'all' ? undefined : s }),
 })
-const subjectOptions = computed(() => subjects.filter((s) => domain.value === 'all' || s.domain === domain.value))
+const subjectOptions = computed(() => subjects.filter((s) => domains.value.has(s.domain)))
 
 /** Subject overviews orient the reader and are never prerequisites, so the graph leaves them out. */
 const graphModules = modules.filter((m) => m.slug !== 'overview')
@@ -76,7 +83,7 @@ const visible = computed(() =>
   onlyPath.value
     ? graphModules.filter((m) => focusSet.value.has(m.id))
     : graphModules.filter(
-        (m) => (domain.value === 'all' || m.domain === domain.value) && (subject.value === 'all' || m.subject === subject.value),
+        (m) => domains.value.has(m.domain) && (subject.value === 'all' || m.subject === subject.value),
       ),
 )
 const readCount = computed(() => visible.value.filter((m) => readModules.value.has(m.id)).length)
@@ -171,13 +178,13 @@ onMounted(() => {
             {{ title }}
           </button>
         </div>
-        <label class="control">
-          <span class="control-label">Domain</span>
-          <select v-model="domain" :disabled="onlyPath">
-            <option value="all">All</option>
-            <option v-for="(d, id) in DOMAINS" :key="id" :value="id">{{ d.title }}</option>
-          </select>
-        </label>
+        <fieldset class="graph-domains" :disabled="onlyPath">
+          <legend class="control-label">Domain</legend>
+          <label v-for="(d, id) in DOMAINS" :key="id" class="control">
+            <input type="checkbox" :checked="domains.has(id)" @change="toggleDomain(id)" />
+            {{ d.title }}
+          </label>
+        </fieldset>
         <label class="control">
           <span class="control-label">Subject</span>
           <select v-model="subject" :disabled="onlyPath">
