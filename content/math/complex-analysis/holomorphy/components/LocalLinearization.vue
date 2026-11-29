@@ -6,6 +6,7 @@
  */
 import { computed, ref } from 'vue'
 import { abs, add, c, type C, format, fromPolar, isFiniteC, scale, sub } from '@/numerics/complex'
+import { niceStep } from '@/viz/axis'
 import { Figure, Plane, PlaneArrow, PlanePath, PlanePoint, Readout, Slider, square, Tex } from '@/viz'
 import { angleBetween, applyDifferential, linearize, presets } from '../model'
 
@@ -55,12 +56,6 @@ const imageView = computed(() => {
   r = Math.min(r * 1.15, 1e6)
   return square(r, w0.re, w0.im)
 })
-const niceStep = (r: number) => {
-  const raw = r / 2
-  const p = 10 ** Math.floor(Math.log10(raw))
-  const m = raw / p
-  return (m < 2 ? 1 : m < 5 ? 2 : 5) * p
-}
 
 // Angles.
 const deg = (t: number) => `${((t * 180) / Math.PI).toFixed(2)}°`
@@ -105,7 +100,7 @@ const rows = computed(() => {
       </div>
       <div>
         <p class="pane-title">image: f (solid) vs. w₀ + Df(z₀)(z − z₀) (dashed)</p>
-        <Plane v-if="valid" :view="imageView" :grid="niceStep(imageView.xMax - imageView.xMin)" :ticks="false" label="Image of the neighbourhood">
+        <Plane v-if="valid" :view="imageView" :grid="niceStep(imageView.xMax - imageView.xMin, 2)" :ticks="false" label="Image of the neighbourhood">
           <PlanePath v-for="(l, k) in linGrid" :key="'l' + k" :points="l" style="stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3" />
           <PlanePath v-for="(l, k) in imgGrid" :key="'i' + k" :points="l" style="stroke: var(--c1); stroke-width: 1; opacity: 0.8" />
           <PlanePath :points="linCircle" style="stroke: var(--c2); stroke-width: 1.2; stroke-dasharray: 4 3" />

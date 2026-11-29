@@ -7,6 +7,7 @@
 import { computed, ref } from 'vue'
 import { abs, add, c, type C, format, scale, sub } from '@/numerics/complex'
 import { distanceToPolygon, integrateClosedPolygon, windingNumberPolygon } from '@/numerics/quadrature'
+import { niceStep } from '@/viz/axis'
 import { Figure, Plane, PlaneArrow, PlanePath, PlanePoint, Readout, square, Tex } from '@/viz'
 import { type EntirePart, entireParts, figureEight, makeIntegrand, predictedIntegral, type Singularity, starPolygon } from '../model'
 
@@ -70,12 +71,6 @@ const traceView = computed(() => {
   const r = Math.max(x1 - x0, y1 - y0, 1) * 0.6
   return square(r, (x0 + x1) / 2, (y0 + y1) / 2)
 })
-const niceStep = (span: number) => {
-  const raw = span / 6
-  const p = 10 ** Math.floor(Math.log10(raw))
-  const m = raw / p
-  return (m < 2 ? 1 : m < 5 ? 2 : 5) * p
-}
 
 const rows = computed(() => [
   { tex: '\\oint_\\gamma f\\,\\d z\\ \\text{(numerical)}', value: format(integral.value.value, 6) },
@@ -128,7 +123,7 @@ const setVertex = (k: number, z: C) => (vertices.value = vertices.value.map((v, 
       </div>
       <div>
         <p class="pane-title">running integral t ↦ ∫ f dz along γ, from 0 to ∮<sub>γ</sub> f dz</p>
-        <Plane :view="traceView" :grid="niceStep(traceView.xMax - traceView.xMin)" :ticks="niceStep(traceView.xMax - traceView.xMin) * 2" label="Running integral">
+        <Plane :view="traceView" :grid="niceStep(traceView.xMax - traceView.xMin, 6)" :ticks="niceStep(traceView.xMax - traceView.xMin, 6) * 2" label="Running integral">
           <PlanePath :points="integral.trace" style="stroke: var(--c3); stroke-width: 1.8" />
           <PlanePoint :model-value="predicted" fixed :radius="9" color="transparent" style="stroke: var(--ink)" label="prediction" />
           <PlanePoint :model-value="integral.value" fixed :radius="4.5" color="var(--c3)" />
