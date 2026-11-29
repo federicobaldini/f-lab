@@ -47,19 +47,9 @@ export function cantorMembership(p: number, q: number, maxDigits = 40): CantorRe
   return { inC: true, digits: digits.slice(0, maxDigits), endpoint: false }
 }
 
-/** The 2^n closed intervals of C_n, as [left, right] pairs. */
-export function cantorLevel(n: number): [number, number][] {
-  let intervals: [number, number][] = [[0, 1]]
-  for (let k = 0; k < n; k++) {
-    const next: [number, number][] = []
-    for (const [a, b] of intervals) {
-      const w = (b - a) / 3
-      next.push([a, a + w], [b - w, b])
-    }
-    intervals = next
-  }
-  return intervals
-}
+import { cantorLevel } from '@/numerics/cantor'
+
+export { cantorLevel }
 
 export interface Subcover {
   /** Centres x_k and radii δ(x_k) of the chosen sets, left to right. */
