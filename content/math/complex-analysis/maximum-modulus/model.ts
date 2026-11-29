@@ -2,8 +2,9 @@
  * Maximum modulus on circles, disc automorphisms φ_a, the pseudo-hyperbolic and hyperbolic distances
  * on 𝔻, and the Schwarz–Pick comparison. Pure logic, no Vue.
  */
-import { abs, add, c, type C, conj, cos, div, exp, fromPolar, mul, ONE, sub } from '@/numerics/complex'
+import { abs, add, c, type C, conj, cos, exp, fromPolar, mul, ONE, sub } from '@/numerics/complex'
 import { circleNodes } from '@/numerics/circle'
+import { apply, discAutomorphism } from '@/numerics/mobius'
 
 // ── maximum modulus ─────────────────────────────────────────────────────────
 
@@ -57,10 +58,16 @@ export const maxOnCircle = (f: (z: C) => C, r: number, N = 720) => Math.max(...c
 // ── the disc ────────────────────────────────────────────────────────────────
 
 /** φ_a(z) = (z − a)/(1 − ā z), an automorphism of 𝔻 with φ_a(a) = 0 and inverse φ_{−a}. */
-export const phi = (a: C) => (z: C): C => div(sub(z, a), sub(ONE, mul(conj(a), z)))
+export const phi = (a: C) => {
+  const m = discAutomorphism(a)
+  return (z: C): C => apply(m, z)
+}
 
 /** e^{iθ} φ_a. Every automorphism of 𝔻 has this form. */
-export const automorphism = (a: C, theta: number) => (z: C): C => mul(fromPolar(1, theta), phi(a)(z))
+export const automorphism = (a: C, theta: number) => {
+  const m = discAutomorphism(a, theta)
+  return (z: C): C => apply(m, z)
+}
 
 /** Pseudo-hyperbolic distance δ(z, w) = |z − w| / |1 − w̄ z| ∈ [0, 1). */
 export const pseudo = (z: C, w: C) => abs(sub(z, w)) / abs(sub(ONE, mul(conj(w), z)))
