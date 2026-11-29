@@ -1,0 +1,34 @@
+import { fileURLToPath, URL } from 'node:url'
+import Vue from '@vitejs/plugin-vue'
+import Markdown from 'unplugin-vue-markdown/vite'
+import { defineConfig } from 'vitest/config'
+import { setupMarkdown } from './build/markdown'
+
+export default defineConfig({
+  plugins: [
+    Vue({ include: [/\.vue$/, /\.md$/] }),
+    Markdown({
+      headEnabled: false,
+      wrapperClasses: 'prose',
+      markdownItOptions: { html: true, linkify: false, typographer: true },
+      markdownItSetup: setupMarkdown,
+    }),
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  worker: { format: 'es' },
+  build: {
+    target: 'es2022',
+    // KaTeX fonts are tiny; keep them as files so they are cached independently.
+    assetsInlineLimit: 2048,
+    // Module chunks carry pre-rendered KaTeX HTML; they compress ~6×.
+    chunkSizeWarningLimit: 900,
+  },
+  test: {
+    include: ['src/**/*.test.ts', 'content/**/*.test.ts'],
+    environment: 'node',
+  },
+})
