@@ -25,14 +25,14 @@ const unit: C[] = Array.from({ length: 161 }, (_, j) => c(Math.cos((2 * Math.PI 
     <div class="two">
       <div>
         <p class="pane-title">domain <Tex :tex="m.domainTex" /></p>
-        <Plane :view="toView(m.domainView)" :grid="false" :ticks="1" clip label="Grid in the domain">
+        <Plane imag-unit="i" :view="toView(m.domainView)" :grid="false" :ticks="1" clip label="Grid in the domain">
           <PlanePath v-if="selected === 'halfdisc'" :points="unit" style="stroke: var(--ink); stroke-width: 1; fill: none; opacity: 0.4" />
           <PlanePath v-for="(g, k) in grid" :key="k" :points="g" :style="{ stroke: color(k), strokeWidth: 1.4, fill: 'none' }" />
         </Plane>
       </div>
       <div>
         <p class="pane-title">image <Tex :tex="m.rangeTex" /> under <Tex :tex="`w = ${m.tex}`" /></p>
-        <Plane :view="toView(m.rangeView)" :grid="false" :ticks="1" clip label="Image of the grid">
+        <Plane imag-unit="i" :view="toView(m.rangeView)" :grid="false" :ticks="1" clip label="Image of the grid">
           <PlanePath v-if="selected === 'cayley'" :points="unit" style="stroke: var(--ink); stroke-width: 1; fill: none; opacity: 0.4" />
           <PlanePath v-for="(g, k) in image" :key="k" :points="g" :style="{ stroke: color(k), strokeWidth: 1.4, fill: 'none' }" />
         </Plane>

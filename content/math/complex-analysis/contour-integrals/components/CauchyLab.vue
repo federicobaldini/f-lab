@@ -106,7 +106,7 @@ const setVertex = (k: number, z: C) => (vertices.value = vertices.value.map((v, 
     <div class="two">
       <div>
         <p class="pane-title">the contour γ (drag vertices) and the singularities a<sub>k</sub> (drag)</p>
-        <Plane :view="square(3)" :grid="1" label="Contour and singularities">
+        <Plane imag-unit="i" :view="square(3)" :grid="1" label="Contour and singularities">
           <PlanePath :points="vertices" closed style="fill: var(--c1); fill-opacity: 0.1; fill-rule: nonzero; stroke: var(--c1); stroke-width: 2" />
           <PlaneArrow v-for="(e, k) in edgeArrows" :key="'e' + k" :from="e.from" :to="e.to" color="var(--c1)" :width="2" :head="10" />
           <PlanePoint v-for="(v, k) in vertices" :key="'v' + k" :model-value="v" :radius="5" color="var(--c1)" :aria-label="`vertex ${k + 1}`" @update:model-value="setVertex(k, $event)" />
@@ -123,7 +123,7 @@ const setVertex = (k: number, z: C) => (vertices.value = vertices.value.map((v, 
       </div>
       <div>
         <p class="pane-title">running integral t ↦ ∫ f dz along γ, from 0 to ∮<sub>γ</sub> f dz</p>
-        <Plane :view="traceView" :grid="niceStep(traceView.xMax - traceView.xMin, 6)" :ticks="niceStep(traceView.xMax - traceView.xMin, 6) * 2" label="Running integral">
+        <Plane imag-unit="i" :view="traceView" :grid="niceStep(traceView.xMax - traceView.xMin, 6)" :ticks="niceStep(traceView.xMax - traceView.xMin, 6) * 2" label="Running integral">
           <PlanePath :points="integral.trace" style="stroke: var(--c3); stroke-width: 1.8" />
           <PlanePoint :model-value="predicted" fixed :radius="9" color="transparent" style="stroke: var(--ink)" label="prediction" />
           <PlanePoint :model-value="integral.value" fixed :radius="4.5" color="var(--c3)" />

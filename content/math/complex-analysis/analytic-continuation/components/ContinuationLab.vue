@@ -66,7 +66,7 @@ const rows = computed(() => {
     <div class="two">
       <div>
         <p class="pane-title">discs of the elements along the path (drag its centre<template v-if="selected === 'twoPoints'"> and a, b</template>)</p>
-        <Plane :view="square(2.4)" :grid="0.5" :ticks="1" clip label="Discs of the function elements">
+        <Plane imag-unit="i" :view="square(2.4)" :grid="0.5" :ticks="1" clip label="Discs of the function elements">
           <PlanePath :points="path" style="stroke: var(--c1); stroke-width: 1.5; fill: none; opacity: 0.6" />
           <PlanePath
             v-for="(e, k) in shown"
@@ -85,7 +85,7 @@ const rows = computed(() => {
       </div>
       <div>
         <p class="pane-title">w-plane: the values f(centre) of the elements so far</p>
-        <Plane :view="wView" :grid="wStep" :ticks="wStep * 2" label="Values of the continued function">
+        <Plane imag-unit="i" :view="wView" :grid="wStep" :ticks="wStep * 2" label="Values of the continued function">
           <PlanePath :points="wPath" style="stroke: var(--c3); stroke-width: 2; fill: none" />
           <PlanePoint v-if="cont" :model-value="cont.startValue" fixed :radius="6" color="var(--ink)" label="start" />
           <PlanePoint v-if="wPath.length" :model-value="wPath[wPath.length - 1]!" fixed :radius="5" color="var(--c3)" />

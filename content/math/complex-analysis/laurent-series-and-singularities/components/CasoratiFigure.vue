@@ -36,14 +36,14 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">w-plane: drag the target value w (try w = 0)</p>
-        <Plane :view="square(3)" :grid="1" :ticks="1" label="Target value">
+        <Plane imag-unit="i" :view="square(3)" :grid="1" :ticks="1" label="Target value">
           <PlanePoint :model-value="c()" fixed :radius="5" color="var(--c2)" label="omitted value 0" />
           <PlanePoint v-model="w" :radius="7" color="var(--c4)" label="w" />
         </Plane>
       </div>
       <div>
         <p class="pane-title">z-plane near the essential singularity 0: the solutions of e<sup>1/z</sup> = w</p>
-        <Plane :view="square(half)" :grid="false" :ticks="false" label="Preimages of w near 0">
+        <Plane imag-unit="i" :view="square(half)" :grid="false" :ticks="false" label="Preimages of w near 0">
           <template #default="{ X, Y }">
             <circle v-for="(z, j) in inWindow" :key="j" :cx="X(z.re)" :cy="Y(z.im)" r="3" class="pre" />
             <circle :cx="X(0)" :cy="Y(0)" r="4" class="origin" />

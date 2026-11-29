@@ -104,7 +104,7 @@ const label = (k: number) => `S${String(k).replace(/\d/g, (d) => '₀₁₂₃�
     <div class="two">
       <div>
         <p class="pane-title">z-plane: drag z; dashed circle |z| = R; red dots are singular points</p>
-        <Plane :view="square(2.2)" :grid="0.5" :ticks="1" label="Disc of convergence and the point z">
+        <Plane imag-unit="i" :view="square(2.2)" :grid="0.5" :ticks="1" label="Disc of convergence and the point z">
           <PlanePath v-if="circle.length" :points="circle" style="stroke: var(--c1); stroke-width: 1.8; stroke-dasharray: 6 4; fill: var(--c1); fill-opacity: 0.07" />
           <template v-for="(s, k) in preset.singularities" :key="'s' + k">
             <PlanePoint :model-value="s" fixed :radius="5" color="var(--c2)" :aria-label="`singular point ${k + 1}`" />
@@ -114,7 +114,7 @@ const label = (k: number) => `S${String(k).replace(/\d/g, (d) => '₀₁₂₃�
       </div>
       <div>
         <p class="pane-title">w-plane: partial sums S₀, S₁, …, S<sub>N</sub>; ring = f(z)</p>
-        <Plane :view="wView" :grid="wStep" :ticks="wStep * 2" label="Partial sums in the w-plane">
+        <Plane imag-unit="i" :view="wView" :grid="wStep" :ticks="wStep * 2" label="Partial sums in the w-plane">
           <PlanePath :points="sums" style="stroke: var(--c3); stroke-width: 1.5; fill: none" />
           <PlanePoint v-for="(s, k) in sums" :key="'p' + k" :model-value="s" fixed :radius="k === N ? 4.5 : 2.2" color="var(--c3)" :label="k === N ? label(k) : undefined" />
           <PlanePoint v-if="target" :model-value="target" fixed :radius="9" color="transparent" style="stroke: var(--ink); stroke-width: 1.6" label="f(z)" />

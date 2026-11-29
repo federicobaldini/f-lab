@@ -90,7 +90,7 @@ const rows = computed(() => {
     <div class="two">
       <div>
         <p class="pane-title">domain: neighbourhood of <i>z</i>₀</p>
-        <Plane :view="square(2.5)" :grid="0.5" label="Domain with draggable z0">
+        <Plane imag-unit="i" :view="square(2.5)" :grid="0.5" label="Domain with draggable z0">
           <PlanePath v-for="(l, k) in gridLines" :key="k" :points="l" style="stroke: var(--c1); stroke-width: 1; opacity: 0.7" />
           <PlanePath :points="circle" style="stroke: var(--c2); stroke-width: 1.6" />
           <PlaneArrow :from="z0" :to="add(z0, dirU)" color="var(--c3)" :head="7" />
@@ -100,7 +100,7 @@ const rows = computed(() => {
       </div>
       <div>
         <p class="pane-title">image: f (solid) vs. w₀ + Df(z₀)(z − z₀) (dashed)</p>
-        <Plane v-if="valid" :view="imageView" :grid="niceStep(imageView.xMax - imageView.xMin, 2)" :ticks="false" label="Image of the neighbourhood">
+        <Plane imag-unit="i" v-if="valid" :view="imageView" :grid="niceStep(imageView.xMax - imageView.xMin, 2)" :ticks="false" label="Image of the neighbourhood">
           <PlanePath v-for="(l, k) in linGrid" :key="'l' + k" :points="l" style="stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3" />
           <PlanePath v-for="(l, k) in imgGrid" :key="'i' + k" :points="l" style="stroke: var(--c1); stroke-width: 1; opacity: 0.8" />
           <PlanePath :points="linCircle" style="stroke: var(--c2); stroke-width: 1.2; stroke-dasharray: 4 3" />

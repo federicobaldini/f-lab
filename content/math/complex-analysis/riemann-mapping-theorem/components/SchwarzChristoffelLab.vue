@@ -39,7 +39,7 @@ const rows = computed(() => {
     <div class="two">
       <div>
         <p class="pane-title">𝔻 with a polar grid; dots: the prevertices z<sub>k</sub> = e<sup>iθ<sub>k</sub></sup></p>
-        <Plane :view="square(1.1)" :grid="false" :ticks="false" :axes="false" label="Unit disc with polar grid and prevertices">
+        <Plane imag-unit="i" :view="square(1.1)" :grid="false" :ticks="false" :axes="false" label="Unit disc with polar grid and prevertices">
           <PlanePath :points="unit" style="stroke: var(--ink); stroke-width: 1.5; fill: none" />
           <PlanePath v-for="(g, k) in discCircles" :key="'c' + k" :points="g" style="stroke: var(--c1); stroke-width: 1; fill: none" />
           <PlanePath v-for="(g, k) in discRays" :key="'r' + k" :points="g" style="stroke: var(--c3); stroke-width: 1; fill: none" />
@@ -50,7 +50,7 @@ const rows = computed(() => {
       </div>
       <div>
         <p class="pane-title">the polygon (drag its vertices) and the image of the grid under f</p>
-        <Plane :view="square(2)" :grid="false" :ticks="1" label="Polygon and the image of the polar grid">
+        <Plane imag-unit="i" :view="square(2)" :grid="false" :ticks="1" label="Polygon and the image of the polar grid">
           <PlanePath :points="vertices" closed style="stroke: var(--ink); stroke-width: 1.8; fill: var(--c1); fill-opacity: 0.06" />
           <PlanePath v-for="(g, k) in grid.circles" :key="'ic' + k" :points="g" style="stroke: var(--c1); stroke-width: 1; fill: none" />
           <PlanePath v-for="(g, k) in grid.rays" :key="'ir' + k" :points="g" style="stroke: var(--c3); stroke-width: 1; fill: none" />

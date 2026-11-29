@@ -43,7 +43,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">the square C<sub>N</sub>, the poles of π cot πz at the integers (green) and of f (red)</p>
-        <Plane :view="view(N + 1.2)" :grid="N > 10 ? 5 : 1" :ticks="N > 10 ? 5 : 1" label="Square contour and poles">
+        <Plane imag-unit="i" :view="view(N + 1.2)" :grid="N > 10 ? 5 : 1" :ticks="N > 10 ? 5 : 1" label="Square contour and poles">
           <PlanePath :points="square(N)" closed style="stroke: var(--c1); stroke-width: 2; fill: var(--c1); fill-opacity: 0.07" />
           <PlanePoint v-for="n in ints" :key="n" :model-value="c(n, 0)" fixed :radius="n === 0 && selected === 'basel' ? 0 : 3" color="var(--c3)" />
           <PlanePoint v-for="(p, j) in preset.poles(a)" :key="'p' + j" :model-value="p" fixed :radius="5.5" color="var(--c2)" :aria-label="`pole of f ${j + 1}`" />

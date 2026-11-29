@@ -50,7 +50,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">bands of log₂|f| (each band one doubling); drag the centre z₀</p>
-        <Plane :view="square(VIEW)" :grid="false" :ticks="1" label="Modulus landscape and a circle">
+        <Plane imag-unit="i" :view="square(VIEW)" :grid="false" :ticks="1" label="Modulus landscape and a circle">
           <template #default="{ X, Y, scale }">
             <rect v-for="(q, k) in cells.list" :key="k" :x="X(q.x)" :y="Y(q.y)" :width="cells.h * scale + 0.5" :height="cells.h * scale + 0.5" class="cell" :style="{ fillOpacity: q.o }" />
             <PlanePath :points="circle" style="stroke: var(--c2); stroke-width: 2.2; fill: none" />

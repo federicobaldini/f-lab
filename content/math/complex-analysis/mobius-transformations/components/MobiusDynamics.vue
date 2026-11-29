@@ -49,7 +49,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">drag the fixed points<template v-if="!parabolic"> p, q</template><template v-else> p</template> and the seed z; dots: its orbit</p>
-        <Plane :view="square(2.4)" :grid="false" :ticks="1" clip label="Steiner circles, fixed points and an orbit">
+        <Plane imag-unit="i" :view="square(2.4)" :grid="false" :ticks="1" clip label="Steiner circles, fixed points and an orbit">
           <template #default="{ X, Y }">
             <PlanePath v-for="(g, k) in families.a" :key="'a' + k" :points="g" style="stroke: var(--c1); stroke-width: 1; fill: none; opacity: 0.55" />
             <PlanePath v-for="(g, k) in families.b" :key="'b' + k" :points="g" style="stroke: var(--c5); stroke-width: 1; fill: none; opacity: 0.55" />

@@ -19,7 +19,7 @@ const rows = computed(() => [
 <template>
   <Figure>
     <div class="two">
-      <Plane :view="square(2.4)" :grid="0.5" label="n-th roots of w" unit-circle>
+      <Plane imag-unit="i" :view="square(2.4)" :grid="0.5" label="n-th roots of w" unit-circle>
         <PlanePath :points="arcPoints(c(), r, 0, 2 * Math.PI, 128)" style="stroke: var(--c3); stroke-dasharray: 2 3" />
         <PlanePath :points="roots" closed style="stroke: var(--c3); fill: var(--c3); fill-opacity: 0.08" />
         <PlaneArrow v-for="(z, k) in roots" :key="k" :to="z" :color="k === 0 ? 'var(--c3)' : 'var(--line-strong)'" :width="k === 0 ? 2.2 : 1.3" />

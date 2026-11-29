@@ -39,7 +39,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">drag the starting point z; dots: 400 exit positions</p>
-        <Plane :view="square(1.12)" :grid="false" :ticks="false" :axes="false" label="Exit positions from the disc">
+        <Plane imag-unit="i" :view="square(1.12)" :grid="false" :ticks="false" :axes="false" label="Exit positions from the disc">
           <template #default="{ X, Y }">
             <PlanePath :points="unit" style="stroke: var(--ink); stroke-width: 1.5; fill: var(--c1); fill-opacity: 0.05" />
             <circle v-for="(p, k) in dots" :key="k" :cx="X(p.re * 1.04)" :cy="Y(p.im * 1.04)" r="2.2" class="dot" />

@@ -4,9 +4,8 @@
  * through the scoped slot ({ X, Y }) or via injected context (PlanePoint, PlanePath, …).
  */
 import { computed, provide, ref, useId } from 'vue'
-import { c } from '@/numerics/complex'
 import { formatTick, multiplesIn } from './axis'
-import { PLANE, type View } from './plane'
+import { PLANE, vec2, type View } from './plane'
 
 const props = withDefaults(
   defineProps<{
@@ -19,13 +18,13 @@ const props = withDefaults(
     ticks?: number | false
     axes?: boolean
     unitCircle?: boolean
-    /** Suffix for imaginary-axis tick labels. */
+    /** Suffix for vertical-axis tick labels ("i" for the complex plane). */
     imagUnit?: string
     /** Clip the slot content to the plane (for curves that run off to infinity). */
     clip?: boolean
     label: string
   }>(),
-  { width: 480, grid: 1, ticks: 1, axes: true, unitCircle: false, imagUnit: 'i', clip: false },
+  { width: 480, grid: 1, ticks: 1, axes: true, unitCircle: false, imagUnit: '', clip: false },
 )
 
 const v = computed(() => props.view)
@@ -37,9 +36,9 @@ const Y = (y: number) => (v.value.yMax - y) * scale.value
 const svg = ref<SVGSVGElement | null>(null)
 function toWorld(clientX: number, clientY: number) {
   const m = svg.value?.getScreenCTM()
-  if (!m) return c()
+  if (!m) return vec2()
   const p = new DOMPoint(clientX, clientY).matrixTransform(m.inverse())
-  return c(v.value.xMin + p.x / scale.value, v.value.yMax - p.y / scale.value)
+  return vec2(v.value.xMin + p.x / scale.value, v.value.yMax - p.y / scale.value)
 }
 
 provide(PLANE, { X, Y, toWorld, scale, view: v })

@@ -44,7 +44,7 @@ const rows = computed(() => {
 <template>
   <Figure wide>
     <div class="two">
-      <Plane :view="square(3.2)" label="Complex plane with z, w and the chosen operation" unit-circle>
+      <Plane imag-unit="i" :view="square(3.2)" label="Complex plane with z, w and the chosen operation" unit-circle>
         <template v-if="op === 'sum'">
           <PlanePath :points="[z, result, w]" style="stroke-dasharray: 4 4" />
         </template>

@@ -52,7 +52,7 @@ const rows = computed(() => [
         <Tex :tex="`p(z) = ${p.tex}`" />
       </button>
     </div>
-    <Plane :view="square(2.4)" :grid="0.5" :ticks="1" label="Roots and the Rouché circle">
+    <Plane imag-unit="i" :view="square(2.4)" :grid="0.5" :ticks="1" label="Roots and the Rouché circle">
       <template #default="{ X, Y }">
         <circle v-for="(m, j) in marks" :key="j" :cx="X(m.z.re)" :cy="Y(m.z.im)" r="2.2" :class="m.ok ? 'ok' : 'fail'" />
         <PlanePoint v-for="(z, j) in roots" :key="'r' + j" :model-value="z" fixed :radius="5" color="var(--c4)" :aria-label="`root ${j + 1}`" />

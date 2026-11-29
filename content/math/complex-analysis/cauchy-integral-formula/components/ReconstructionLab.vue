@@ -64,7 +64,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">z-plane: drag a<template v-if="fn === 'pole'"> and the pole p</template>; dots are the N samples, sized by their contribution</p>
-        <Plane :view="square(2.2)" :grid="0.5" :ticks="1" label="Circle, sample points and the point a">
+        <Plane imag-unit="i" :view="square(2.2)" :grid="0.5" :ticks="1" label="Circle, sample points and the point a">
           <PlanePath :points="circle" style="stroke: var(--c1); stroke-width: 1.8; fill: var(--c1); fill-opacity: 0.07" />
           <PlanePoint v-for="(w, j) in trap.nodes" :key="'n' + j" :model-value="w" fixed :radius="sizes[j]" color="var(--c3)" />
           <PlanePoint v-if="fn === 'pole'" v-model="p" :radius="6" color="var(--c2)" label="p" />
@@ -73,7 +73,7 @@ const rows = computed(() => [
       </div>
       <div>
         <p class="pane-title">w-plane: the N contributions added tip to tail; ring = exact value of the integral</p>
-        <Plane :view="wView" :grid="wStep" :ticks="wStep * 2" label="Sum of the trapezoidal contributions">
+        <Plane imag-unit="i" :view="wView" :grid="wStep" :ticks="wStep * 2" label="Sum of the trapezoidal contributions">
           <PlanePath :points="links" style="stroke: var(--c3); stroke-width: 1.6; fill: none" />
           <PlanePoint :model-value="value" fixed :radius="4.5" color="var(--c3)" />
           <PlanePoint :model-value="exact" fixed :radius="9" color="transparent" style="stroke: var(--ink); stroke-width: 1.6" label="integral" />

@@ -54,7 +54,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">the contour: segment [−R, R] and the half-circle C<sub>R</sub><sup>+</sup>; red poles are enclosed</p>
-        <Plane :view="view" :grid="step" :ticks="step" label="Half-disc contour and the poles">
+        <Plane imag-unit="i" :view="view" :grid="step" :ticks="step" label="Half-disc contour and the poles">
           <PlanePath :points="contour" closed style="stroke: var(--c1); stroke-width: 2; fill: var(--c1); fill-opacity: 0.08" />
           <PlanePoint
             v-for="(p, j) in poles"

@@ -43,7 +43,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">𝔻 with a hyperbolic polar grid (circles of hyperbolic radius 0.8, 1.6, …); drag z, w<template v-if="selected === 'aut'"> and a</template></p>
-        <Plane :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Unit disc with two points">
+        <Plane imag-unit="i" :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Unit disc with two points">
           <PlanePath :points="unit" style="stroke: var(--ink); stroke-width: 1.5; fill: var(--c1); fill-opacity: 0.05" />
           <PlanePath v-for="(g, k) in grid" :key="k" :points="g" style="stroke: var(--c1); stroke-width: 0.9; fill: none; opacity: 0.6" />
           <PlanePoint v-if="selected === 'aut'" v-model="a" :radius="5" color="var(--c5)" label="a" />
@@ -53,7 +53,7 @@ const rows = computed(() => [
       </div>
       <div>
         <p class="pane-title">the image of the grid and of the two points under f</p>
-        <Plane :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Images under f">
+        <Plane imag-unit="i" :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Images under f">
           <PlanePath :points="unit" style="stroke: var(--ink); stroke-width: 1.5; fill: var(--c1); fill-opacity: 0.05" />
           <PlanePath v-for="(g, k) in image" :key="k" :points="g" style="stroke: var(--c1); stroke-width: 0.9; fill: none; opacity: 0.6" />
           <PlanePoint :model-value="f(zz)" fixed :radius="6.5" color="var(--c4)" label="f(z)" />

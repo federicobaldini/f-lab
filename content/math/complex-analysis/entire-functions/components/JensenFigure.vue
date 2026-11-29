@@ -39,7 +39,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">drag the zeros a<sub>k</sub>; circle |z| = r</p>
-        <Plane :view="square(2.4)" :grid="0.5" :ticks="1" label="Zeros and the circle of radius r">
+        <Plane imag-unit="i" :view="square(2.4)" :grid="0.5" :ticks="1" label="Zeros and the circle of radius r">
           <PlanePath :points="circle" style="stroke: var(--c1); stroke-width: 2; fill: var(--c1); fill-opacity: 0.07" />
           <PlanePoint v-for="(a, k) in zeros" :key="k" :model-value="a" :radius="6" :color="abs(a) < r ? 'var(--c3)' : 'var(--muted)'" :label="`a${'₁₂₃₄'[k]}`" @update:model-value="setZero(k, $event)" />
         </Plane>

@@ -65,7 +65,7 @@ const rows = computed(() => [
     <div class="two">
       <div>
         <p class="pane-title">u = P[h] on 𝔻 (red positive, blue negative); dashed: |z| = r; drag z</p>
-        <Plane :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Harmonic extension of the boundary data">
+        <Plane imag-unit="i" :view="square(1.08)" :grid="false" :ticks="false" :axes="false" label="Harmonic extension of the boundary data">
           <template #default="{ X, Y, scale }">
             <rect
               v-for="(q, k) in cells.list"
@@ -86,7 +86,7 @@ const rows = computed(() => [
       <div>
         <template v-if="selected === 'custom'">
           <p class="pane-title">boundary data h(θ): drag the knots up and down (θ from 0 to 2π)</p>
-          <Plane :view="{ xMin: -0.3, xMax: 6.6, yMin: -1.6, yMax: 1.6 }" :grid="false" :ticks="1" imag-unit="" label="Boundary data knots">
+          <Plane :view="{ xMin: -0.3, xMax: 6.6, yMin: -1.6, yMax: 1.6 }" :grid="false" :ticks="1" label="Boundary data knots">
             <PlanePath :points="hData.map(([t, v]) => c(t, v))" style="stroke: var(--c2); stroke-width: 2; fill: none" />
             <PlanePoint v-for="(p, k) in knotPoints" :key="k" :model-value="p" :radius="6" color="var(--c2)" :aria-label="`knot ${k + 1}`" @update:model-value="setKnot(k, $event)" />
           </Plane>

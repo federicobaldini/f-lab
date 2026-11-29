@@ -59,7 +59,7 @@ const cycleOrder = (k: number) => {
     <div class="two">
       <div>
         <p class="pane-title">z-plane: drag zeros (green), poles (red), the centre of γ; click a chip below to change an order</p>
-        <Plane :view="square(2.2)" :grid="0.5" :ticks="1" label="Zeros, poles and the circle γ">
+        <Plane imag-unit="i" :view="square(2.2)" :grid="0.5" :ticks="1" label="Zeros, poles and the circle γ">
           <PlanePath :points="circle" style="stroke: var(--c1); stroke-width: 2; fill: var(--c1); fill-opacity: 0.08" />
           <PlanePoint v-model="center" :radius="4" color="var(--c1)" aria-label="centre of γ" />
           <PlanePoint v-for="(d, k) in divisors" :key="k" v-model="d.a" :radius="d.order > 0 ? 6 : 6.5" :color="d.order > 0 ? 'var(--c3)' : 'var(--c2)'" :label="label(d)" />
@@ -67,7 +67,7 @@ const cycleOrder = (k: number) => {
       </div>
       <div>
         <p class="pane-title">w-plane: the image curve f(γ), radially compressed (|w| ↦ log(1 + |w|)); dot = 0</p>
-        <Plane :view="wView" :grid="1" :ticks="false" label="Image curve of γ under f">
+        <Plane imag-unit="i" :view="wView" :grid="1" :ticks="false" label="Image curve of γ under f">
           <PlanePath :points="compressed" closed style="stroke: var(--c3); stroke-width: 1.4; fill: none" />
           <PlanePoint :model-value="c()" fixed :radius="4.5" color="var(--ink)" />
         </Plane>

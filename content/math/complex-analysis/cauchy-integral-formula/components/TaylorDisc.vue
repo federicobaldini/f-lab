@@ -54,7 +54,7 @@ const rows = computed(() => {
     <div class="two">
       <div>
         <p class="pane-title">drag the centre a and the poles p₁, p₂ of f(z) = 1/((z − p₁)(z − p₂))</p>
-        <Plane :view="square(2.4)" :grid="0.5" :ticks="1" label="Centre, poles and the disc of convergence">
+        <Plane imag-unit="i" :view="square(2.4)" :grid="0.5" :ticks="1" label="Centre, poles and the disc of convergence">
           <PlanePath :points="disc" style="stroke: var(--c1); stroke-width: 1.8; stroke-dasharray: 6 4; fill: var(--c1); fill-opacity: 0.08" />
           <PlanePath :points="sampleCircle" style="stroke: var(--c3); stroke-width: 1.2; stroke-dasharray: 2 3; fill: none" />
           <PlanePoint v-model="p1" :radius="6.5" :color="nearest === 1 ? 'var(--c2)' : 'var(--c5)'" label="p₁" />

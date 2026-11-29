@@ -1,21 +1,20 @@
 <script setup lang="ts">
 /** Arrow from `from` to `to` in world coordinates, with a drawn (not marker-based) head. */
 import { computed, inject } from 'vue'
-import { c, type C } from '@/numerics/complex'
-import { PLANE } from './plane'
+import { PLANE, type Point, px, py, vec2 } from './plane'
 
-const props = withDefaults(defineProps<{ to: C; from?: C; color?: string; width?: number; head?: number }>(), {
-  from: () => c(0, 0),
+const props = withDefaults(defineProps<{ to: Point; from?: Point; color?: string; width?: number; head?: number }>(), {
+  from: () => vec2(0, 0),
   color: 'currentColor',
   width: 2,
   head: 9,
 })
 const ctx = inject(PLANE)!
 const geom = computed(() => {
-  const x0 = ctx.X(props.from.re)
-  const y0 = ctx.Y(props.from.im)
-  const x1 = ctx.X(props.to.re)
-  const y1 = ctx.Y(props.to.im)
+  const x0 = ctx.X(px(props.from))
+  const y0 = ctx.Y(py(props.from))
+  const x1 = ctx.X(px(props.to))
+  const y1 = ctx.Y(py(props.to))
   const len = Math.hypot(x1 - x0, y1 - y0)
   if (len < 1e-6) return null
   const ux = (x1 - x0) / len
