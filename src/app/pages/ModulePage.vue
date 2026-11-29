@@ -25,6 +25,8 @@ const Content = computed(() => {
 const prerequisites = computed(() => (entry.value?.prerequisites ?? []).map((p) => moduleById.get(p)!).filter(Boolean))
 const path = computed(() => learningPath(modules, id.value).map((p) => moduleById.get(p)!))
 const usedBy = computed(() => dependents(modules, id.value).map((p) => moduleById.get(p)!))
+/** Senses of a looked-up word that use these words come first. */
+const lookupContext = computed(() => [subject.value?.title ?? '', DOMAINS[props.domain as keyof typeof DOMAINS]?.title ?? ''].filter(Boolean))
 const siblings = computed(() => subject.value?.modules ?? [])
 const position = computed(() => siblings.value.findIndex((m) => m.id === id.value))
 const prev = computed(() => siblings.value[position.value - 1])
@@ -146,7 +148,7 @@ watch(
 
       <template v-if="Content">
         <component :is="Content" :key="id" />
-        <Annotations :key="`notes-${id}`" :root="prose" :module="id" :focus="focusHighlight" />
+        <Annotations :key="`notes-${id}`" :root="prose" :module="id" :context="lookupContext" :focus="focusHighlight" />
         <FindInPage v-if="find" :root="prose" :query="find" :anchor="route.hash.slice(1) || null" @close="stopFind" />
         <ModuleNote :module="id" />
         <ReadToggle :module="id" />

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Highlights and comments over a module's prose. Selecting text offers Highlight, Comment
- * and, over existing highlights, Remove. On wide screens comments sit in the free column
+ * and, over existing highlights, Remove; a selected term also offers Look up, which shows
+ * its dictionary entry and keeps the term highlighted while the entry is open. On wide screens comments sit in the free column
  * beside the text; on narrow screens a sheet opens from the bottom. Highlights are drawn
  * with the CSS Custom Highlight API, so the module's text is never modified. Formulas are
  * the exception: the API would only paint their scattered glyphs, so a highlighted formula
@@ -12,11 +13,15 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { FORMULA, contextOf, formulasIn, locateQuote, mapText, passageHtml, rangeAt, selectionOffsets } from './anchoring'
 import { sanitizePassage } from './sanitize'
 import { addHighlight, highlightsOf, removeHighlight, setComment } from './store'
+import LookupCard from '@/lookup/LookupCard.vue'
+import { lookupTerm } from '@/lookup/dictionary'
 
 const props = defineProps<{
   /** The rendered prose (.prose); null while the module loads. */
   root: HTMLElement | null
   module: string
+  /** The subject's and domain's titles, which order the senses of a looked-up term. */
+  context: string[]
   /** Highlight to scroll to and open once it is found (from the notes page). */
   focus: string | null
 }>()
@@ -34,6 +39,9 @@ const activeId = ref<string | null>(null)
 const draft = ref('')
 const toolbar = ref<{ left: number; top: number; below: boolean } | null>(null)
 const overlapped = ref<string[]>([])
+/** The selected term, when the selection is one (a few words, no formula). */
+const term = ref<string | null>(null)
+const lookup = ref<{ term: string; anchor: { left: number; right: number; top: number; bottom: number } } | null>(null)
 const wide = ref(false)
 const cardTops = ref(new Map<string, number>())
 const marginEl = ref<HTMLElement | null>(null)
@@ -138,6 +146,7 @@ function onSelectionChange() {
     return
   }
   overlapped.value = overlapping(range)
+  term.value = props.root && !formulasIn(props.root, range).length ? lookupTerm(range.toString()) : null
   const rect = range.getBoundingClientRect()
   // On touch screens the system menu sits above the selection, so ours goes below.
   const below = matchMedia('(pointer: coarse)').matches
@@ -200,6 +209,24 @@ function remove(id: string) {
   formulas.delete(id)
   paint()
   void layout()
+}
+
+function lookUpSelection() {
+  const range = selectionInRoot()
+  if (!range || !term.value) return
+  const { left, right, top, bottom } = range.getBoundingClientRect()
+  lookup.value = { term: term.value, anchor: { left, right, top, bottom } }
+  // The selection goes (or the toolbar would come back), so the term is painted instead.
+  const painted = new Highlight(range.cloneRange())
+  painted.priority = 1
+  registry()?.set('lookup', painted)
+  window.getSelection()?.removeAllRanges()
+  toolbar.value = null
+}
+
+function closeLookup() {
+  lookup.value = null
+  registry()?.delete('lookup')
 }
 
 function removeSelected() {
@@ -298,6 +325,7 @@ onBeforeUnmount(() => {
   resize?.disconnect()
   registry()?.delete('annotation')
   registry()?.delete('annotation-active')
+  registry()?.delete('lookup')
 })
 </script>
 
@@ -314,9 +342,12 @@ onBeforeUnmount(() => {
     >
       <button type="button" @click="highlightSelection(false)">Highlight</button>
       <button type="button" @click="highlightSelection(true)">Comment</button>
+      <button v-if="term" type="button" @click="lookUpSelection">Look up</button>
       <button v-if="overlapped.length" type="button" @click="removeSelected">Remove</button>
     </div>
   </Teleport>
+
+  <LookupCard v-if="lookup" :term="lookup.term" :context="context" :anchor="lookup.anchor" @close="closeLookup" />
 
   <aside v-if="wide && marginCards.length" ref="marginEl" class="annotation-margin" aria-label="Comments">
     <div
