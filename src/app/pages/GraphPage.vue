@@ -2,27 +2,68 @@
 /**
  * Prerequisite DAG: columns = depth (longest prerequisite chain), rows grouped by subject.
  * Two views: which modules are written (planned ones dashed), and which ones the reader has
- * marked as read (unread ones dashed). The view is kept in the URL (?view=progress).
+ * marked as read (unread ones dashed). Clicking a module pins its prerequisite tree, which stays
+ * highlighted and is listed in reading order. View, filters and the pinned module live in the
+ * URL (?view=progress&domain=…&subject=…&focus=…&only=1), so a view can be bookmarked.
  */
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, nextTick, onMounted, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { readModules } from '@/notes/store'
 import { depths, learningPath } from '@/registry/graph'
-import { DOMAINS, type DomainId, type ModuleEntry, moduleById, modules } from '@/registry'
+import { DOMAINS, type DomainId, type ModuleEntry, moduleById, modules, subjectById, subjects } from '@/registry'
 
 const router = useRouter()
 const route = useRoute()
-const domain = ref<DomainId | 'all'>('all')
+
+/** A string query parameter, or undefined. */
+const param = (key: string) => (typeof route.query[key] === 'string' ? (route.query[key] as string) : undefined)
+const setQuery = (patch: Record<string, string | undefined>) => router.replace({ query: { ...route.query, ...patch } })
 
 const VIEWS = { status: 'Availability', progress: 'Reading progress' } as const
 type View = keyof typeof VIEWS
-const view = computed<View>(() => (route.query.view === 'progress' ? 'progress' : 'status'))
-const setView = (v: View) => router.replace({ query: { ...route.query, view: v === 'status' ? undefined : v } })
+const view = computed<View>(() => (param('view') === 'progress' ? 'progress' : 'status'))
+const setView = (v: View) => setQuery({ view: v === 'status' ? undefined : v })
+
+const domain = computed<DomainId | 'all'>({
+  get: () => {
+    const d = param('domain')
+    return d && d in DOMAINS ? (d as DomainId) : 'all'
+  },
+  set: (d) => {
+    // Keep the subject only if it belongs to the new domain.
+    const keep = d !== 'all' && subject.value !== 'all' && subjectById.get(subject.value)?.domain === d
+    setQuery({ domain: d === 'all' ? undefined : d, subject: keep ? subject.value : undefined })
+  },
+})
+const subject = computed<string>({
+  get: () => {
+    const s = param('subject')
+    return s && subjectById.has(s) ? s : 'all'
+  },
+  set: (s) => setQuery({ subject: s === 'all' ? undefined : s }),
+})
+const subjectOptions = computed(() => subjects.filter((s) => domain.value === 'all' || s.domain === domain.value))
+
+/** Subject overviews orient the reader and are never prerequisites, so the graph leaves them out. */
+const graphModules = modules.filter((m) => m.slug !== 'overview')
+const graphIds = new Set(graphModules.map((m) => m.id))
+
+/** The pinned module, whose prerequisite tree stays highlighted. */
+const focus = computed(() => {
+  const f = param('focus')
+  return f && graphIds.has(f) ? f : null
+})
+const onlyPath = computed(() => focus.value !== null && param('only') === '1')
+const setFocus = (id: string | null) => setQuery({ focus: id ?? undefined, only: id ? param('only') : undefined })
+const toggleFocus = (id: string) => setFocus(focus.value === id ? null : id)
+const setOnlyPath = (on: boolean) => setQuery({ only: on ? '1' : undefined })
+
+/** The pinned module's prerequisites in reading order, followed by the module itself. */
+const focusPath = computed(() => (focus.value ? [...learningPath(graphModules, focus.value), focus.value] : []))
+const focusSet = computed(() => new Set(focusPath.value))
 
 /** Solid cards are written modules (availability) or read ones (progress); the rest are dashed. */
 const solid = (m: ModuleEntry) => (view.value === 'progress' ? readModules.value.has(m.id) : m.status !== 'planned')
-const readCount = computed(() => visible.value.filter((m) => readModules.value.has(m.id)).length)
-const availableCount = computed(() => visible.value.filter((m) => m.status !== 'planned').length)
 const hovered = ref<string | null>(null)
 
 const NODE_W = 210
@@ -31,10 +72,20 @@ const COL_GAP = 70
 const ROW_GAP = 14
 const PAD = 20
 
-const visible = computed(() => modules.filter((m) => domain.value === 'all' || m.domain === domain.value))
+const visible = computed(() =>
+  onlyPath.value
+    ? graphModules.filter((m) => focusSet.value.has(m.id))
+    : graphModules.filter(
+        (m) => (domain.value === 'all' || m.domain === domain.value) && (subject.value === 'all' || m.subject === subject.value),
+      ),
+)
+const readCount = computed(() => visible.value.filter((m) => readModules.value.has(m.id)).length)
+const availableCount = computed(() => visible.value.filter((m) => m.status !== 'planned').length)
+const plannedCount = computed(() => visible.value.length - availableCount.value)
+
 const layout = computed(() => {
-  const d = depths(modules)
-  const columns = new Map<number, typeof modules>()
+  const d = depths(graphModules)
+  const columns = new Map<number, ModuleEntry[]>()
   for (const m of visible.value) {
     const k = d.get(m.id) ?? 0
     columns.set(k, [...(columns.get(k) ?? []), m])
@@ -69,13 +120,29 @@ const edges = computed(() =>
       }),
   ),
 )
+/** A pinned tree wins over hovering, so it stays put while the pointer moves around. */
 const highlight = computed(() => {
+  if (focus.value) return focusSet.value
   if (!hovered.value) return null
-  return new Set([hovered.value, ...learningPath(modules, hovered.value)])
+  return new Set([hovered.value, ...learningPath(graphModules, hovered.value)])
 })
 const label = (m: ModuleEntry) =>
-  `${m.title}${m.status === 'planned' ? ', planned' : ''}${readModules.value.has(m.id) ? ', read' : ''}`
+  `${m.title}${m.status === 'planned' ? ', planned' : ''}${readModules.value.has(m.id) ? ', read' : ''}${
+    focus.value === m.id ? ', pinned' : ''
+  }`
 const truncate = (s: string, n = 28) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
+const subjectTitle = (id: string) => subjectById.get(id)?.title ?? id
+
+/** Scroll a node of the graph into the middle of the viewport. */
+const scrollTo = (id: string) =>
+  nextTick(() =>
+    document
+      .querySelector(`[data-node="${CSS.escape(id)}"]`)
+      ?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }),
+  )
+onMounted(() => {
+  if (focus.value) scrollTo(focus.value)
+})
 </script>
 
 <template>
@@ -84,7 +151,7 @@ const truncate = (s: string, n = 28) => (s.length > n ? s.slice(0, n - 1) + '…
       <h1>Knowledge graph</h1>
       <p class="lede">
         Arrows go from a module to the modules that build on it. Hover over a module to highlight its full prerequisite
-        path.
+        path; click it to pin that path, so you can follow it step by step.
         <template v-if="view === 'progress'">
           Solid boxes are modules you have marked as read; dashed boxes are still to read.
         </template>
@@ -106,17 +173,69 @@ const truncate = (s: string, n = 28) => (s.length > n ? s.slice(0, n - 1) + '…
         </div>
         <label class="control">
           <span class="control-label">Domain</span>
-          <select v-model="domain">
+          <select v-model="domain" :disabled="onlyPath">
             <option value="all">All</option>
             <option v-for="(d, id) in DOMAINS" :key="id" :value="id">{{ d.title }}</option>
           </select>
         </label>
+        <label class="control">
+          <span class="control-label">Subject</span>
+          <select v-model="subject" :disabled="onlyPath">
+            <option value="all">All</option>
+            <option v-for="s in subjectOptions" :key="s.id" :value="s.id">{{ s.title }}</option>
+          </select>
+        </label>
       </div>
-      <p v-if="view === 'progress'" class="graph-progress muted" role="status">
-        {{ readCount }} of {{ availableCount }} available module{{ availableCount === 1 ? '' : 's' }} read.
-        Mark a module at the end of its page.
+      <p class="graph-progress muted" role="status">
+        <template v-if="view === 'progress'">
+          {{ readCount }} of {{ availableCount }} available module{{ availableCount === 1 ? '' : 's' }} read. Mark a
+          module at the end of its page.
+        </template>
+        <template v-else>
+          {{ visible.length }} module{{ visible.length === 1 ? '' : 's' }} shown: {{ availableCount }} available,
+          {{ plannedCount }} planned.
+        </template>
       </p>
     </header>
+
+    <aside v-if="focus" class="graph-focus" aria-label="Pinned prerequisite tree">
+      <div class="graph-focus-head">
+        <div>
+          <span class="control-label">Pinned</span>
+          <h2>{{ moduleById.get(focus)!.title }}</h2>
+          <p class="muted">
+            {{ focusPath.length - 1 }} prerequisite{{ focusPath.length === 2 ? '' : 's' }} in reading order ·
+            {{ focusPath.filter((id) => moduleById.get(id)!.status === 'planned').length }} planned
+          </p>
+        </div>
+        <div class="graph-focus-actions">
+          <RouterLink class="btn" :to="`/${focus}`">Open module</RouterLink>
+          <button type="button" class="btn" :class="{ active: onlyPath }" :aria-pressed="onlyPath" @click="setOnlyPath(!onlyPath)">
+            Only this tree
+          </button>
+          <button type="button" class="btn" @click="setFocus(null)">Unpin</button>
+        </div>
+      </div>
+      <ol class="graph-path">
+        <li v-for="id in focusPath" :key="id" :class="{ 'is-planned': moduleById.get(id)!.status === 'planned', 'is-current': id === focus }">
+          <RouterLink :to="`/${id}`">{{ moduleById.get(id)!.title }}</RouterLink>
+          <span class="muted">
+            · {{ subjectTitle(moduleById.get(id)!.subject) }}{{ moduleById.get(id)!.status === 'planned' ? ' · planned' : '' }}
+            <template v-if="view === 'progress' && readModules.has(id)"> · read</template>
+          </span>
+          <button
+            v-if="layout.pos.has(id)"
+            type="button"
+            class="graph-locate"
+            :aria-label="`Show ${moduleById.get(id)!.title} in the graph`"
+            @click="scrollTo(id)"
+          >
+            locate
+          </button>
+        </li>
+      </ol>
+    </aside>
+
     <div class="graph-scroll">
       <svg :width="layout.width" :height="layout.height" class="graph" role="img" aria-label="Prerequisite graph">
         <path
@@ -124,23 +243,32 @@ const truncate = (s: string, n = 28) => (s.length > n ? s.slice(0, n - 1) + '…
           :key="e.key"
           :d="e.d"
           class="graph-edge"
-          :class="{ dim: highlight && !(highlight.has(e.from) && highlight.has(e.to)) }"
+          :class="{ dim: highlight && !(highlight.has(e.from) && highlight.has(e.to)), lit: focus && highlight?.has(e.from) && highlight.has(e.to) }"
         />
         <g
           v-for="m in visible"
           :key="m.id"
+          :data-node="m.id"
           class="graph-node"
-          :class="{ dashed: !solid(m), read: view === 'progress' && readModules.has(m.id), dim: highlight && !highlight.has(m.id) }"
+          :class="{
+            dashed: !solid(m),
+            read: view === 'progress' && readModules.has(m.id),
+            dim: highlight && !highlight.has(m.id),
+            pinned: focus === m.id,
+          }"
           :transform="`translate(${layout.pos.get(m.id)!.x},${layout.pos.get(m.id)!.y})`"
           tabindex="0"
-          role="link"
+          role="button"
+          :aria-pressed="focus === m.id"
           :aria-label="label(moduleById.get(m.id)!)"
           @mouseenter="hovered = m.id"
           @mouseleave="hovered = null"
           @focus="hovered = m.id"
           @blur="hovered = null"
-          @click="router.push(`/${m.id}`)"
-          @keydown.enter="router.push(`/${m.id}`)"
+          @click="toggleFocus(m.id)"
+          @dblclick="router.push(`/${m.id}`)"
+          @keydown.enter.prevent="toggleFocus(m.id)"
+          @keydown.space.prevent="toggleFocus(m.id)"
         >
           <rect :width="NODE_W" :height="NODE_H" rx="8" />
           <text x="12" y="19" class="graph-title">{{ truncate(m.title) }}</text>

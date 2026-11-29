@@ -1031,6 +1031,76 @@ select,
   font-size: 11px;
   fill: var(--muted);
 }
+.graph-edge.lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.graph-node.pinned rect {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.graph-focus {
+  max-width: var(--measure);
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.graph-focus-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+}
+.graph-focus-head h2 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: 1.4rem;
+  margin: 0.1rem 0 0.2rem;
+}
+.graph-focus-head p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.graph-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.graph-path {
+  margin: 0.9rem 0 0;
+  padding-left: 1.6rem;
+  max-height: 18rem;
+  overflow: auto;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.graph-path li.is-planned > a {
+  color: var(--ink-2);
+}
+.graph-path li.is-current > a {
+  font-weight: 600;
+}
+.graph-path .muted {
+  font-size: 0.82rem;
+}
+.graph-locate {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.graph-locate:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 .dim {
   opacity: 0.18;
 }

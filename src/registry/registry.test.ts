@@ -28,6 +28,12 @@ describe('content registry (the real content/ folder)', () => {
   it('has no structural or graph issues', () => {
     expect([...fileIssues(), ...validateGraph(modules)]).toEqual([])
   })
+  it('subject overviews stay outside the prerequisite graph', () => {
+    for (const m of modules) {
+      if (m.slug === 'overview') expect(m.prerequisites, m.id).toEqual([])
+      for (const p of m.prerequisites) expect(p.endsWith('/overview'), `${m.id} → ${p}`).toBe(false)
+    }
+  })
   it('every module has a summary and sane metadata', () => {
     for (const m of modules) {
       expect(m.title.length, m.id).toBeGreaterThan(0)
