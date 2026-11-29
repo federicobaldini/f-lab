@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 3,
-  prerequisites: ['math/complex-analysis/complex-functions'],
+  prerequisites: ['math/complex-analysis/complex-functions', 'math/real-analysis/differentiation'],
   tags: ['holomorphic', 'Cauchy–Riemann', 'Wirtinger derivatives', 'conformal', 'amplitwist', 'Beltrami coefficient', 'Looman–Menchoff', 'harmonic'],
   references: [
     { authors: 'L. V. Ahlfors', title: 'Complex Analysis', note: '3rd ed., McGraw-Hill, Ch. 2 §1 and Ch. 3 §2', year: 1979 },

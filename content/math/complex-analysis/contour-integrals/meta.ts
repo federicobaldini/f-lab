@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 4,
-  prerequisites: ['math/complex-analysis/holomorphy'],
+  prerequisites: ['math/complex-analysis/holomorphy', 'math/real-analysis/riemann-integral'],
   tags: ['contour integral', 'winding number', 'index', 'Cauchy–Goursat', 'Cauchy theorem', 'homology', 'primitive', 'ML inequality', 'quadrature'],
   references: [
     { authors: 'J. B. Conway', title: 'Functions of One Complex Variable I', note: '2nd ed., Springer GTM 11, Ch. IV', year: 1978 },

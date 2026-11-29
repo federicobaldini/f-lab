@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 2,
-  prerequisites: ['math/complex-analysis/complex-numbers'],
+  prerequisites: ['math/complex-analysis/complex-numbers', 'math/real-analysis/continuity'],
   tags: ['domain coloring', 'phase portrait', 'exponential', 'logarithm', 'branch cut', 'zeros', 'poles', 'essential singularity'],
   references: [
     { authors: 'E. Wegert', title: 'Visual Complex Functions: An Introduction with Phase Portraits', note: 'Birkhäuser', year: 2012 },

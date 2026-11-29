@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 5,
-  prerequisites: ['math/complex-analysis/complex-functions', 'math/complex-analysis/holomorphy'],
+  prerequisites: ['math/complex-analysis/complex-functions', 'math/complex-analysis/holomorphy', 'math/real-analysis/series', 'math/real-analysis/uniform-convergence'],
   tags: ['complex analysis'],
   outline: [
     "Absolute and normal convergence; the Weierstrass M-test",
