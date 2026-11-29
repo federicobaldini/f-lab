@@ -38,7 +38,7 @@ docs/            architecture and the module authoring guide
 
 ## Rules
 
-- **Adding a module:** follow `docs/module-authoring.md` (or the `/new-module` skill). The reference modules are in `content/math/complex-analysis/`. Match their level of rigour and structure.
+- **Adding a module:** follow `docs/module-authoring.md` (mechanics) and `docs/style-guide.md` (voice, rigour, and the rules for each discipline), or use the `/new-module` skill. The reference modules are in `content/math/complex-analysis/`.
 - `meta.ts` imports from `@/registry/types`, **never** from `@/registry`: that would be a circular import.
 - Prerequisite ids are full paths (`math/complex-analysis/holomorphy`). The registry test fails on unknown ids, cycles, or a status that does not match the files on disk.
 - Reuse `src/viz` and `src/numerics` before writing new primitives. If a figure primitive would help more than one module, add it to `src/viz` and not to a module folder.

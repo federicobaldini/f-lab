@@ -27,20 +27,13 @@ Scaffold it with `npm run new-module -- <id> "Title"`. For a planned module this
 2. **Sections** (`##`, numbered automatically; `###` for subsections). They follow the order intuition → figure → definition → theorem → proof → consequences.
 3. **Exercises** last. Each one is followed by a `::: solution` block, which is collapsible.
 
-Environments (numbered with one shared counter per page; an optional name follows the kind):
-
-```md
-::: definition Name        ::: theorem Name        ::: lemma
-::: proposition            ::: corollary           ::: example Name
-::: exercise               ::: solution            ::: proof
-::: remark                 ::: intuition
-```
+Boxes use the syntax `::: kind Optional name` … `:::`. The available kinds are mathematical (`definition`, `theorem`, `proof`, …), scientific (`law`, `model`, `assumption`, `derivation`, `experiment`, `check`, `estimate`) and shared (`example`, `exercise`, `solution`, `remark`, `intuition`). **When to use each one, and how to write the text, is in [style-guide.md](style-guide.md). Read it before writing.**
 
 Math: `$...$` inline and `$$...$$` display. Add `$$...$$ (3)` for a numbered equation. Macros are listed in `src/viz/tex-macros.ts`.
 
 Components are imported in a `<script setup>` block at the top of `index.md` and placed on their own line: `<MyFigure />`.
 
-## 4. Rigour standard
+## 4. Rigour standard (summary; the full rules by discipline are in style-guide.md)
 
 - State hypotheses exactly. Where a hypothesis is necessary, give a counterexample that shows it cannot be dropped (see `holomorphy`: Cauchy–Riemann without continuity).
 - Prove what can be proved in reasonable space. Otherwise state the result precisely, say where the proof is (book or paper, no invented theorem numbers), and give the idea.
@@ -65,4 +58,5 @@ Write a crate in `crates/<name>` (crate-type `cdylib` + `rlib`, `wasm-bindgen`) 
 - [ ] The page works in light and dark themes and at 390 px width.
 - [ ] Each figure has a caption explaining what to try, and an accessible `label`.
 - [ ] `meta.ts`: honest `level`, direct `prerequisites`, useful `tags`, real `references`.
+- [ ] The style checklist in [style-guide.md](style-guide.md) §9 is satisfied.
 - [ ] `status` is `published` only when every section and exercise is complete.
