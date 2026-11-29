@@ -1,0 +1,23 @@
+/** TeX macros shared by build-time (Markdown) and run-time (<Tex>) rendering. */
+export const texMacros: Readonly<Record<string, string>> = {
+  '\\C': '\\mathbb{C}',
+  '\\R': '\\mathbb{R}',
+  '\\Z': '\\mathbb{Z}',
+  '\\N': '\\mathbb{N}',
+  '\\Q': '\\mathbb{Q}',
+  '\\T': '\\mathbb{T}',
+  '\\D': '\\mathbb{D}',
+  '\\Chat': '\\widehat{\\mathbb{C}}',
+  '\\Re': '\\operatorname{Re}',
+  '\\Im': '\\operatorname{Im}',
+  '\\Arg': '\\operatorname{Arg}',
+  '\\Log': '\\operatorname{Log}',
+  '\\Res': '\\operatorname{Res}',
+  '\\ord': '\\operatorname{ord}',
+  '\\id': '\\operatorname{id}',
+  '\\dbar': '\\bar{\\partial}',
+  '\\eps': '\\varepsilon',
+  '\\d': '\\mathrm{d}',
+  '\\abs': '\\left\\lvert #1 \\right\\rvert',
+  '\\norm': '\\left\\lVert #1 \\right\\rVert',
+}

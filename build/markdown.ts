@@ -1,0 +1,95 @@
+/**
+ * Markdown pipeline for module pages.
+ *
+ * - `$...$` / `$$...$$` are rendered by KaTeX **at build time** (no math runtime ships with prose).
+ *   Invalid TeX fails the build, so mistakes surface in `npm run build` / `npm run check`.
+ * - Rendered math is wrapped in `v-pre` so Vue never interprets `{{` inside KaTeX output.
+ * - `::: theorem Name` style containers produce numbered, theorem-like environments.
+ */
+import katex from 'katex'
+import type { MarkdownExit } from 'markdown-exit'
+import anchor from 'markdown-it-anchor'
+import container from 'markdown-it-container'
+import texmath from 'markdown-it-texmath'
+import { texMacros } from '../src/viz/tex-macros'
+
+/** Environment kind → printed label. `numbered` environments share one counter per page. */
+export const ENVIRONMENTS = {
+  definition: { label: 'Definition', numbered: true },
+  theorem: { label: 'Theorem', numbered: true },
+  lemma: { label: 'Lemma', numbered: true },
+  proposition: { label: 'Proposition', numbered: true },
+  corollary: { label: 'Corollary', numbered: true },
+  example: { label: 'Example', numbered: true },
+  exercise: { label: 'Exercise', numbered: true },
+  remark: { label: 'Remark', numbered: false },
+  intuition: { label: 'Intuition', numbered: false },
+  proof: { label: 'Proof', numbered: false },
+  solution: { label: 'Solution', numbered: false },
+} as const
+
+type EnvKind = keyof typeof ENVIRONMENTS
+
+function renderMath(tex: string, displayMode: boolean): string {
+  return katex.renderToString(tex, {
+    displayMode,
+    throwOnError: true,
+    strict: 'warn',
+    macros: { ...texMacros },
+    trust: false,
+  })
+}
+
+const slugify = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
+export function setupMarkdown(md: MarkdownExit): void {
+  // markdown-it plugins are runtime-compatible with markdown-exit; only their typings differ.
+  const use = (plugin: unknown, options?: unknown) => md.use(plugin as never, options as never)
+
+  use(texmath, { engine: katex, delimiters: 'dollars' })
+
+  // Replace texmath's renderers with v-pre wrapped KaTeX output.
+  md.renderer.rules.math_inline = (tokens, idx) =>
+    `<span v-pre class="math-inline">${renderMath(tokens[idx]!.content, false)}</span>`
+  md.renderer.rules.math_inline_double = (tokens, idx) =>
+    `<div v-pre class="math-display">${renderMath(tokens[idx]!.content, true)}</div>`
+  md.renderer.rules.math_block = (tokens, idx) =>
+    `<div v-pre class="math-display">${renderMath(tokens[idx]!.content, true)}</div>\n`
+  md.renderer.rules.math_block_eqno = (tokens, idx) => {
+    const t = tokens[idx]!
+    return `<div v-pre class="math-display has-eqno" id="eq-${slugify(t.info)}">${renderMath(t.content, true)}<span class="eqno">(${md.utils.escapeHtml(t.info)})</span></div>\n`
+  }
+
+  use(anchor, { slugify, level: [2, 3], tabIndex: false })
+
+  for (const kind of Object.keys(ENVIRONMENTS) as EnvKind[]) {
+    const { label, numbered } = ENVIRONMENTS[kind]
+    md.use(container as never, kind as never, {
+      render(tokens: { nesting: number; info: string }[], idx: number, _opts: unknown, env: Record<string, unknown>) {
+        const token = tokens[idx]!
+        const tag = kind === 'solution' ? 'details' : 'div'
+        if (token.nesting !== 1) return `</${tag}>\n`
+
+        const name = token.info.trim().slice(kind.length).trim()
+        let number = ''
+        if (numbered) {
+          const n = ((env.__envCounter as number | undefined) ?? 0) + 1
+          env.__envCounter = n
+          number = ` ${n}`
+        }
+        const id = name ? ` id="${kind}-${slugify(name)}"` : ''
+        const nameHtml = name ? ` <span class="env-name">(${md.renderInline(name, env)})</span>` : ''
+        const head = `<span class="env-kind">${label}${number}</span>${nameHtml}`
+        if (kind === 'solution') return `<details class="env env-solution"><summary>${head}</summary>\n`
+        return `<${tag} class="env env-${kind}"${id}><p class="env-head">${head}.</p>\n`
+      },
+    })
+  }
+}
