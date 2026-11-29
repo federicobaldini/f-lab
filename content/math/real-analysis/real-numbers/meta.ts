@@ -5,16 +5,14 @@ export default defineModule({
   summary:
     "ℝ is the unique complete ordered field. Completeness, the existence of suprema, is the single axiom behind every existence theorem of analysis.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 1,
   prerequisites: [],
-  tags: ['real analysis'],
-  outline: [
-    "Ordered fields; the gaps in ℚ",
-    "Supremum, infimum and the completeness axiom",
-    "Archimedean property, density of ℚ, existence of roots",
-    "Nested intervals and the equivalent forms of completeness",
-    "Uncountability of ℝ",
-    "Visual: suprema of sets and bisection toward √2",
+  tags: ['real numbers', 'completeness', 'supremum', 'Archimedean property', 'density', 'nested intervals', 'Dedekind cuts', 'uncountability'],
+  references: [
+    { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 1', year: 1976 },
+    { authors: 'M. Spivak', title: 'Calculus', note: '4th ed., Publish or Perish', year: 2008 },
+    { authors: 'S. Abbott', title: 'Understanding Analysis', note: '2nd ed., Springer UTM, Ch. 1', year: 2015 },
+    { authors: 'J. Propp', title: 'Real Analysis in Reverse', note: 'American Mathematical Monthly 120(5), 392–408', year: 2013 },
   ],
 })
