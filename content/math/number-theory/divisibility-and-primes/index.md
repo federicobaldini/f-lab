@@ -201,7 +201,7 @@ and $9$, $21$, $49$ are all $H$-irreducible. Their only factorisations in $\Z$ a
 :::
 
 ::: remark Ideals and the failure of uniqueness
-The same failure happens in rings of algebraic integers. In $\Z[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$. The norm $N(x+y\sqrt{-5})=x^2+5y^2$ is multiplicative, and it takes the values $4,9,6,6$ on these factors. No element has norm $2$ or $3$, so the four factors are irreducible, and the two factorisations are different. Kummer and Dedekind restored uniqueness by factoring *ideals* instead of numbers. This is the starting point of algebraic number theory.
+The same failure happens in rings of algebraic integers. In $\Z[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$. The norm $N(x+y\sqrt{-5})=x^2+5y^2$ is multiplicative, and it takes the values $4,9,6,6$ on these factors. No element has norm $2$ or $3$, so the four factors are irreducible, and the two factorisations are different. Kummer recovered unique factorisation in cyclotomic integers by adjoining "ideal numbers", and Dedekind's theory of *ideals* grew out of that work. Factoring ideals instead of numbers is the starting point of algebraic number theory.
 :::
 
 ## Infinitely many primes
@@ -238,7 +238,7 @@ Things to try in the figure:
 The primes thin out. The $m$ consecutive integers $(m+1)!+2,\dots,(m+1)!+(m+1)$ are all composite, since $j\mid(m+1)!+j$ for $2\le j\le m+1$. So **there are arbitrarily long gaps between consecutive primes**. Yet they never run out.
 
 ::: remark How many primes?
-Euclid's argument gives a weak bound: the $(k+1)$-st prime is at most $p_1\cdots p_k+1$. The true count is $\pi(x)\sim x/\log x$, the *prime number theorem*, proved in the Gamma and zeta module through the zeros of $\zeta(s)$. The planned module on Chebyshev's and Mertens' theorems shows how far elementary methods go: $\pi(x)$ has order $x/\log x$, and $\sum_{p\le x}1/p$ diverges like $\log\log x$. Whether there are infinitely many twin primes $p,p+2$ is open. Zhang (2014) proved that infinitely many pairs of primes differ by at most $7\times10^7$.
+Euclid's argument gives a weak bound: the $(k+1)$-st prime is at most $p_1\cdots p_k+1$. The true count is $\pi(x)\sim x/\log x$, the *prime number theorem*, proved in the Gamma and zeta module through the zeros of $\zeta(s)$. The planned module on Chebyshev's and Mertens' theorems shows how far elementary methods go: $\pi(x)$ has order $x/\log x$, and $\sum_{p\le x}1/p$ diverges like $\log\log x$. Whether there are infinitely many twin primes $p,p+2$ is open. Zhang (2014) proved that infinitely many pairs of consecutive primes differ by less than $7\times10^7$.
 :::
 
 ## Exercises
