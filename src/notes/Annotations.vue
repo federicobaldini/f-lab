@@ -289,9 +289,9 @@ onBeforeUnmount(() => {
       <template v-if="h.id === activeId">
         <textarea
           :value="draft"
-          rows="3"
+          rows="2"
           maxlength="4000"
-          placeholder="Your comment…"
+          placeholder="Write a comment…"
           aria-label="Comment on the highlighted passage"
           @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
         ></textarea>
@@ -309,12 +309,13 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <Transition name="sheet">
       <div v-if="active && !wide" class="annotation-sheet" role="dialog" aria-label="Comment on the passage">
+        <p class="aside-title">Comment</p>
         <blockquote>{{ active.quote }}</blockquote>
         <textarea
           :value="draft"
-          rows="3"
+          rows="2"
           maxlength="4000"
-          placeholder="Your comment…"
+          placeholder="Write a comment…"
           aria-label="Comment on the highlighted passage"
           @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
         ></textarea>

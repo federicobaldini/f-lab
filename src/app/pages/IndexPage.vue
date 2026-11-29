@@ -209,7 +209,7 @@ const letterId = (l: string) => `letter-${l === '#' ? 'other' : l}`
     </template>
 
     <template v-else>
-      <nav class="letter-nav" aria-label="Letters">
+      <nav class="letter-nav" aria-label="Letters" :style="{ '--letters': letters.length, '--letters-narrow': Math.ceil(letters.length / 2) }">
         <a v-for="[l] in letters" :key="l" :href="`#${letterId(l)}`">{{ l }}</a>
       </nav>
       <section v-for="[l, list] in letters" :id="letterId(l)" :key="l" class="index-letter">

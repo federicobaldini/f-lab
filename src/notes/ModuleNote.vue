@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="module-note" aria-labelledby="module-note-title">
-    <h2 id="module-note-title">Your notes</h2>
+    <h2 id="module-note-title" class="aside-title">Your notes</h2>
     <textarea
       :value="text"
       rows="3"
