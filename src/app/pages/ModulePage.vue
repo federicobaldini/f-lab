@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { dependents, learningPath } from '@/registry/graph'
 import { DOMAINS, moduleById, modules, subjectById } from '@/registry'
 import ModuleBadges from '../components/ModuleBadges.vue'
+import { type ActiveSection, activeSection, type TocHeading } from '../toc'
 import NotFoundPage from './NotFoundPage.vue'
 
 const props = defineProps<{ domain: string; subject: string; topic: string }>()
@@ -32,11 +33,49 @@ function collect() {
   const hs = article.value?.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]') ?? []
   toc.value = [...hs].map((h) => ({ id: h.id, text: h.textContent ?? '', level: h.tagName === 'H2' ? 2 : 3 }))
 }
+// Scroll spy: highlight the heading the reader is in (and its enclosing section).
+const SPY_OFFSET = 120 // px below the viewport top: sticky header plus breathing room
+const current = ref<ActiveSection>({ active: null, section: null })
+const tocNav = ref<HTMLElement | null>(null)
+let frame = 0
+function spy() {
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => {
+    const headings: TocHeading[] = toc.value.flatMap((h) => {
+      const el = document.getElementById(h.id)
+      return el ? [{ id: h.id, level: h.level, top: el.getBoundingClientRect().top }] : []
+    })
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    current.value = activeSection(headings, SPY_OFFSET, atBottom)
+  })
+}
+// Keep the active entry visible when the contents list itself scrolls.
+watch(
+  () => current.value.active,
+  (active) => {
+    const nav = tocNav.value
+    const link = active ? nav?.querySelector<HTMLElement>(`[data-id="${CSS.escape(active)}"]`) : null
+    if (!nav || !link) return
+    const top = link.offsetTop - nav.offsetTop
+    if (top < nav.scrollTop + 40 || top > nav.scrollTop + nav.clientHeight - 40) nav.scrollTop = top - nav.clientHeight / 2
+  },
+)
+
 onMounted(() => {
-  observer = new MutationObserver(collect)
+  observer = new MutationObserver(() => {
+    collect()
+    spy()
+  })
   if (article.value) observer.observe(article.value, { childList: true, subtree: true })
+  window.addEventListener('scroll', spy, { passive: true })
+  window.addEventListener('resize', spy, { passive: true })
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  window.removeEventListener('scroll', spy)
+  window.removeEventListener('resize', spy)
+  cancelAnimationFrame(frame)
+})
 watch(id, () => nextTick(collect))
 watch(
   entry,
@@ -51,9 +90,17 @@ watch(
   <NotFoundPage v-if="!entry" />
   <div v-else class="module-layout">
     <aside class="module-aside">
-      <nav v-if="toc.length" class="toc" aria-label="Contents">
+      <nav v-if="toc.length" ref="tocNav" class="toc" aria-label="Contents">
         <p class="aside-title">Contents</p>
-        <a v-for="h in toc" :key="h.id" :href="`#${h.id}`" :class="`toc-l${h.level}`">{{ h.text }}</a>
+        <a
+          v-for="h in toc"
+          :key="h.id"
+          :href="`#${h.id}`"
+          :data-id="h.id"
+          :class="[`toc-l${h.level}`, { active: current.active === h.id, 'in-section': current.section === h.id && current.active !== h.id }]"
+          :aria-current="current.active === h.id ? 'location' : undefined"
+          >{{ h.text }}</a
+        >
       </nav>
     </aside>
 
