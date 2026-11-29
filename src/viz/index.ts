@@ -1,0 +1,10 @@
+/** Shared visualization kit. Import components from here; heavy/specialised ones live in subfolders. */
+export { default as Figure } from './Figure.vue'
+export { default as Plane } from './Plane.vue'
+export { default as PlaneArrow } from './PlaneArrow.vue'
+export { default as PlanePath } from './PlanePath.vue'
+export { default as PlanePoint } from './PlanePoint.vue'
+export { default as Readout } from './Readout.vue'
+export { default as Slider } from './Slider.vue'
+export { default as Tex } from './Tex.vue'
+export { arcPoints, pathData, square, type View } from './plane'
