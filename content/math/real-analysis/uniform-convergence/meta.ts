@@ -5,15 +5,12 @@ export default defineModule({
   summary:
     "Pointwise versus uniform convergence, and when limits may be exchanged with continuity, integrals and derivatives.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 9,
   prerequisites: ['math/real-analysis/series', 'math/real-analysis/continuity'],
-  tags: ['real analysis'],
-  outline: [
-    "Pointwise and uniform convergence; the sup norm; uniform Cauchy criterion",
-    "Uniform limits of continuous functions are continuous; exchange with integrals and derivatives",
-    "Weierstrass M-test; Dini’s theorem",
-    "Counterexamples: xⁿ on [0,1], moving bumps, Σ sin(nx)/n",
-    "Visual: the sup-distance ‖fₙ − f‖∞ shrinking, or not",
+  tags: ['uniform convergence', 'pointwise convergence', 'sup norm', 'Weierstrass M-test', 'Dini theorem', 'power series', 'term-by-term differentiation', 'exchange of limits'],
+  references: [
+    { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 7', year: 1976 },
+    { authors: 'S. Abbott', title: 'Understanding Analysis', note: '2nd ed., Springer UTM, Ch. 6', year: 2015 },
   ],
 })
