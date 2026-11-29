@@ -11,6 +11,7 @@
 ```
 content/**/meta.ts ──(import.meta.glob, eager)──► src/registry ──► library, subject pages, graph, module header
 content/**/index.md ──(glob, lazy)──► unplugin-vue-markdown + build/markdown.ts ──► Vue component per module
+content/**/index.md ──(parsed at build time, build/term-index.ts)──► virtual:term-index ──► Index page (lazy)
 crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>/ ──► Web Worker (Comlink) ──► components
 ```
 
@@ -31,6 +32,11 @@ crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>
 - replaces the `markdown-it-texmath` renderers with KaTeX output wrapped in `v-pre`, so that Vue never parses `{{` inside math;
 - registers `::: <kind> [Name]` containers for theorem-like environments, with one shared counter per page;
 - adds heading anchors (`##`, `###`) for the table of contents.
+
+## Reader notes and the index
+
+- **Highlights and comments** (`src/notes/`) are stored in `localStorage` and can be exported to or imported from JSON. A highlight is found again by its text and a little context, not by DOM position, so it survives layout changes and small edits. Formula MathML, figures and controls are not part of the anchored text, and a selection that touches a formula widens to the whole formula. Highlights are drawn with the CSS Custom Highlight API, so the module DOM is never modified.
+- **The index** (`/index`) is built from the parsed Markdown, not from word counts. Its terms are bold text (inside definition boxes, the defined term), box names, headings, and module titles and tags. Every paragraph is kept too, so a search also lists the paragraphs that mention a word. Stopwords and words under three letters are not searched. Writing `**term**` inside a `::: definition` is what puts a term in the index as *defined*.
 
 ## Hosting
 

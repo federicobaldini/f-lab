@@ -31,6 +31,8 @@ src/viz/         shared visualization kit (Figure, Plane, PlanePoint, PlaneArrow
 src/viz/complex/ DomainColoring (phase portraits rendered in a worker by the complex-field crate)
 src/numerics/    tested TS numerics (complex arithmetic, Wirtinger derivatives, quadrature, winding numbers)
 src/registry/    content discovery + prerequisite-graph validation
+src/notes/       reader highlights, comments and module notes (localStorage, JSON export)
+src/glossary/    term index search and find-in-page; the index is built by build/term-index.ts
 crates/<name>/   Rust crates; any crate with crate-type "cdylib" is built to src/wasm/<name>/ (git-ignored)
 build/markdown.ts  Markdown pipeline (KaTeX at build time, ::: environments)
 docs/            architecture and the module authoring guide
