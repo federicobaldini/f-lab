@@ -130,7 +130,7 @@ Let $S\ne\emptyset$ be bounded above. Pick $a_0\in S$ and an upper bound $b_0$. 
 :::
 
 ::: remark Why the Archimedean hypothesis appears
-In (2) and (5) it cannot be dropped. There are non-Archimedean ordered fields in which every Cauchy sequence converges, for instance the Levi-Civita field. Each of the five statements characterises $\R$ only within the class of ordered fields and, where indicated, together with the Archimedean property. Propp (2013) surveys more than thirty such characterisations, along with which of them really need the Archimedean property.
+In (5) it cannot be dropped. Every Cauchy sequence converges in the field $\R((\eps))$ of formal Laurent series (Propp's example) and in the Levi-Civita field, yet both fields are non-Archimedean and not complete. Each of the five statements characterises $\R$ only within the class of ordered fields and, where indicated, together with the Archimedean property. Propp (2013) examines eighteen classical theorems of analysis and determines which of them, added to the ordered field axioms, characterise $\R$.
 :::
 
 ## Existence and uniqueness of ℝ
