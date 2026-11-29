@@ -51,7 +51,7 @@ export interface ZoomPreset {
 export const zoomPresets: ZoomPreset[] = [
   { id: 'sin', tex: '\\sin x', f: Math.sin, derivative: Math.cos, x0: 1, note: 'Smooth: zooming in, the graph becomes indistinguishable from its tangent line.' },
   { id: 'abs', tex: '|x|', f: Math.abs, derivative: (x) => (x === 0 ? null : Math.sign(x)), x0: 0, note: 'At 0 the corner survives every zoom: the one-sided slopes are −1 and 1.' },
-  { id: 'cbrt', tex: '\\sqrt[3]{x}', f: Math.cbrt, derivative: (x) => (x === 0 ? null : 1 / (3 * Math.cbrt(x) ** 2)), x0: 0, note: 'At 0 the graph straightens to a vertical line: the difference quotient h^{−2/3} → ∞.' },
+  { id: 'cbrt', tex: '\\sqrt[3]{x}', f: Math.cbrt, derivative: (x) => (x === 0 ? null : 1 / (3 * Math.cbrt(x) ** 2)), x0: 0, note: 'At 0 the graph straightens to a vertical line: the difference quotient h^(−2/3) → ∞.' },
   { id: 'x2sin', tex: 'x^2\\sin(1/x)', f: xSquaredSin, derivative: xSquaredSinPrime, x0: 0, note: 'Differentiable at 0 with f′(0) = 0 (squeezed between ±x²), although f′ itself is discontinuous there.' },
   { id: 'takagi', tex: '\\text{Takagi } T', f: takagi, derivative: () => null, x0: 1 / 3, note: 'Continuous, nowhere differentiable: it stays rough at every scale. Dyadic slopes change by ±1 at each level.' },
   { id: 'weierstrass', tex: '\\textstyle\\sum 2^{-n}\\cos(3^n\\pi x)', f: (x) => weierstrass(x), derivative: () => null, x0: 0.3, note: 'Weierstrass-type function with a = 1/2, b = 3 (ab = 3/2 ≥ 1): nowhere differentiable by Hardy’s theorem.' },
