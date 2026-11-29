@@ -5,15 +5,11 @@ export default defineModule({
   summary:
     "Polynomial approximation with explicit remainders, and the gap between smooth and analytic functions.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 7,
   prerequisites: ['math/real-analysis/differentiation'],
-  tags: ['real analysis'],
-  outline: [
-    "Taylor polynomials; Peano, Lagrange and integral forms of the remainder",
-    "Error bounds in practice; Taylor series and their radius of convergence",
-    "e^{−1/x²}: smooth, every derivative at 0 vanishes, not analytic (and why ℂ explains it)",
-    "Borel’s theorem: every sequence is the sequence of derivatives at 0 of some smooth function (statement)",
-    "Visual: Taylor polynomials against the function, with the Lagrange bound drawn as an envelope",
+  tags: ['Taylor polynomial', 'Taylor series', 'Peano remainder', 'Lagrange remainder', 'analytic function', 'smooth non-analytic', 'radius of convergence', 'Borel lemma'],
+  references: [
+    { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 5', year: 1976 },
   ],
 })
