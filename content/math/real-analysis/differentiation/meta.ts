@@ -5,16 +5,14 @@ export default defineModule({
   summary:
     "The derivative as best linear approximation, the mean value theorems, and the surprising regularity of derivatives (Darboux) against the existence of continuous nowhere-differentiable functions.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 6,
   prerequisites: ['math/real-analysis/continuity'],
-  tags: ['real analysis'],
-  outline: [
-    "Derivative, chain rule, inverse function rule",
-    "Fermat, Rolle, Lagrange and Cauchy mean value theorems; monotonicity",
-    "Darboux’s theorem: derivatives have the intermediate value property",
-    "L’Hôpital’s rule with full hypotheses and a counterexample when they fail",
-    "Weierstrass’ continuous nowhere-differentiable function",
-    "Visual: zooming into a differentiable function (it straightens) and into Weierstrass’ (it never does)",
+  tags: ['derivative', 'chain rule', 'mean value theorem', 'Rolle', 'Cauchy mean value theorem', 'Darboux theorem', 'L’Hôpital', 'nowhere differentiable', 'Takagi function', 'Weierstrass function'],
+  references: [
+    { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 5', year: 1976 },
+    { authors: 'S. Abbott', title: 'Understanding Analysis', note: '2nd ed., Springer UTM, Ch. 5', year: 2015 },
+    { authors: 'G. H. Hardy', title: 'Weierstrass’s non-differentiable function', note: 'Transactions of the AMS 17(3), 301–325', year: 1916 },
+    { authors: 'R. P. Boas', title: 'Counterexamples to L’Hôpital’s rule', note: 'American Mathematical Monthly 93(8), 644–645', year: 1986 },
   ],
 })
