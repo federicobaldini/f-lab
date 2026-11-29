@@ -41,3 +41,16 @@ crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>
 - **New domain-wide primitive** → `src/viz/` (generic) or `src/viz/<area>/` (for example `src/viz/complex/`).
 - **New heavy computation** → `crates/<name>` plus a worker and client next to the component that uses it.
 - **New content metadata** → `src/registry/types.ts` (typed), and validate it in `registry.test.ts`.
+
+## Pending abstractions
+
+Code that is shared in principle but currently has a single user, or that is tied to complex analysis by accident. Rule: extract when the **second real user** appears (the `/new-module` skill checks this list), not before. Remove an item once it is done.
+
+| Item | Today | Trigger | Target |
+| --- | --- | --- | --- |
+| Plane kit point type | `Plane`, `PlanePoint`, `PlaneArrow` and `PlanePath` use the complex type `C = { re, im }`; tick labels end in `i` by default | first non-complex module that uses the plane (geometry, mechanics, vectors) | neutral `Vec2 = { x, y }` in `src/viz`, imaginary-unit suffix opt-in, complex modules adapt |
+| Plot with independent axes | missing: `Plane` forces equal x/y scale | first plot of one quantity against another (x(t), spectra, dose–response) | `src/viz/Plot.vue`: independent linear/log scales, units on axes, several series, tested axis logic |
+| Expression compiler | `crates/complex-field/src/expr.rs`, complex only | first module that evaluates user-typed real expressions (f(x), f(x,y), parametric curves, fields) | `crates/expr`, generic over the scalar (real or complex); `complex-field` depends on it |
+| Field colouring | `crates/complex-field/src/color.rs`, domain colouring only | first real scalar field shown as an image (temperature, potential, probability density) | perceptual colour maps and contour lines shared between real and complex renderers |
+| Special functions | `crates/complex-field/src/special.rs` (Γ) | a second special function or a second crate needs Γ | `crates/special` |
+| WASM worker client | `src/viz/complex/client.ts`, written for one crate | second WASM crate | generic helper: lazy worker, Comlink wrap, buffer transfer |
