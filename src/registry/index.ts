@@ -45,7 +45,8 @@ export const subjects: SubjectEntry[] = Object.entries(subjectFiles)
     const [domain, slug] = id.split('/') as [DomainId, string]
     return { ...meta, id, domain, slug, modules: modules.filter((m) => m.subject === id) }
   })
-  .sort((a, b) => DOMAINS[a.domain].order - DOMAINS[b.domain].order || a.order - b.order)
+  // Subjects are listed alphabetically by title within each domain.
+  .sort((a, b) => DOMAINS[a.domain].order - DOMAINS[b.domain].order || a.title.localeCompare(b.title, 'en'))
 
 export const subjectById = new Map(subjects.map((s) => [s.id, s]))
 

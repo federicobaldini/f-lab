@@ -48,10 +48,10 @@ export interface ModuleMeta {
   references?: Reference[]
 }
 
+/** Subjects are listed alphabetically by title within their domain, so there is no order field. */
 export interface SubjectMeta {
   title: string
   summary: string
-  order: number
 }
 
 /** Identity helpers that give meta.ts files type checking and editor completion. */

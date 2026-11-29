@@ -29,7 +29,7 @@ mkdirSync(subjectDir, { recursive: true })
 if (!existsSync(join(subjectDir, 'subject.ts'))) {
   writeFileSync(
     join(subjectDir, 'subject.ts'),
-    `import { defineSubject } from '@/registry/types'\n\nexport default defineSubject({\n  title: '${titleCase(subject)}',\n  summary: 'TODO: what this subject covers.',\n  order: 99,\n})\n`,
+    `import { defineSubject } from '@/registry/types'\n\nexport default defineSubject({\n  title: '${titleCase(subject)}',\n  summary: 'TODO: what this subject covers.',\n})\n`,
   )
   console.log(`created content/${domain}/${subject}/subject.ts`)
 }
