@@ -16,6 +16,7 @@ Node ≥ 22.12 is required (see `.nvmrc`).
 | `npm run check` | WASM build + `vue-tsc` + Vitest + `cargo test` + production build. **Run it before you declare any work done.** |
 | `npm test` | Vitest only (includes the registry integrity test) |
 | `npm run new-module -- <domain>/<subject>/<topic> ["Title"]` | scaffold a module from `templates/module/` |
+| `npm run next-module [-- N]` | rank the planned modules whose prerequisites are all written (what `/new-module` with no argument proposes) |
 | `npm run wasm -- --force` | rebuild all WASM crates |
 
 ## Layout

@@ -7,7 +7,7 @@ A module explains **one concept** at research and university level. It is writte
 - One module = one idea that fits in roughly 20–40 minutes of focused reading. If a topic needs more, split it into a **subject** (`content/<domain>/<subject>/`) with an ordered sequence of modules, as was done for Complex Analysis.
 - You may add the future parts of a sequence as **planned** modules: a `meta.ts` with `status: 'planned'` and an `outline`, and no `index.md`. They appear dashed in the library and graph, and they record the plan for later sessions.
 - Prerequisites are *direct* dependencies only. The app computes the transitive learning path.
-- Every subject opens with an **overview module** at `<subject>/overview` (`order: 0`, `level: 'introductory'`, no prerequisites, and never a prerequisite of other modules). It gives an informal introduction, the history, the main ideas without proofs and a map of the subject's modules. Its structure and its exceptions to the arc in style-guide §2 are in the "Subject overview modules" section of `.claude/skills/new-module/SKILL.md`. Keep its map current when you add or publish a module.
+- Every subject opens with an **overview module** at `<subject>/overview` (`order: 0`, `level: 'introductory'`, no prerequisites, and never a prerequisite of other modules). It gives an informal introduction, the history, the main ideas without proofs and a map of the subject's modules. Its structure and its exceptions to the arc in style-guide §2 are in the "Subject overview modules" section of `.claude/skills/new-module/SKILL.md`. Keep its map current when you add or publish a module. Write the overview before the subject's first module.
 
 ## 2. Files
 

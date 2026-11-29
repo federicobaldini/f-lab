@@ -1,15 +1,21 @@
 ---
 name: new-module
-description: Implement a new f-lab module (or a planned one) from the user's topic, notes and attached material. Use when the user asks to add, write or implement a module, topic or lesson, or types /new-module <domain>/<subject>/<topic>.
+description: Implement a new f-lab module (or a planned one) from the user's topic, notes and attached material. Use when the user asks to add, write or implement a module, topic or lesson, or types /new-module <domain>/<subject>/<topic>. With no argument, it proposes the next planned module to write and waits for confirmation.
 ---
 
 # Implement an f-lab module
 
-Arguments: a module id `<domain>/<subject>/<topic>` (kebab-case) or a topic description. The user may attach notes, PDFs or code as context.
+Arguments: a module id `<domain>/<subject>/<topic>` (kebab-case), a topic description, or nothing. The user may attach notes, PDFs or code as context.
+
+0. **Choose (only when no argument was given).** Run `npm run next-module`. It lists the planned modules whose prerequisites are all written, ranked: modules of a subject already started first, then those that unlock more planned modules, then reading order.
+   - Propose the first candidate and the next two as alternatives. For each, give one line on why (from the script's output) and the outline in `meta.ts`. If the script says the subject's overview is still planned, say that the overview will be written first.
+   - **Ask for confirmation and stop.** Write nothing until the user picks a module. They may pick an alternative or name a different one.
+   - Do not override the ranking with your own preference. If you think a lower-ranked module is the better choice, propose it as an alternative and say why.
 
 1. **Orient.** Read `CLAUDE.md`, `docs/module-authoring.md` and `docs/style-guide.md`, in particular the section for the module's domain. Read one reference module in full: `content/math/complex-analysis/holomorphy/` (index.md, model.ts, its component).
 2. **Place it.** If only a topic was given, choose a domain, subject and slug. Run `ls content/*/*/` to see what exists, and check whether a `planned` module already covers the topic (`grep -rl "status: 'planned'" content`). If the topic is too large for one module, propose a decomposition (published + planned modules) to the user before writing.
    - **Every subject has an overview module** at `content/<domain>/<subject>/overview/` (see "Subject overview modules" below). When you create a new subject, add its overview as a `planned` module in the same decomposition. When you add a module to a subject that has no overview, say so in the report.
+   - **The overview comes first.** Never write a subject's first module while its overview is still `planned`. Write the overview first (structure in "Subject overview modules" below), commit it, then write the module. The user's confirmation of the module covers the overview too, but name both in the proposal.
 3. **Scaffold.** Run `npm run new-module -- <id> "Title"`. A planned module keeps its `meta.ts`; its `outline` is your brief.
 4. **Design before you write.** Decide (a) the 3–6 sections, (b) the theorems and which ones get full proofs, (c) one to three figures, each tied to a specific statement the reader can check, (d) what goes into `model.ts` and how to test it, and (e) whether anything needs Rust (usually not). Reuse `src/viz` and `src/numerics`.
 5. **Check for shared logic.** For each piece of logic, component or Rust code you plan to write, search `src/viz`, `src/numerics`, `crates/` and the other modules' `model.ts` and `components/` for something that does the same thing.
