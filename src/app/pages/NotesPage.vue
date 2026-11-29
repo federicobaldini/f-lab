@@ -5,7 +5,7 @@ import { fold } from '@/glossary/text'
 import { moduleById, modules, subjectById } from '@/registry'
 import type { Highlight } from '@/notes/model'
 import { sanitizePassage } from '@/notes/sanitize'
-import { exportNotes, highlights, importNotes, moduleNotes, removeHighlight, saved } from '@/notes/store'
+import { exportNotes, highlights, importNotes, moduleNotes, readModules, removeHighlight, saved } from '@/notes/store'
 
 document.title = 'Notes · f-lab'
 
@@ -47,6 +47,8 @@ const groups = computed<ModuleGroup[]>(() => {
 })
 
 const total = computed(() => highlights.value.length + Object.keys(moduleNotes.value).length)
+/** Export also carries the read marks, so it is useful even without notes. */
+const exportable = computed(() => total.value + readModules.value.size)
 const passages = new Map<string, string>()
 function passage(h: Highlight): string {
   if (!h.html) return ''
@@ -92,7 +94,7 @@ function remove(h: Highlight) {
 
     <div class="notes-tools">
       <input v-model="filter" type="search" class="search" placeholder="Filter notes…" aria-label="Filter notes" />
-      <button type="button" class="tool-button" :disabled="!total" @click="download">Export</button>
+      <button type="button" class="tool-button" :disabled="!exportable" @click="download">Export</button>
       <label class="tool-button">
         Import
         <input type="file" accept="application/json,.json" class="visually-hidden" @change="upload" />
@@ -101,7 +103,7 @@ function remove(h: Highlight) {
     <p class="notes-status muted" role="status">
       <template v-if="message">{{ message }}</template>
       <template v-else-if="!saved">This browser is not saving notes right now. Export them so they are not lost.</template>
-      <template v-else>Notes are kept in this browser only. Export them to keep a copy or to move them to another device.</template>
+      <template v-else>Notes and read marks are kept in this browser only. Export them to keep a copy or to move them to another device.</template>
     </p>
 
     <p v-if="!total" class="empty-state">

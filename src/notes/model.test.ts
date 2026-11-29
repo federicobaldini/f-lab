@@ -27,6 +27,16 @@ describe('parseNotes', () => {
     expect(Object.keys(parsed.notes)).toEqual(['math/x/y'])
   })
 
+  it('keeps read marks and accepts exports without them', () => {
+    const parsed = parseNotes({
+      version: 1,
+      highlights: [],
+      read: { 'math/x/y': { read: true, updated: 4 }, 'math/x/z': { read: false, updated: 5 }, bad: { read: 'yes' } },
+    })
+    expect(parsed.read).toEqual({ 'math/x/y': { read: true, updated: 4 }, 'math/x/z': { read: false, updated: 5 } })
+    expect(parseNotes({ version: 1, highlights: [] }).read).toEqual({})
+  })
+
   it('returns empty notes for anything else', () => {
     expect(parseNotes('nope')).toEqual(emptyNotes())
     expect(parseNotes({ version: 2, highlights: [h('a', 1)] })).toEqual(emptyNotes())
@@ -44,5 +54,15 @@ describe('mergeNotes', () => {
       ['3', ''],
     ])
     expect(merged.notes.m!.text).toBe('A')
+  })
+
+  it('keeps the more recent read mark, so an unmark survives an older import', () => {
+    const a = { ...emptyNotes(), read: { m: { read: false, updated: 9 }, n: { read: true, updated: 1 } } }
+    const b = { ...emptyNotes(), read: { m: { read: true, updated: 2 }, o: { read: true, updated: 3 } } }
+    expect(mergeNotes(a, b).read).toEqual({
+      m: { read: false, updated: 9 },
+      n: { read: true, updated: 1 },
+      o: { read: true, updated: 3 },
+    })
   })
 })

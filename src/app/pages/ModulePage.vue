@@ -4,6 +4,8 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import FindInPage from '@/glossary/FindInPage.vue'
 import Annotations from '@/notes/Annotations.vue'
 import ModuleNote from '@/notes/ModuleNote.vue'
+import ReadToggle from '@/notes/ReadToggle.vue'
+import { readModules } from '@/notes/store'
 import { dependents, learningPath } from '@/registry/graph'
 import { DOMAINS, moduleById, modules, subjectById } from '@/registry'
 import ModuleBadges from '../components/ModuleBadges.vue'
@@ -129,7 +131,7 @@ watch(
       <header class="module-header">
         <h1>{{ entry.title }}</h1>
         <p class="lede">{{ entry.summary }}</p>
-        <ModuleBadges :level="entry.level" :status="entry.status" />
+        <ModuleBadges :level="entry.level" :status="entry.status" :read="readModules.has(entry.id)" />
         <div v-if="prerequisites.length" class="prereqs">
           <span class="muted">Prerequisites:</span>
           <RouterLink v-for="p in prerequisites" :key="p.id" :to="`/${p.id}`" :class="p.status">{{ p.title }}</RouterLink>
@@ -147,6 +149,7 @@ watch(
         <Annotations :key="`notes-${id}`" :root="prose" :module="id" :focus="focusHighlight" />
         <FindInPage v-if="find" :root="prose" :query="find" :anchor="route.hash.slice(1) || null" @close="stopFind" />
         <ModuleNote :module="id" />
+        <ReadToggle :module="id" />
       </template>
       <section v-else class="planned">
         <p>This module is <strong>planned</strong>. It will cover:</p>

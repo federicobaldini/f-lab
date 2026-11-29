@@ -317,6 +317,10 @@ code {
 .badge[data-status='planned'] {
   border-style: dashed;
 }
+.badge.read {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .badge[data-status='draft'] {
   border-color: var(--c4);
   color: var(--c4);
@@ -962,6 +966,16 @@ select,
   font-size: 2.4rem;
   margin: 0 0 0.6rem;
 }
+.graph-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+}
+.graph-progress {
+  margin: 0.8rem 0 0;
+  font-size: 0.88rem;
+}
 .graph-scroll {
   overflow: auto;
   margin-top: 1.5rem;
@@ -992,16 +1006,24 @@ select,
   stroke: var(--accent);
   stroke-width: 2;
 }
-.graph-node.planned rect {
+.graph-node.dashed rect {
   stroke-dasharray: 4 3;
   fill: transparent;
+}
+.graph-node.read rect {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  stroke: var(--accent);
+}
+.graph-check {
+  font-size: 13px;
+  fill: var(--accent);
 }
 .graph-title {
   font-size: 13px;
   fill: var(--ink);
   font-weight: 600;
 }
-.graph-node.planned .graph-title {
+.graph-node.dashed .graph-title {
   fill: var(--ink-2);
   font-weight: 500;
 }
@@ -1234,6 +1256,19 @@ select,
 .module-note .aside-title {
   margin: 0 0 0.6rem;
   font-weight: 400;
+}
+.read-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
+}
+.btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
 }
 .module-note-meta {
   margin: 0.4rem 0 0;

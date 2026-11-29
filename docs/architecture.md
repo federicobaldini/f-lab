@@ -36,6 +36,7 @@ crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>
 ## Reader notes and the index
 
 - **Highlights and comments** (`src/notes/`) are stored in `localStorage` and can be exported to or imported from JSON. A highlight is found again by its text and a little context, not by DOM position, so it survives layout changes and small edits. Formula MathML, figures and controls are not part of the anchored text, and a selection that touches a formula widens to the whole formula. Highlights are drawn with the CSS Custom Highlight API, so the module DOM is never modified.
+- **Read marks** are stored with the notes (`read` in the notes JSON, one entry per module with its time) and travel with the same export. Unmarking keeps the entry as `read: false`, so merging an older export does not bring the mark back. The knowledge graph has two views: *Availability* (planned modules dashed) and *Reading progress* (`?view=progress`, unread modules dashed).
 - **The index** (`/index`) is built from the parsed Markdown, not from word counts. Its terms are bold text (inside definition boxes, the defined term), box names, headings, and module titles and tags. Every paragraph is kept too, so a search also lists the paragraphs that mention a word. Stopwords and words under three letters are not searched. Writing `**term**` inside a `::: definition` is what puts a term in the index as *defined*.
 
 ## Hosting

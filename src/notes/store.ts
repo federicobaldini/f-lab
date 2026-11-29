@@ -33,6 +33,8 @@ if (typeof window !== 'undefined')
 
 export const highlights = computed(() => data.value.highlights)
 export const moduleNotes = computed(() => data.value.notes)
+/** Ids of the modules the reader has marked as read. */
+export const readModules = computed(() => new Set(Object.entries(data.value.read).flatMap(([id, r]) => (r.read ? [id] : []))))
 export const highlightsOf = (module: string) => data.value.highlights.filter((h) => h.module === module)
 
 export function addHighlight(h: Pick<Highlight, 'module' | 'quote' | 'prefix' | 'suffix' | 'html'>): Highlight {
@@ -60,6 +62,12 @@ export function setModuleNote(module: string, text: string) {
   if ((data.value.notes[module]?.text ?? '') === text) return
   if (text) data.value.notes[module] = { text, updated: Date.now() }
   else delete data.value.notes[module]
+  save()
+}
+
+export function setRead(module: string, read: boolean) {
+  if ((data.value.read[module]?.read ?? false) === read) return
+  data.value.read[module] = { read, updated: Date.now() }
   save()
 }
 

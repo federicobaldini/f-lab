@@ -1,6 +1,7 @@
 /**
- * The reader's notes: highlighted passages with an optional comment, and one free note
- * per module. They live in the browser (localStorage) and can be exported to a JSON file.
+ * The reader's notes: highlighted passages with an optional comment, one free note per
+ * module, and which modules they have marked as read. They live in the browser
+ * (localStorage) and can be exported to a JSON file.
  */
 
 export interface Highlight {
@@ -23,14 +24,25 @@ export interface ModuleNote {
   updated: number
 }
 
+/**
+ * Whether the reader has marked a module as read. Unmarking keeps the entry with `read: false`,
+ * so that merging an older export does not bring the mark back.
+ */
+export interface ReadMark {
+  read: boolean
+  updated: number
+}
+
 export interface NotesData {
   version: 1
   highlights: Highlight[]
   /** Module id → note. */
   notes: Record<string, ModuleNote>
+  /** Module id → read mark. Absent in exports made before the mark existed. */
+  read: Record<string, ReadMark>
 }
 
-export const emptyNotes = (): NotesData => ({ version: 1, highlights: [], notes: {} })
+export const emptyNotes = (): NotesData => ({ version: 1, highlights: [], notes: {}, read: {} })
 
 const MAX_TEXT = 20_000
 const str = (v: unknown, max = MAX_TEXT) => (typeof v === 'string' ? v.slice(0, max) : '')
@@ -59,10 +71,14 @@ export function parseNotes(raw: unknown): NotesData {
     for (const [module, n] of Object.entries(raw.notes)) {
       if (isObject(n) && str(n.text)) data.notes[module] = { text: str(n.text), updated: num(n.updated) }
     }
+  if (isObject(raw.read))
+    for (const [module, r] of Object.entries(raw.read)) {
+      if (isObject(r) && typeof r.read === 'boolean') data.read[module.slice(0, 200)] = { read: r.read, updated: num(r.updated) }
+    }
   return data
 }
 
-/** Both sets of notes; where both have the same highlight or module note, the more recent wins. */
+/** Both sets of notes; where both have the same highlight, module note or read mark, the more recent wins. */
 export function mergeNotes(a: NotesData, b: NotesData): NotesData {
   const byId = new Map(a.highlights.map((h) => [h.id, h]))
   for (const h of b.highlights) {
@@ -74,7 +90,12 @@ export function mergeNotes(a: NotesData, b: NotesData): NotesData {
     const mine = notes[module]
     if (!mine || n.updated > mine.updated) notes[module] = n
   }
-  return { version: 1, highlights: [...byId.values()].sort((x, y) => x.created - y.created), notes }
+  const read = { ...a.read }
+  for (const [module, r] of Object.entries(b.read)) {
+    const mine = read[module]
+    if (!mine || r.updated > mine.updated) read[module] = r
+  }
+  return { version: 1, highlights: [...byId.values()].sort((x, y) => x.created - y.created), notes, read }
 }
 
 export const newId = () =>

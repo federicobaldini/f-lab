@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import type { ModuleEntry } from '@/registry'
+import { readModules } from '@/notes/store'
 import ModuleBadges from './ModuleBadges.vue'
 
 defineProps<{ module: ModuleEntry; index?: number }>()
@@ -12,7 +13,7 @@ defineProps<{ module: ModuleEntry; index?: number }>()
     <span class="module-card-body">
       <span class="module-card-title">{{ module.title }}</span>
       <span class="module-card-summary">{{ module.summary }}</span>
-      <ModuleBadges :level="module.level" :status="module.status" />
+      <ModuleBadges :level="module.level" :status="module.status" :read="readModules.has(module.id)" />
     </span>
   </RouterLink>
 </template>
