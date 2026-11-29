@@ -3,7 +3,7 @@
  * An SVG coordinate plane with equal x/y scale. Children draw in world coordinates
  * through the scoped slot ({ X, Y }) or via injected context (PlanePoint, PlanePath, …).
  */
-import { computed, provide, ref } from 'vue'
+import { computed, provide, ref, useId } from 'vue'
 import { c } from '@/numerics/complex'
 import { formatTick, multiplesIn } from './axis'
 import { PLANE, type View } from './plane'
@@ -21,9 +21,11 @@ const props = withDefaults(
     unitCircle?: boolean
     /** Suffix for imaginary-axis tick labels. */
     imagUnit?: string
+    /** Clip the slot content to the plane (for curves that run off to infinity). */
+    clip?: boolean
     label: string
   }>(),
-  { width: 480, grid: 1, ticks: 1, axes: true, unitCircle: false, imagUnit: 'i' },
+  { width: 480, grid: 1, ticks: 1, axes: true, unitCircle: false, imagUnit: 'i', clip: false },
 )
 
 const v = computed(() => props.view)
@@ -49,6 +51,7 @@ const tickY = computed(() => (props.ticks ? multiplesIn(v.value.yMin, v.value.yM
 const clamp = (t: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, t))
 const axisY = computed(() => clamp(Y(0), 0, height.value))
 const axisX = computed(() => clamp(X(0), 0, props.width))
+const clipId = `plane-clip-${useId()}`
 </script>
 
 <template>
@@ -64,6 +67,11 @@ const axisX = computed(() => clamp(X(0), 0, props.width))
       <text v-for="x in tickX" :key="'tx' + x" :x="X(x)" :y="axisY + 14" text-anchor="middle">{{ formatTick(x) }}</text>
       <text v-for="y in tickY" :key="'ty' + y" :x="axisX - 5" :y="Y(y) + 4" text-anchor="end">{{ formatTick(y) }}{{ imagUnit }}</text>
     </g>
-    <slot :X="X" :Y="Y" :scale="scale" />
+    <defs v-if="clip">
+      <clipPath :id="clipId"><rect x="0" y="0" :width="width" :height="height" /></clipPath>
+    </defs>
+    <g :clip-path="clip ? `url(#${clipId})` : undefined">
+      <slot :X="X" :Y="Y" :scale="scale" />
+    </g>
   </svg>
 </template>
