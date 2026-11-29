@@ -115,3 +115,20 @@ export function distanceToPolygon(vertices: readonly C[], p: C): number {
   }
   return best
 }
+
+/**
+ * ∫_a^b f(x) dx for real f by composite Gauss–Legendre quadrature (`panels` equal sub-intervals,
+ * `order` nodes each). Exact for polynomials of degree ≤ 2·order − 1 on each panel.
+ */
+export function integrateReal(f: (x: number) => number, a: number, b: number, { panels = 32, order = 10 }: { panels?: number; order?: number } = {}): number {
+  const { nodes, weights } = gaussLegendre(order)
+  const h = (b - a) / panels
+  let total = 0
+  for (let p = 0; p < panels; p++) {
+    const mid = a + (p + 0.5) * h
+    let acc = 0
+    for (let q = 0; q < order; q++) acc += weights[q]! * f(mid + (h / 2) * nodes[q]!)
+    total += (acc * h) / 2
+  }
+  return total
+}
