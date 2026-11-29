@@ -3,6 +3,7 @@
  * linear Diophantine equations, the sieve of Eratosthenes and factorisation.
  * All inputs are safe integers (|n| < 2^53); the figures stay far below that.
  */
+import { primesUpTo } from '@/numerics/primes'
 
 /** Quotient and remainder with 0 ≤ r < |b| (the division theorem), for any integer a and b ≠ 0. */
 export function divMod(a: number, b: number): { q: number; r: number } {
@@ -130,13 +131,6 @@ export function sieve(N: number): Int32Array {
   return crossedBy
 }
 
-export function primesUpTo(N: number): number[] {
-  const s = sieve(N)
-  const out: number[] = []
-  for (let n = 2; n <= N; n++) if (s[n] === 0) out.push(n)
-  return out
-}
-
 export function isPrime(n: number): boolean {
   if (!Number.isInteger(n) || n < 2) return false
   for (let p = 2; p * p <= n; p++) if (n % p === 0) return false
@@ -181,7 +175,7 @@ export type SieveCell = { n: number; status: 'unit' | 'prime' | 'open' | 'crosse
  * any composite below that square has a prime factor among p_1, …, p_passes and is already crossed out.
  */
 export function sieveState(N: number, passes: number) {
-  const primes = primesUpTo(Math.max(2, Math.floor(Math.sqrt(N)) + 1))
+  const primes = Array.from(primesUpTo(Math.max(2, Math.floor(Math.sqrt(N)) + 1)))
   // The passes that the sieve makes on 1..N: primes with p² ≤ N.
   const passPrimes = primes.filter((p) => p * p <= N)
   const k = Math.min(Math.max(0, passes), passPrimes.length)

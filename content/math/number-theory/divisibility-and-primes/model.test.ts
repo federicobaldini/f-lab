@@ -9,11 +9,11 @@ import {
   hIrreducible,
   isPrime,
   latticeSolutions,
-  primesUpTo,
   sieve,
   sieveState,
   squareTiling,
 } from './model'
+import { primesUpTo } from '@/numerics/primes'
 
 describe('division theorem', () => {
   it('gives 0 ≤ r < |b| and a = qb + r for all signs', () => {

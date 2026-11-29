@@ -1,9 +1,8 @@
 /**
  * Γ and ζ, numerically: Stirling's asymptotic series for log Γ(x) and its optimal truncation, and
- * prime counting against x/log x and the offset logarithmic integral Li(x). Pure logic, no Vue.
+ * the trigonometric inequality behind ζ(1 + it) ≠ 0. Prime counting is in @/numerics/primes. Pure logic, no Vue.
  * (Complex ζ and Γ for the phase portraits are evaluated in Rust: crates/special.)
  */
-import { integrateReal } from '@/numerics/quadrature'
 
 /** Bernoulli numbers B_2, B_4, …, B_24. */
 export const BERNOULLI = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510, 43867 / 798, -174611 / 330, 854513 / 138, -236364091 / 2730]
@@ -35,44 +34,6 @@ export function logGamma(x: number): number {
 
 /** |Stirling(x, K) − log Γ(x)| for K = 0, …, Kmax. */
 export const stirlingErrors = (x: number, Kmax: number) => Array.from({ length: Kmax + 1 }, (_, K) => Math.abs(stirling(x, K) - logGamma(x)))
-
-// ── primes ─────────────────────────────────────────────────────────────────
-
-/** Sieve of Eratosthenes up to n: returns the sorted primes. */
-export function primesUpTo(n: number): Uint32Array {
-  const composite = new Uint8Array(n + 1)
-  const out: number[] = []
-  for (let p = 2; p <= n; p++) {
-    if (composite[p]) continue
-    out.push(p)
-    for (let q = p * p; q <= n; q += p) composite[q] = 1
-  }
-  return Uint32Array.from(out)
-}
-
-/** π(x) for each x in xs (xs increasing), from a sorted prime list. */
-export function primeCounts(primes: Uint32Array, xs: readonly number[]): number[] {
-  const out: number[] = []
-  let i = 0
-  for (const x of xs) {
-    while (i < primes.length && primes[i]! <= x) i++
-    out.push(i)
-  }
-  return out
-}
-
-/** Offset logarithmic integral Li(x) = ∫₂^x dt/log t (no constant needed). Integrated in u = log t, where the integrand e^u/u is smooth on the whole range. */
-export const Li = (x: number) => (x <= 2 ? 0 : integrateReal((u) => Math.exp(u) / u, Math.LN2, Math.log(x), { panels: 64, order: 10 }))
-
-/** Chebyshev θ(x) = Σ_{p ≤ x} log p. */
-export function chebyshevTheta(primes: Uint32Array, x: number): number {
-  let s = 0
-  for (const p of primes) {
-    if (p > x) break
-    s += Math.log(p)
-  }
-  return s
-}
 
 /** The nonnegativity behind ζ(1 + it) ≠ 0: 3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ≥ 0. */
 export const mertensTrig = (theta: number) => 3 + 4 * Math.cos(theta) + Math.cos(2 * theta)

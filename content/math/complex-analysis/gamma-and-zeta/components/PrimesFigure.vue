@@ -2,7 +2,7 @@
 /** π(x) against x/log x and Li(x), and θ(x)/x, for x up to two million (sieve of Eratosthenes). */
 import { computed, shallowRef } from 'vue'
 import { Figure, Plot, PlotRule, PlotSeries, Readout } from '@/viz'
-import { Li, primeCounts, primesUpTo } from '../model'
+import { Li, primeCounts, primesUpTo } from '@/numerics/primes'
 
 const XMAX = 2_000_000
 const primes = shallowRef(primesUpTo(XMAX))

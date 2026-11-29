@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chebyshevTheta, Li, logGamma, mertensTrig, primeCounts, primesUpTo, stirling, stirlingErrors } from './model'
+import { logGamma, mertensTrig, stirling, stirlingErrors } from './model'
 
 describe('log Γ and Stirling', () => {
   it('special values', () => {
@@ -24,18 +24,7 @@ describe('log Γ and Stirling', () => {
   })
 })
 
-describe('primes', () => {
-  const primes = primesUpTo(1_000_000)
-  it('the sieve: π(100) = 25, π(1000) = 168', () => {
-    expect(primeCounts(primes, [100, 1000])).toEqual([25, 168])
-  })
-  it('π(x) is closer to Li(x) than to x/log x, and θ(x)/x → 1', () => {
-    const x = 1_000_000
-    const [pi] = primeCounts(primes, [x])
-    expect(Math.abs(pi! - Li(x)) / pi!).toBeLessThan(0.005)
-    expect(Math.abs(pi! - x / Math.log(x)) / pi!).toBeGreaterThan(0.05)
-    expect(Math.abs(chebyshevTheta(primes, x) / x - 1)).toBeLessThan(0.01)
-  })
+describe('zeta on Re s = 1', () => {
   it('3 + 4 cos θ + cos 2θ ≥ 0', () => {
     for (let t = 0; t < 7; t += 0.01) expect(mertensTrig(t)).toBeGreaterThanOrEqual(-1e-12)
   })
