@@ -14,7 +14,7 @@ The reader is a serious student or researcher. They want the idea that makes the
 
 ## 2. The arc of a module
 
-Every module follows this arc, though sections may merge:
+Every module follows this arc, though sections may merge. Subject overview modules are the one exception (no proofs, optional exercises); see [module-authoring.md](module-authoring.md) §1.
 
 1. **Intuition**: the picture to keep in mind, often in an `::: intuition` box or as the opening of a section.
 2. **Figure**: the reader *sees* the phenomenon before reading the formal statement.
