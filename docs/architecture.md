@@ -1,0 +1,43 @@
+# Architecture
+
+## Goals
+
+1. **Adding content is cheap.** A module is a folder, discovered automatically. Its structure is fixed, so a session with only `CLAUDE.md` and this folder can produce a new module of consistent quality.
+2. **Each page pays only for what it uses.** Every module is a separate lazy chunk. WebAssembly and workers load only on pages that use them. Prose math costs no JavaScript.
+3. **Correctness is checked by machine.** Numerics are unit-tested in TS and Rust. The content graph (prerequisites, statuses, files) is validated by a test, and invalid TeX fails the build.
+
+## Data flow
+
+```
+content/**/meta.ts ──(import.meta.glob, eager)──► src/registry ──► library, subject pages, graph, module header
+content/**/index.md ──(glob, lazy)──► unplugin-vue-markdown + build/markdown.ts ──► Vue component per module
+crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>/ ──► Web Worker (Comlink) ──► components
+```
+
+## Rendering choices
+
+| Need | Tool | Reason |
+|---|---|---|
+| Diagrams, draggable geometry | SVG (`Plane` + friends) | Crisp, accessible, styleable with CSS tokens, cheap for up to about 10⁴ elements |
+| Per-pixel fields (phase portraits, heat maps) | Rust → WASM in a worker, drawn to `<canvas>` | 10⁵–10⁶ evaluations per frame without blocking the UI; low resolution while dragging, full resolution when idle |
+| 3D (future: molecules, surfaces, fields) | add TresJS / three.js in a module-local component | Loaded only by modules that use it |
+| Prose math | KaTeX at build time | No runtime cost; build fails on errors |
+| Live labels | `<Tex>` (KaTeX at runtime) | Shared chunk, cached across modules |
+
+## Markdown pipeline
+
+`unplugin-vue-markdown` (on `markdown-exit`, a markdown-it fork) compiles `index.md` into a Vue SFC. `build/markdown.ts`:
+
+- replaces the `markdown-it-texmath` renderers with KaTeX output wrapped in `v-pre`, so that Vue never parses `{{` inside math;
+- registers `::: <kind> [Name]` containers for theorem-like environments, with one shared counter per page;
+- adds heading anchors (`##`, `###`) for the table of contents.
+
+## Hosting
+
+`npm run build` produces a static site in `dist/` and can be deployed on any static host. `public/_redirects` gives SPA fallback on Cloudflare Pages and Netlify. On GitHub Pages, set `base` in `vite.config.ts` and add a 404 fallback.
+
+## Extension points
+
+- **New domain-wide primitive** → `src/viz/` (generic) or `src/viz/<area>/` (for example `src/viz/complex/`).
+- **New heavy computation** → `crates/<name>` plus a worker and client next to the component that uses it.
+- **New content metadata** → `src/registry/types.ts` (typed), and validate it in `registry.test.ts`.

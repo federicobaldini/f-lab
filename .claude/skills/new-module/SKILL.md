@@ -1,0 +1,16 @@
+---
+name: new-module
+description: Implement a new f-lab module (or a planned one) from the user's topic, notes and attached material. Use when the user asks to add, write or implement a module, topic or lesson, or types /new-module <domain>/<subject>/<topic>.
+---
+
+# Implement an f-lab module
+
+Arguments: a module id `<domain>/<subject>/<topic>` (kebab-case) or a topic description. The user may attach notes, PDFs or code as context.
+
+1. **Orient.** Read `CLAUDE.md` and `docs/module-authoring.md`. Read one reference module in full: `content/math/complex-analysis/holomorphy/` (index.md, model.ts, its component).
+2. **Place it.** If only a topic was given, choose a domain, subject and slug. Run `ls content/*/*/` to see what exists, and check whether a `planned` module already covers the topic (`grep -rl "status: 'planned'" content`). If the topic is too large for one module, propose a decomposition (published + planned modules) to the user before writing.
+3. **Scaffold.** Run `npm run new-module -- <id> "Title"`. A planned module keeps its `meta.ts`; its `outline` is your brief.
+4. **Design before you write.** Decide (a) the 3–6 sections, (b) the theorems and which ones get full proofs, (c) one to three figures, each tied to a specific statement the reader can check, (d) what goes into `model.ts` and how to test it, and (e) whether anything needs Rust (usually not). Reuse `src/viz` and `src/numerics`.
+5. **Write** `model.ts` and its tests first, then the components, then `index.md`, then complete `meta.ts` (summary, level, prerequisites, tags, references with no invented details). Everything in English.
+6. **Verify.** Run `npm run check` and fix everything. Then run `npm run dev` and check the page renders: no console errors, both themes, a narrow viewport.
+7. **Report.** Give the module's URL path, what it covers, the figures, and the planned follow-ups you added or suggest.
