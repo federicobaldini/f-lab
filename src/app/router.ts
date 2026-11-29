@@ -1,0 +1,20 @@
+import { createRouter, createWebHistory } from 'vue-router'
+
+export const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
+    { path: '/graph', name: 'graph', component: () => import('./pages/GraphPage.vue') },
+    { path: '/:domain/:subject', name: 'subject', component: () => import('./pages/SubjectPage.vue'), props: true },
+    { path: '/:domain/:subject/:topic', name: 'module', component: () => import('./pages/ModulePage.vue'), props: true },
+    { path: '/:rest(.*)*', name: 'not-found', component: () => import('./pages/NotFoundPage.vue') },
+  ],
+  scrollBehavior(to, _from, saved) {
+    if (saved) return saved
+    if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
+    return { top: 0 }
+  },
+})
+
+/** Route location of a module or subject id ("math/complex-analysis[/topic]"). */
+export const linkTo = (id: string) => `/${id}`

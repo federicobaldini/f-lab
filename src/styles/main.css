@@ -1,0 +1,921 @@
+/* ───────────────────────── tokens ───────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #1b1d22;
+  --ink-2: #4a4e57;
+  --muted: #7b7f88;
+  --line: #dcd8cf;
+  --line-strong: #b9b4a8;
+  --accent: #1f4e8c;
+  --accent-soft: #e3ebf6;
+  --good: #2f7d4f;
+  --bad: #b23b3b;
+
+  /* figure palette (validated for contrast on --surface in both themes) */
+  --c1: #2563c9;
+  --c2: #d1495b;
+  --c3: #2a9d6f;
+  --c4: #e09a26;
+  --c5: #7a4fc4;
+  --grid: #e7e3da;
+  --axis: #9b968b;
+
+  --env-theorem: #1f4e8c;
+  --env-definition: #2a7a5e;
+  --env-remark: #8a6d2f;
+  --env-example: #6a4c9c;
+
+  --font-prose: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --measure: 44rem;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #121418;
+    --surface: #1a1d23;
+    --surface-2: #22262d;
+    --ink: #e8e6e1;
+    --ink-2: #b9bcc4;
+    --muted: #868b95;
+    --line: #2e333b;
+    --line-strong: #454b55;
+    --accent: #8db4ec;
+    --accent-soft: #1e2a3b;
+    --good: #6cc08f;
+    --bad: #ec7d7d;
+    --c1: #6ea2f0;
+    --c2: #ef7a89;
+    --c3: #5ccb9c;
+    --c4: #f0b65a;
+    --c5: #a98ae6;
+    --grid: #262a31;
+    --axis: #5b616b;
+    --env-theorem: #8db4ec;
+    --env-definition: #6cc0a1;
+    --env-remark: #d4b26a;
+    --env-example: #b49ae6;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121418;
+  --surface: #1a1d23;
+  --surface-2: #22262d;
+  --ink: #e8e6e1;
+  --ink-2: #b9bcc4;
+  --muted: #868b95;
+  --line: #2e333b;
+  --line-strong: #454b55;
+  --accent: #8db4ec;
+  --accent-soft: #1e2a3b;
+  --good: #6cc08f;
+  --bad: #ec7d7d;
+  --c1: #6ea2f0;
+  --c2: #ef7a89;
+  --c3: #5ccb9c;
+  --c4: #f0b65a;
+  --c5: #a98ae6;
+  --grid: #262a31;
+  --axis: #5b616b;
+  --env-theorem: #8db4ec;
+  --env-definition: #6cc0a1;
+  --env-remark: #d4b26a;
+  --env-example: #b49ae6;
+}
+
+/* ───────────────────────── base ───────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* ───────────────────────── shell ───────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem max(16px, calc((100vw - 76rem) / 2));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  font-family: var(--font-prose);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1.3em;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  font-size: 0.93rem;
+}
+.site-header nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.site-header nav a.router-link-exact-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+.site-main {
+  padding: 0 16px 6rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+/* ───────────────────────── library ───────────────────────── */
+.hero {
+  padding: 4rem 0 2rem;
+  max-width: 46rem;
+}
+.hero h1 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.hero p {
+  color: var(--ink-2);
+  font-size: 1.1rem;
+}
+.search {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.domain {
+  margin-top: 2.5rem;
+}
+.domain h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+.empty {
+  font-size: 0.9rem;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.subject-card,
+.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.subject-card:hover,
+.module-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.subject-title,
+.module-card-title {
+  font-family: var(--font-prose);
+  font-size: 1.25rem;
+}
+.subject-summary,
+.module-card-summary {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.subject-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: auto;
+}
+.module-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.module-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.module-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.module-card.planned {
+  border-style: dashed;
+  background: transparent;
+}
+.module-card.planned .module-card-title {
+  color: var(--ink-2);
+}
+.module-index {
+  font-family: var(--font-prose);
+  font-size: 1.4rem;
+  color: var(--muted);
+  min-width: 1.6rem;
+  text-align: right;
+}
+.badges {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.badge[data-level='graduate'],
+.badge[data-level='research'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.badge[data-status='planned'] {
+  border-style: dashed;
+}
+.badge[data-status='draft'] {
+  border-color: var(--c4);
+  color: var(--c4);
+}
+
+/* ───────────────────────── subject / module pages ───────────────────────── */
+.subject-page,
+.module-page {
+  max-width: var(--measure);
+}
+.subject-page {
+  margin: 0 auto;
+  padding-top: 2.5rem;
+}
+.breadcrumbs {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 2rem 0 0.5rem;
+}
+.subject-page h1,
+.module-header h1 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin: 0.2rem 0 0.8rem;
+}
+.lede {
+  font-family: var(--font-prose);
+  font-size: 1.2rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.module-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+}
+@media (min-width: 1180px) {
+  .module-layout {
+    grid-template-columns: 13rem minmax(0, var(--measure)) 13rem;
+    gap: 2.5rem;
+  }
+}
+.module-aside {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .module-aside {
+    display: block;
+  }
+}
+.toc {
+  position: sticky;
+  top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  padding-top: 7rem;
+  max-width: 9.5rem;
+}
+.toc a {
+  color: var(--ink-2);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.toc a:hover {
+  color: var(--accent);
+}
+.toc .toc-l3 {
+  padding-left: 0.8rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.aside-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+.prereqs,
+.used-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: baseline;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.prereqs a.planned,
+.used-by a.planned {
+  color: var(--muted);
+  text-decoration-style: dashed;
+}
+.path ol {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}
+.module-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+.planned {
+  font-family: var(--font-prose);
+  font-size: 1.1rem;
+}
+.references {
+  margin-top: 3rem;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.references h2 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+}
+.module-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.pager a {
+  text-decoration: none;
+  font-weight: 500;
+}
+.not-found {
+  padding-top: 4rem;
+}
+
+/* ───────────────────────── prose ───────────────────────── */
+.prose {
+  font-family: var(--font-prose);
+  font-size: 1.13rem;
+  line-height: 1.65;
+  counter-reset: h2;
+}
+.prose h2 {
+  font-weight: 500;
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+  margin: 3rem 0 0.8rem;
+  line-height: 1.2;
+  counter-increment: h2;
+}
+.prose h2::before {
+  content: counter(h2) '\2002';
+  color: var(--muted);
+}
+.prose h3 {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0.8rem 0;
+}
+.prose li + li {
+  margin-top: 0.25rem;
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 1.2rem 0;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+  text-align: left;
+}
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+  margin: 0.8rem 0;
+  position: relative;
+}
+.math-display.has-eqno {
+  padding-right: 3rem;
+}
+.math-display .eqno {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.katex {
+  font-size: 1.05em;
+}
+
+/* theorem-like environments */
+.env {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.env > :last-child {
+  margin-bottom: 0;
+}
+.env-head {
+  margin-top: 0 !important;
+}
+.env-kind {
+  font-weight: 700;
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.env-name {
+  font-style: italic;
+}
+.env-theorem,
+.env-lemma,
+.env-proposition,
+.env-corollary {
+  border-left-color: var(--env-theorem);
+}
+.env-theorem .env-kind,
+.env-lemma .env-kind,
+.env-proposition .env-kind,
+.env-corollary .env-kind {
+  color: var(--env-theorem);
+}
+.env-theorem > p:not(.env-head),
+.env-lemma > p:not(.env-head),
+.env-proposition > p:not(.env-head),
+.env-corollary > p:not(.env-head) {
+  font-style: italic;
+}
+.env-definition {
+  border-left-color: var(--env-definition);
+}
+.env-definition .env-kind {
+  color: var(--env-definition);
+}
+.env-remark,
+.env-intuition {
+  border-left-color: var(--env-remark);
+  background: transparent;
+}
+.env-remark .env-kind,
+.env-intuition .env-kind {
+  color: var(--env-remark);
+}
+.env-example,
+.env-exercise {
+  border-left-color: var(--env-example);
+}
+.env-example .env-kind,
+.env-exercise .env-kind {
+  color: var(--env-example);
+}
+.env-proof {
+  background: transparent;
+  border-left: none;
+  padding: 0;
+}
+.env-proof .env-kind {
+  font-style: italic;
+  text-transform: none;
+  font-family: var(--font-prose);
+  font-size: 1em;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.env-proof > :last-child::after {
+  content: '∎';
+  float: right;
+  color: var(--muted);
+}
+.env-solution {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 2px dashed var(--line-strong);
+}
+.env-solution summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.env-solution[open] summary {
+  margin-bottom: 0.4rem;
+}
+
+/* ───────────────────────── figures & controls ───────────────────────── */
+.figure {
+  margin: 2rem 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+}
+/* Wide figures break out of the text column into the free space beside it.
+   With the TOC column present (≥1180px) the TOC is capped at 9.5rem, leaving room for a 5rem breakout. */
+@media (min-width: 900px) {
+  .figure.wide {
+    margin-left: -5rem;
+    margin-right: -5rem;
+  }
+}
+.figure figcaption {
+  margin-top: 0.8rem;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.figure-stage {
+  display: grid;
+  gap: 1rem;
+}
+/* Two-pane layout inside figures: side by side when there is room, stacked on phones. */
+.two {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+.figure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+.control-label {
+  color: var(--ink-2);
+}
+.slider input {
+  width: 9rem;
+  accent-color: var(--accent);
+}
+.slider output {
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+}
+.control input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+select,
+.text-input {
+  font: inherit;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.text-input {
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+.text-input.invalid {
+  border-color: var(--bad);
+}
+.btn,
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.btn:hover,
+.chip:hover {
+  border-color: var(--accent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.error-text {
+  color: var(--bad);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+/* readout */
+.readout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+.readout dt {
+  color: var(--ink-2);
+  text-align: right;
+}
+.readout dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+.readout dd.good {
+  color: var(--good);
+}
+.readout dd.bad {
+  color: var(--bad);
+}
+
+/* plane */
+.plane {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  overflow: visible;
+  font-family: var(--font-ui);
+}
+.plane-grid line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.plane-axes line {
+  stroke: var(--axis);
+  stroke-width: 1.2;
+}
+.plane-axes text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.plane-unit-circle {
+  fill: none;
+  stroke: var(--axis);
+  stroke-dasharray: 3 4;
+}
+.plane-path {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.plane-label {
+  font-size: 16px;
+  font-style: italic;
+  fill: var(--ink);
+  font-family: var(--font-prose);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.plane-point {
+  cursor: grab;
+  outline: none;
+}
+.plane-point.fixed {
+  cursor: default;
+}
+.plane-point.dragging {
+  cursor: grabbing;
+}
+.plane-point .hit {
+  fill: transparent;
+}
+.plane-point .dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r 0.1s;
+}
+.plane-point:focus-visible .dot,
+.plane-point:hover .dot {
+  r: 8.5;
+}
+.plane-point:focus-visible .dot {
+  stroke: var(--ink);
+}
+
+/* domain colouring */
+.domain-coloring {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  touch-action: none;
+}
+.domain-coloring.interactive {
+  cursor: grab;
+}
+.domain-coloring.interactive:active {
+  cursor: grabbing;
+}
+.domain-coloring canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.domain-coloring .overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ───────────────────────── graph ───────────────────────── */
+.graph-header {
+  max-width: var(--measure);
+  padding-top: 2.5rem;
+}
+.graph-header h1 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: 2.4rem;
+  margin: 0 0 0.6rem;
+}
+.graph-scroll {
+  overflow: auto;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.graph {
+  display: block;
+}
+.graph-edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: opacity 0.15s;
+}
+.graph-node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+  outline: none;
+}
+.graph-node rect {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+}
+.graph-node:hover rect,
+.graph-node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.graph-node.planned rect {
+  stroke-dasharray: 4 3;
+  fill: transparent;
+}
+.graph-title {
+  font-size: 13px;
+  fill: var(--ink);
+  font-weight: 600;
+}
+.graph-node.planned .graph-title {
+  fill: var(--ink-2);
+  font-weight: 500;
+}
+.graph-sub {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.dim {
+  opacity: 0.18;
+}
