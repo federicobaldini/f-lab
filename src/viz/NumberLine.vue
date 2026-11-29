@@ -3,8 +3,9 @@
 import { computed } from 'vue'
 import { type AxisSpec, axisTicks, formatTick, makeScale } from './axis'
 
-const props = withDefaults(defineProps<{ min: number; max: number; ticks?: number; width?: number; height?: number; label: string }>(), {
+const props = withDefaults(defineProps<{ min: number; max: number; ticks?: number; width?: number; height?: number; labels?: boolean; label: string }>(), {
   ticks: 8,
+  labels: true,
   width: 560,
   height: 72,
 })
@@ -22,7 +23,7 @@ const tickValues = computed(() => axisTicks(spec.value))
     <g class="number-line-ticks">
       <g v-for="t in tickValues" :key="t">
         <line :x1="X(t)" :x2="X(t)" :y1="baseline - 4" :y2="baseline + 4" />
-        <text :x="X(t)" :y="baseline + 18" text-anchor="middle">{{ formatTick(t) }}</text>
+        <text v-if="labels" :x="X(t)" :y="baseline + 18" text-anchor="middle">{{ formatTick(t) }}</text>
       </g>
     </g>
     <slot :X="X" :y="baseline" />
