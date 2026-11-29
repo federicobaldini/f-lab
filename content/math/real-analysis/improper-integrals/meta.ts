@@ -5,15 +5,12 @@ export default defineModule({
   summary:
     "Integrals over unbounded intervals or of unbounded functions. Convergence tests and the real Gamma function.",
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 11,
   prerequisites: ['math/real-analysis/riemann-integral', 'math/real-analysis/series'],
-  tags: ['real analysis'],
-  outline: [
-    "Definitions; absolute and conditional convergence (∫ sin x / x)",
-    "Comparison and limit comparison; the p-integrals",
-    "Dirichlet and Abel tests",
-    "The Gamma function on (0, ∞): convergence, Γ(x+1) = xΓ(x), log-convexity",
-    "Visual: truncated integrals converging, with the tail bound",
+  tags: ['improper integral', 'absolute convergence', 'conditional convergence', 'comparison test', 'Dirichlet test', 'Abel test', 'Gamma function', 'Bohr–Mollerup', 'log-convexity'],
+  references: [
+    { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 8', year: 1976 },
+    { authors: 'E. Artin', title: 'The Gamma Function', note: 'transl. M. Butler, Holt, Rinehart and Winston', year: 1964 },
   ],
 })
