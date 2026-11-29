@@ -18,6 +18,8 @@ describe('axis logic', () => {
     expect(axisTicks({ min: 1, max: 4, integer: true, ticks: 10 })).toEqual([1, 2, 3, 4])
     expect(axisTicks({ min: 1, max: 1e4, scale: 'log' })).toEqual([1, 10, 100, 1000, 10000])
     expect(axisTicks({ min: 1, max: 50, scale: 'log' })).toEqual([1, 2, 5, 10, 20, 50])
+    expect(axisTicks({ min: 1e-16, max: 1e8, scale: 'log' }).map(Math.log10).map(Math.round)).toEqual([-16, -13, -10, -7, -4, -1, 2, 5, 8])
+    expect(axisTicks({ min: 1e-16, max: 1e8, scale: 'log', ticks: 4 }).map(Math.log10).map(Math.round)).toEqual([-16, -10, -4, 2, 8])
   })
   it('scales map the domain onto the range', () => {
     const lin = makeScale({ min: 0, max: 10 }, 0, 100)

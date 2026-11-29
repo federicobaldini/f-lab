@@ -40,8 +40,11 @@ export function axisTicks(spec: AxisSpec): number[] {
     const lo = Math.floor(Math.log10(min))
     const hi = Math.ceil(Math.log10(max))
     const mantissas = hi - lo <= 2 ? [1, 2, 5] : [1]
+    // Over many decades, label every k-th decade so that there are about `ticks` (default 8) labels.
+    const every = Math.max(1, Math.ceil((hi - lo) / (spec.ticks ?? 8)))
     const out: number[] = []
     for (let e = lo; e <= hi; e++) for (const m of mantissas) {
+      if ((e - lo) % every !== 0) continue
       const v = m * 10 ** e
       if (v >= min * (1 - 1e-12) && v <= max * (1 + 1e-12)) out.push(v)
     }
