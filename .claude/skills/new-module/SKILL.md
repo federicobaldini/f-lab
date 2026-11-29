@@ -18,7 +18,13 @@ Arguments: a module id `<domain>/<subject>/<topic>` (kebab-case) or a topic desc
 
    Check the "Pending abstractions" list in `docs/architecture.md`. If this module is the second user of an item there, do that extraction now and remove the item from the list. Do any extraction as a separate `refactor` commit, before the module's own commits, and mention it in the report.
 6. **Write** `model.ts` and its tests first, then the components, then `index.md`, then complete `meta.ts` (summary, level, prerequisites, tags, references with no invented details). Everything in English.
-7. **Verify.** Go through the style checklist (style-guide §9). Run `npm run check` and fix everything. Then run `npm run dev` and check the page renders: no console errors, both themes, a narrow viewport.
+   - **Write for the index.** The Index page (`/index`) is rebuilt from `index.md` at every build (`build/term-index.ts`), so there is nothing to register. What it finds depends on how you write:
+     - In every `::: definition` (and `model`, `assumption`), put the defined term in **bold** words. A definition that is only a formula, such as $\Gamma(s)=\int\ldots$, puts nothing in the index. Write "The **Gamma function** is …" instead.
+     - Bold the whole term, not a bare verb or adjective: "**convergent infinite product**", not "the product **converges**".
+     - Name the boxes a reader would look up: `::: theorem Hadamard factorization`, `::: theorem Zeta has no zeros on Re s = 1`. Unnamed boxes are reachable only through mentions.
+     - Use bold of at most four words only for terms. Longer bold text, or bold on a common word ("**every**"), is ignored, so emphasise sentences with italics.
+     - `tags` in `meta.ts` are index terms too. Use the names a reader would search for.
+7. **Verify.** Go through the style checklist (style-guide §9). Run `npm run check` and fix everything. Then run `npm run dev` and check the page renders: no console errors, both themes, a narrow viewport. Open `/index?q=<term>` for two or three of the module's key terms and check that each appears under Terms and links to its definition or theorem.
 8. **Check the sources.** Do this before committing. Covers every entry in `meta.ts` `references` and every claim in `index.md` attributed to a source: names, years, theorem numbers, constants, counts ("Propp examines eighteen…"), historical attributions.
    - **Bibliographic data:** confirm authors, title, venue, volume(issue), pages, year and edition with a web search. Prefer the publisher, DOI, arXiv or a library catalogue.
    - **Attributed content:** read the source itself (an arXiv, author or journal PDF) when the text quotes a theorem number, a formula or a count. A search snippet is not enough. Check the conventions as well as the formula: for example, whether n counts points or degree.
