@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { emptyNotes, type Highlight, mergeNotes, parseNotes } from './model'
+
+const h = (id: string, updated: number, comment = ''): Highlight => ({
+  id,
+  module: 'math/x/y',
+  quote: 'a passage',
+  prefix: '',
+  suffix: '',
+  html: '',
+  comment,
+  created: 1,
+  updated,
+})
+
+describe('parseNotes', () => {
+  it('keeps valid notes and drops malformed ones', () => {
+    const parsed = parseNotes({
+      version: 1,
+      highlights: [h('a', 1), { id: 'b' }, null, { ...h('c', 2), comment: 42 }],
+      notes: { 'math/x/y': { text: 'mine', updated: 3 }, bad: { text: 7 } },
+    })
+    expect(parsed.highlights.map((x) => [x.id, x.comment])).toEqual([
+      ['a', ''],
+      ['c', ''],
+    ])
+    expect(Object.keys(parsed.notes)).toEqual(['math/x/y'])
+  })
+
+  it('returns empty notes for anything else', () => {
+    expect(parseNotes('nope')).toEqual(emptyNotes())
+    expect(parseNotes({ version: 2, highlights: [h('a', 1)] })).toEqual(emptyNotes())
+  })
+})
+
+describe('mergeNotes', () => {
+  it('keeps both sides and prefers the more recent version', () => {
+    const a = { ...emptyNotes(), highlights: [h('1', 5, 'old'), h('2', 1)], notes: { m: { text: 'A', updated: 9 } } }
+    const b = { ...emptyNotes(), highlights: [h('1', 7, 'new'), h('3', 1)], notes: { m: { text: 'B', updated: 2 } } }
+    const merged = mergeNotes(a, b)
+    expect(merged.highlights.map((x) => [x.id, x.comment])).toEqual([
+      ['1', 'new'],
+      ['2', ''],
+      ['3', ''],
+    ])
+    expect(merged.notes.m!.text).toBe('A')
+  })
+})

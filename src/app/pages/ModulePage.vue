@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
+import Annotations from '@/notes/Annotations.vue'
+import ModuleNote from '@/notes/ModuleNote.vue'
 import { dependents, learningPath } from '@/registry/graph'
 import { DOMAINS, moduleById, modules, subjectById } from '@/registry'
 import ModuleBadges from '../components/ModuleBadges.vue'
@@ -28,11 +30,19 @@ const next = computed(() => siblings.value[position.value + 1])
 // Table of contents, collected from rendered headings (content loads asynchronously).
 const article = ref<HTMLElement | null>(null)
 const toc = ref<{ id: string; text: string; level: number }[]>([])
+/** The rendered module text, once its chunk has loaded: highlights work on it. */
+const prose = ref<HTMLElement | null>(null)
 let observer: MutationObserver | undefined
 function collect() {
+  prose.value = article.value?.querySelector<HTMLElement>('.prose') ?? null
   const hs = article.value?.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]') ?? []
   toc.value = [...hs].map((h) => ({ id: h.id, text: h.textContent ?? '', level: h.tagName === 'H2' ? 2 : 3 }))
 }
+// From the notes page (?highlight=<id>).
+const route = useRoute()
+const queryValue = (v: unknown) => (typeof v === 'string' && v ? v : null)
+const focusHighlight = computed(() => queryValue(route.query.highlight))
+
 // Scroll spy: highlight the heading the reader is in (and its enclosing section).
 const SPY_OFFSET = 120 // px below the viewport top: sticky header plus breathing room
 const current = ref<ActiveSection>({ active: null, section: null })
@@ -125,7 +135,11 @@ watch(
         </div>
       </header>
 
-      <component :is="Content" v-if="Content" :key="id" />
+      <template v-if="Content">
+        <component :is="Content" :key="id" />
+        <Annotations :key="`notes-${id}`" :root="prose" :module="id" :focus="focusHighlight" />
+        <ModuleNote :module="id" />
+      </template>
       <section v-else class="planned">
         <p>This module is <strong>planned</strong>. It will cover:</p>
         <ul v-if="entry.outline?.length">

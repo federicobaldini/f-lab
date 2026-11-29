@@ -1012,3 +1012,356 @@ select,
 .dim {
   opacity: 0.18;
 }
+
+/* ───────────────────────── highlights and comments ───────────────────────── */
+.module-page {
+  position: relative;
+}
+::highlight(annotation) {
+  background-color: color-mix(in srgb, var(--c4) 28%, transparent);
+}
+::highlight(annotation-active) {
+  background-color: color-mix(in srgb, var(--c4) 50%, transparent);
+}
+.selection-toolbar {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  transform: translate(-50%, -100%);
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 25%, transparent);
+  font-family: var(--font-ui);
+}
+.selection-toolbar.below {
+  transform: translate(-50%, 0);
+}
+.selection-toolbar button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bg);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.selection-toolbar button:hover,
+.selection-toolbar button:focus-visible {
+  background: color-mix(in srgb, var(--bg) 18%, transparent);
+}
+/* The free right-hand column of the three-column module layout (≥1180px). */
+.annotation-margin {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 2.5rem);
+  width: 12rem;
+  height: 0;
+  font-family: var(--font-ui);
+}
+.annotation-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--c4);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  transition:
+    top 0.25s ease,
+    box-shadow 0.2s;
+}
+.annotation-card.active {
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.annotation-comment {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  white-space: pre-line;
+  cursor: pointer;
+}
+.annotation-card textarea,
+.annotation-sheet textarea,
+.module-note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  resize: vertical;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+}
+.annotation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.annotation-remove,
+.annotation-done {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.annotation-remove {
+  color: var(--muted);
+}
+.annotation-remove:hover {
+  color: var(--bad);
+}
+.annotation-done {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+}
+.annotation-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -10px 30px color-mix(in srgb, var(--ink) 14%, transparent);
+  font-family: var(--font-ui);
+}
+.annotation-sheet blockquote {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--c4);
+  color: var(--ink-2);
+  font-family: var(--font-prose);
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sheet-enter-active,
+.sheet-leave-active {
+  transition: transform 0.25s ease;
+}
+.sheet-enter-from,
+.sheet-leave-to {
+  transform: translateY(100%);
+}
+.module-note {
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.module-note h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.module-note-meta {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+}
+
+/* ───────────────────────── notes page ───────────────────────── */
+.notes-page {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+.page-head {
+  padding-top: 2.5rem;
+}
+.page-head h1 {
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  margin: 0 0 0.6rem;
+}
+.notes-tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.notes-tools .search {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.tool-button {
+  flex: none;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.tool-button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.tool-button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.tool-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.notes-status {
+  font-size: 0.84rem;
+  margin: 0.6rem 0 0;
+}
+.empty-state {
+  margin: 2rem 0;
+  color: var(--ink-2);
+}
+.notes-module {
+  margin-top: 2.2rem;
+  scroll-margin-top: 5rem;
+}
+.notes-subject {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.notes-module h2 {
+  margin: 0.1rem 0 0.6rem;
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+.notes-module h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.notes-module h2 a:hover {
+  color: var(--accent);
+}
+.notes-summary {
+  margin: 0 0 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  white-space: pre-line;
+}
+.notes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notes-list li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+.notes-passage {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  border-left: 3px solid var(--c4);
+  color: var(--ink);
+  text-decoration: none;
+}
+.notes-passage q,
+.quote-html {
+  font-family: var(--font-prose);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.notes-passage:hover q,
+.notes-passage:hover .quote-html {
+  color: var(--ink);
+}
+/* Stored passages keep their markup; show them as one run of text. */
+.quote-html :is(p, div:not(.math-display), h2, h3, h4, li, ol, ul, details, summary) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+.quote-html .math-display {
+  overflow-x: auto;
+}
+.notes-comment {
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+.notes-remove {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.notes-remove:hover {
+  background: var(--surface-2);
+  color: var(--bad);
+}
+
+/* Narrow screens: the header links scroll instead of widening the page. */
+@media (max-width: 640px) {
+  .site-header nav {
+    min-width: 0;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-header nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-header nav a {
+    flex: none;
+  }
+  .brand,
+  .theme-toggle {
+    flex: none;
+  }
+  .wide-only {
+    display: none;
+  }
+}
+@media (min-width: 641px) {
+  .narrow-only {
+    display: none;
+  }
+}

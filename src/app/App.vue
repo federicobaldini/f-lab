@@ -8,7 +8,8 @@ import { cycleTheme, theme } from './theme'
     <RouterLink to="/" class="brand" aria-label="f-lab home"><span class="brand-mark">f</span>-lab</RouterLink>
     <nav>
       <RouterLink to="/">Library</RouterLink>
-      <RouterLink to="/graph">Knowledge graph</RouterLink>
+      <RouterLink to="/graph"><span class="wide-only">Knowledge graph</span><span class="narrow-only">Graph</span></RouterLink>
+      <RouterLink to="/notes">Notes</RouterLink>
       <button class="theme-toggle" type="button" :title="`Theme: ${theme}`" @click="cycleTheme">
         {{ theme === 'dark' ? '☾' : theme === 'light' ? '☀' : '◐' }}
       </button>

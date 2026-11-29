@@ -5,6 +5,7 @@ export const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
     { path: '/graph', name: 'graph', component: () => import('./pages/GraphPage.vue') },
+    { path: '/notes', name: 'notes', component: () => import('./pages/NotesPage.vue') },
     { path: '/:domain/:subject', name: 'subject', component: () => import('./pages/SubjectPage.vue'), props: true },
     { path: '/:domain/:subject/:topic', name: 'module', component: () => import('./pages/ModulePage.vue'), props: true },
     { path: '/:rest(.*)*', name: 'not-found', component: () => import('./pages/NotFoundPage.vue') },
