@@ -5,3 +5,9 @@ declare module '*.md' {
   const component: DefineComponent
   export default component
 }
+
+declare module 'virtual:term-index' {
+  import type { TermIndex } from '@/glossary/types'
+  const index: TermIndex
+  export default index
+}

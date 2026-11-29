@@ -3,6 +3,7 @@ import Vue from '@vitejs/plugin-vue'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { defineConfig } from 'vitest/config'
 import { setupMarkdown } from './build/markdown'
+import { termIndex } from './build/term-index'
 
 export default defineConfig({
   plugins: [
@@ -13,6 +14,7 @@ export default defineConfig({
       markdownItOptions: { html: true, linkify: false, typographer: true },
       markdownItSetup: setupMarkdown,
     }),
+    termIndex(fileURLToPath(new URL('./content', import.meta.url))),
   ],
   resolve: {
     alias: {

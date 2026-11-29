@@ -54,7 +54,8 @@ function renderMath(tex: string, displayMode: boolean): string {
   })
 }
 
-const slugify = (s: string) =>
+/** Heading and box ids. Exported so the term index links to the same ids. */
+export const slugify = (s: string) =>
   s
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
