@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import FindInPage from '@/glossary/FindInPage.vue'
 import Annotations from '@/notes/Annotations.vue'
 import ModuleNote from '@/notes/ModuleNote.vue'
 import { dependents, learningPath } from '@/registry/graph'
@@ -30,7 +31,7 @@ const next = computed(() => siblings.value[position.value + 1])
 // Table of contents, collected from rendered headings (content loads asynchronously).
 const article = ref<HTMLElement | null>(null)
 const toc = ref<{ id: string; text: string; level: number }[]>([])
-/** The rendered module text, once its chunk has loaded: highlights work on it. */
+/** The rendered module text, once its chunk has loaded: highlights and find-in-page work on it. */
 const prose = ref<HTMLElement | null>(null)
 let observer: MutationObserver | undefined
 function collect() {
@@ -38,10 +39,16 @@ function collect() {
   const hs = article.value?.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]') ?? []
   toc.value = [...hs].map((h) => ({ id: h.id, text: h.textContent ?? '', level: h.tagName === 'H2' ? 2 : 3 }))
 }
-// From the notes page (?highlight=<id>).
+// From the notes page (?highlight=<id>) and the index page (?find=<word>#<section>).
 const route = useRoute()
+const router = useRouter()
 const queryValue = (v: unknown) => (typeof v === 'string' && v ? v : null)
 const focusHighlight = computed(() => queryValue(route.query.highlight))
+const find = computed(() => queryValue(route.query.find))
+function stopFind() {
+  const { find: _, ...query } = route.query
+  void router.replace({ query, hash: route.hash })
+}
 
 // Scroll spy: highlight the heading the reader is in (and its enclosing section).
 const SPY_OFFSET = 120 // px below the viewport top: sticky header plus breathing room
@@ -138,6 +145,7 @@ watch(
       <template v-if="Content">
         <component :is="Content" :key="id" />
         <Annotations :key="`notes-${id}`" :root="prose" :module="id" :focus="focusHighlight" />
+        <FindInPage v-if="find" :root="prose" :query="find" :anchor="route.hash.slice(1) || null" @close="stopFind" />
         <ModuleNote :module="id" />
       </template>
       <section v-else class="planned">

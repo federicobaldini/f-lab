@@ -1023,6 +1023,12 @@ select,
 ::highlight(annotation-active) {
   background-color: color-mix(in srgb, var(--c4) 50%, transparent);
 }
+::highlight(find) {
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+::highlight(find-current) {
+  background-color: color-mix(in srgb, var(--accent) 42%, transparent);
+}
 .selection-toolbar {
   position: fixed;
   z-index: 40;
@@ -1182,9 +1188,59 @@ select,
   margin: 0.4rem 0 0;
   font-size: 0.82rem;
 }
+.find-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 32px);
+  padding: 4px 4px 4px 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+.find-query {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.find-count {
+  flex: none;
+  padding: 0 6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.find-bar button {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.find-bar button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.find-bar button:disabled {
+  color: var(--line-strong);
+  cursor: default;
+}
 
-/* ───────────────────────── notes page ───────────────────────── */
-.notes-page {
+/* ───────────────────────── notes and index pages ───────────────────────── */
+.notes-page,
+.index-page {
   max-width: var(--measure);
   margin: 0 auto;
 }
@@ -1275,7 +1331,8 @@ select,
   background: var(--surface);
   white-space: pre-line;
 }
-.notes-list {
+.notes-list,
+.mention-list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1336,6 +1393,137 @@ select,
 .notes-remove:hover {
   background: var(--surface-2);
   color: var(--bad);
+}
+.index-summary {
+  font-size: 0.85rem;
+}
+.index-section {
+  margin-top: 2rem;
+}
+.index-section > h2,
+.index-letter > h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+}
+.letter-nav {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.25rem;
+  margin-top: 1rem;
+  padding: 0.4rem 0;
+  background: var(--bg);
+}
+.letter-nav a {
+  min-width: 1.6rem;
+  padding: 0.15rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.index-letter {
+  scroll-margin-top: 9rem;
+}
+.term-list {
+  margin: 0;
+}
+.term {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+  .term {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.term dt {
+  font-family: var(--font-prose);
+  font-size: 1.05rem;
+}
+.term dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  font-size: 0.85rem;
+}
+.term-place {
+  text-decoration: none;
+}
+.term-place .term-module {
+  color: var(--ink);
+}
+.term-place .term-where {
+  color: var(--muted);
+}
+.term-place .term-where::before {
+  content: ' · ';
+}
+.term-place[data-kind='definition'] .term-module {
+  font-weight: 600;
+}
+.term-place:hover .term-module {
+  color: var(--accent);
+}
+.mention-module {
+  margin-top: 1.2rem;
+}
+.mention-module h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-prose);
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+.mention-module h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.mention {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.45rem 0 0.45rem 0.8rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.mention:hover {
+  border-left-color: var(--accent);
+  color: var(--ink);
+}
+.mention-where {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.mention-text {
+  font-family: var(--font-prose);
+  overflow-wrap: anywhere;
+}
+.mention-text mark,
+.term dt mark {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+.link-button {
+  margin: 0.3rem 0 0 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
 /* Narrow screens: the header links scroll instead of widening the page. */
