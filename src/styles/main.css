@@ -1027,6 +1027,28 @@ select,
   text-decoration: underline 2px var(--accent);
   text-underline-offset: 3px;
 }
+/* A highlighted formula is one block: its glyphs alone would leave holes and miss fraction bars. */
+:is(.math-inline, .math-display) *::highlight(annotation),
+:is(.math-inline, .math-display) *::highlight(annotation-active) {
+  background-color: transparent;
+  text-decoration: none;
+}
+:is(.math-inline, .math-display)[data-annotated] {
+  background-color: var(--accent-soft);
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.math-inline[data-annotated] {
+  padding: 0.1em 0.15em;
+}
+:is(.math-inline, .math-display)[data-annotated='active'] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.math-inline,
+.math-display {
+  cursor: pointer;
+}
 ::highlight(find) {
   background-color: color-mix(in srgb, var(--c4) 25%, transparent);
 }
@@ -1183,6 +1205,14 @@ select,
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+/* With formulas the passage holds blocks, which line-clamp ignores: clip by height instead. */
+.annotation-sheet blockquote.quote-html {
+  display: block;
+  max-height: 5.5em;
+}
+.annotation-sheet blockquote .math-display {
+  margin: 0.3rem 0;
 }
 .annotation-sheet .annotation-buttons {
   margin-top: 0.6rem;

@@ -11,7 +11,7 @@ export const CONTEXT_CHARS = 32
 /** Elements whose text is not part of the readable prose. */
 export const NOT_PROSE = '.katex-mathml, figure, button, input, textarea, select, script, style, [data-no-annotate]'
 /** Formulas are highlighted whole or not at all. */
-const FORMULA = '.math-inline, .math-display'
+export const FORMULA = '.math-inline, .math-display'
 
 function commonSuffix(a: string, b: string): number {
   let n = 0
@@ -120,6 +120,15 @@ export function selectionOffsets(map: TextMap, range: Range): [number, number] {
   if (startFormula) r.setStartBefore(startFormula)
   if (endFormula) r.setEndAfter(endFormula)
   return trimmed(map.text, offsetAt(map, r.startContainer, r.startOffset), offsetAt(map, r.endContainer, r.endOffset))
+}
+
+/** The formulas under root that a highlight's range covers (selections are widened to whole formulas). */
+export function formulasIn(root: Element, range: Range): Element[] {
+  return [...root.querySelectorAll(FORMULA)].filter((el) => {
+    const r = document.createRange()
+    r.selectNodeContents(el)
+    return range.compareBoundaryPoints(Range.END_TO_START, r) < 0 && range.compareBoundaryPoints(Range.START_TO_END, r) > 0
+  })
 }
 
 /** The passage as HTML for the notes page: formulas kept, everything that is not prose removed. */
