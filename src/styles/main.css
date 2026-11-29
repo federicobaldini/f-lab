@@ -878,6 +878,51 @@ select,
   stroke: var(--ink);
 }
 
+/* plot & number line */
+.plot,
+.number-line {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  font-family: var(--font-ui);
+  user-select: none;
+}
+.plot-grid line {
+  stroke: var(--grid);
+}
+.plot-zero {
+  stroke: var(--axis);
+}
+.plot-frame {
+  fill: none;
+  stroke: var(--line-strong);
+}
+.plot-axes text,
+.number-line-ticks text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.plot-axis-title {
+  font-family: var(--font-prose);
+  font-style: italic;
+  font-size: 14px !important;
+  fill: var(--ink-2) !important;
+}
+.plot-rule-label {
+  font-size: 13px;
+  font-family: var(--font-prose);
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+}
+.number-line-axis,
+.number-line-ticks line {
+  stroke: var(--axis);
+  stroke-width: 1.2;
+}
+
 /* domain colouring */
 .domain-coloring {
   position: relative;
