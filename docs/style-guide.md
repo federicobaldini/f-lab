@@ -9,7 +9,7 @@ The reader is a serious student or researcher. They want the idea that makes the
 - **Open with the idea, not a summary.** The first paragraph says what changes in the reader's understanding, in bold, and then what the module does. Compare: *"…multiplication by a complex number is a similarity of the plane"* (good) with *"In this module we will study complex numbers"* (bad).
 - **Precise, plain, short.** Define every symbol before it is used. Make quantifiers explicit ("for all sufficiently small $r>0$"). Prefer the active voice. No filler ("it is important to note that", "clearly", "simply") and no hype.
 - **One bolded idea per section** at most. Use italics for contrasting a single word (*linear* vs. *rotation-scaling*).
-- **Be honest about scope.** Say what is proved, what is stated without proof (and where to find the proof), and what is deferred to which module: "proved in the Laurent-series module", "we use this without proof; see Conway, Ch. VIII".
+- **Be honest about scope.** Say what is proved, what is stated without proof (and where to find the proof), and what is deferred to which module: "proved in the Laurent-series module", "we use this without proof; see [verified reference]".
 - **Name the topology, physics or mechanism behind a phenomenon.** If a surprise recurs ("topology appears here for the second time"), say so. These threads are what make a sequence of modules feel like one subject.
 
 ## 2. The arc of a module

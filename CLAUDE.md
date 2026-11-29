@@ -47,7 +47,7 @@ docs/            architecture and the module authoring guide
 - Prose math is rendered at build time, and invalid TeX fails the build. Use `<Tex>` only for labels that change at runtime. Shared macros (`\C`, `\Re`, `\dbar`, `\Log`, `\Res`, …) live in `src/viz/tex-macros.ts`.
 - Colours: use CSS tokens (`var(--c1)`…`var(--c5)`, `--ink`, `--muted`, …). Never hard-code colours. Both themes must work.
 - Figures must work on a phone (390 px): use `.two` for side-by-side panes and `<Figure wide>` for breakouts. Draggable elements also need keyboard support (PlanePoint provides it).
-- Do not invent citations, theorem numbers or page numbers. Cite a book or paper as a whole, or by chapter only when you are sure.
+- Never cite from memory: every reference detail (edition, year, chapter, theorem, page) must be checked against a source in the same session, or removed. See the source-check step of the `/new-module` skill.
 
 ## Commits
 

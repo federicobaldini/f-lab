@@ -59,5 +59,5 @@ Write a crate in `crates/<name>` (crate-type `cdylib` + `rlib`, `wasm-bindgen`) 
 - [ ] Each figure has a caption explaining what to try, and an accessible `label`.
 - [ ] `meta.ts`: honest `level`, direct `prerequisites`, useful `tags`, real `references`.
 - [ ] The style checklist in [style-guide.md](style-guide.md) §9 is satisfied.
-- [ ] Every reference and every attributed claim (theorem numbers, constants, counts, dates) has been checked against the source itself. Unverifiable specifics have been removed.
+- [ ] Every reference (including textbook editions, years and chapter numbers) and every attributed claim (theorem numbers, constants, counts, dates) has been checked against a source read in this session, never from memory. Unverifiable specifics have been removed.
 - [ ] `status` is `published` only when every section and exercise is complete.
