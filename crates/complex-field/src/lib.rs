@@ -6,7 +6,6 @@
 
 pub mod color;
 pub mod expr;
-pub mod special;
 
 use num_complex::Complex64;
 use wasm_bindgen::prelude::*;

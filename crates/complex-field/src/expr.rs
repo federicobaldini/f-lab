@@ -14,7 +14,7 @@
 //! Branches are principal: `log` is `Log` with Im ∈ (−π, π], `sqrt(z) = exp(Log z / 2)`,
 //! and `a^b = exp(b·Log a)` unless `b` is an integer literal (then exact repeated products).
 
-use crate::special::gamma;
+use special::gamma;
 use num_complex::Complex64 as C;
 use std::fmt;
 

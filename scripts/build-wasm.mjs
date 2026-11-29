@@ -43,7 +43,8 @@ for (const name of crates) {
   const outDir = join(root, 'src', 'wasm', name)
   const outName = name.replaceAll('-', '_')
   const wasmFile = join(outDir, `${outName}_bg.wasm`)
-  const srcTime = Math.max(newestMtime(crateDir), statSync(join(root, 'Cargo.toml')).mtimeMs)
+  // all of crates/: a cdylib may depend on path crates such as crates/special
+  const srcTime = Math.max(newestMtime(cratesDir), statSync(join(root, 'Cargo.toml')).mtimeMs)
   if (!force && existsSync(wasmFile) && statSync(wasmFile).mtimeMs >= srcTime) continue
 
   console.log(`[wasm] building ${name} → src/wasm/${name}/`)

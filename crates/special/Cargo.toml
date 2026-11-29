@@ -1,0 +1,12 @@
+[package]
+name = "special"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Special functions of a complex variable (Γ, ζ) shared by the WASM crates."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+num-complex = "0.4"
