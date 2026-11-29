@@ -11,7 +11,7 @@ export default defineModule({
   tags: ['holomorphic', 'Cauchy–Riemann', 'Wirtinger derivatives', 'conformal', 'amplitwist', 'Beltrami coefficient', 'Looman–Menchoff', 'harmonic'],
   references: [
     { authors: 'L. V. Ahlfors', title: 'Complex Analysis', note: '3rd ed., McGraw-Hill, Ch. 2 §1 and Ch. 3 §2', year: 1979 },
-    { authors: 'T. Needham', title: 'Visual Complex Analysis', note: 'Oxford University Press, Ch. 4', year: 2023 },
+    { authors: 'T. Needham', title: 'Visual Complex Analysis', note: '25th anniversary ed., Oxford University Press, Ch. 4', year: 2023 },
     { authors: 'J. D. Gray, S. A. Morris', title: 'When is a function that satisfies the Cauchy–Riemann equations analytic?', note: 'American Mathematical Monthly 85(4), 246–256', year: 1978 },
     { authors: 'L. V. Ahlfors', title: 'Lectures on Quasiconformal Mappings', note: '2nd ed., AMS University Lecture Series 38', year: 2006 },
   ],
