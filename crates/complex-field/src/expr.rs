@@ -14,7 +14,7 @@
 //! Branches are principal: `log` is `Log` with Im ∈ (−π, π], `sqrt(z) = exp(Log z / 2)`,
 //! and `a^b = exp(b·Log a)` unless `b` is an integer literal (then exact repeated products).
 
-use special::gamma;
+use special::{gamma, zeta};
 use num_complex::Complex64 as C;
 use std::fmt;
 
@@ -112,6 +112,7 @@ pub enum Func {
     Acos,
     Atan,
     Gamma,
+    Zeta,
     Conj,
     Re,
     Im,
@@ -135,6 +136,7 @@ impl Func {
             "acos" => Func::Acos,
             "atan" => Func::Atan,
             "gamma" => Func::Gamma,
+            "zeta" => Func::Zeta,
             "conj" => Func::Conj,
             "re" => Func::Re,
             "im" => Func::Im,
@@ -160,6 +162,7 @@ impl Func {
             Func::Acos => z.acos(),
             Func::Atan => z.atan(),
             Func::Gamma => gamma(z),
+            Func::Zeta => zeta(z),
             Func::Conj => z.conj(),
             Func::Re => C::new(z.re, 0.0),
             Func::Im => C::new(z.im, 0.0),
@@ -563,6 +566,7 @@ mod tests {
         assert!(close(ev("sqrt(-4)", z), C::new(0.0, 2.0)));
         assert!(close(ev("conj(z) z", C::new(3.0, 4.0)), C::new(25.0, 0.0)));
         assert!(close(ev("gamma(5)", z), C::new(24.0, 0.0)));
+        assert!(close(ev("zeta(2)", z), C::new(std::f64::consts::PI.powi(2) / 6.0, 0.0)));
     }
 
     #[test]

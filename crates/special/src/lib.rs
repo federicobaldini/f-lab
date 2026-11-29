@@ -1,4 +1,4 @@
-//! Special functions not provided by `num-complex`.
+//! Special functions of a complex variable not provided by `num-complex`: Γ and ζ.
 
 use num_complex::Complex64 as C;
 use std::f64::consts::PI;
@@ -33,6 +33,57 @@ pub fn gamma(z: C) -> C {
     (2.0 * PI).sqrt() * ((z + 0.5) * t.ln()).exp() * (-t).exp() * x
 }
 
+/// Bernoulli numbers B_2, B_4, …, B_24.
+const BERNOULLI: [f64; 12] = [
+    1.0 / 6.0,
+    -1.0 / 30.0,
+    1.0 / 42.0,
+    -1.0 / 30.0,
+    5.0 / 66.0,
+    -691.0 / 2730.0,
+    7.0 / 6.0,
+    -3617.0 / 510.0,
+    43867.0 / 798.0,
+    -174611.0 / 330.0,
+    854513.0 / 138.0,
+    -236364091.0 / 2730.0,
+];
+
+/// Riemann's ζ(s) for s ≠ 1.
+///
+/// For Re s ≥ −10, Euler–Maclaurin summation with N = 30 terms and 12 correction terms:
+/// ζ(s) = Σ_{k<N} k^{−s} + N^{1−s}/(s−1) + N^{−s}/2 + Σ_j B_{2j}/(2j)! · s(s+1)⋯(s+2j−2) · N^{−s−2j+1}.
+/// The remainder is small while |s| is well below 2πN ≈ 190 (relative error ≲ 1e-12 for |s| ≤ 60).
+/// For Re s < −10, the functional equation ζ(s) = 2^s π^{s−1} sin(πs/2) Γ(1−s) ζ(1−s).
+pub fn zeta(s: C) -> C {
+    if s.re < -10.0 {
+        let one = C::new(1.0, 0.0);
+        return C::new(2.0, 0.0).powc(s) * C::new(PI, 0.0).powc(s - one) * (C::new(PI / 2.0, 0.0) * s).sin() * gamma(one - s) * zeta(one - s);
+    }
+    const N: usize = 30;
+    let n = N as f64;
+    let mut sum = C::new(0.0, 0.0);
+    for k in 1..N {
+        sum += (-s * (k as f64).ln()).exp();
+    }
+    let n_pow = (-s * n.ln()).exp(); // N^{−s}
+    sum += n_pow * n / (s - 1.0) + n_pow * 0.5;
+    // Σ_j B_{2j}/(2j)! · (s)_{2j−1} · N^{−s−2j+1}
+    let mut rising = s; // s(s+1)⋯(s+2j−2), starts at j = 1 with s
+    let mut fact = 2.0; // (2j)!
+    let mut npow = n_pow / n; // N^{−s−1}
+    for (j, b) in BERNOULLI.iter().enumerate() {
+        let j = j + 1;
+        sum += rising * (*b / fact) * npow;
+        // advance to j + 1
+        let m = 2 * j as u32;
+        rising = rising * (s + (m - 1) as f64) * (s + m as f64);
+        fact *= ((m + 1) * (m + 2)) as f64;
+        npow /= n * n;
+    }
+    sum
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -63,5 +114,36 @@ mod tests {
         let y = 1.3;
         let g = gamma(C::new(0.0, y));
         assert!((g.norm_sqr() - PI / (y * (PI * y).sinh())).abs() < 1e-12);
+    }
+
+    #[test]
+    fn zeta_special_values() {
+        assert!(close(zeta(C::new(2.0, 0.0)), C::new(PI * PI / 6.0, 0.0), 1e-13));
+        assert!(close(zeta(C::new(4.0, 0.0)), C::new(PI.powi(4) / 90.0, 0.0), 1e-13));
+        assert!(close(zeta(C::new(3.0, 0.0)), C::new(1.202_056_903_159_594_2, 0.0), 1e-13));
+        assert!(close(zeta(C::new(0.0, 0.0)), C::new(-0.5, 0.0), 1e-13));
+        assert!(close(zeta(C::new(-1.0, 0.0)), C::new(-1.0 / 12.0, 0.0), 1e-12));
+        // trivial zeros, also through the functional-equation branch
+        for k in [2.0, 4.0, 12.0, 20.0] {
+            assert!(zeta(C::new(-k, 0.0)).norm() < 1e-9, "ζ(−{k})");
+        }
+    }
+
+    #[test]
+    fn zeta_first_zeros_on_the_critical_line() {
+        // imaginary parts of the first six nontrivial zeros
+        for t in [14.134_725_141_734_693, 21.022_039_638_771_555, 25.010_857_580_145_688, 30.424_876_125_859_513, 32.935_061_587_739_19, 37.586_178_158_825_67] {
+            assert!(zeta(C::new(0.5, t)).norm() < 1e-9, "t = {t}");
+        }
+        assert!(zeta(C::new(0.5, 18.0)).norm() > 0.1);
+    }
+
+    #[test]
+    fn zeta_functional_equation_is_consistent() {
+        let s = C::new(-3.3, 7.1);
+        let one = C::new(1.0, 0.0);
+        let rhs = C::new(2.0, 0.0).powc(s) * C::new(PI, 0.0).powc(s - one) * (C::new(PI / 2.0, 0.0) * s).sin() * gamma(one - s) * zeta(one - s);
+        // agreement is limited by the Lanczos Γ at complex arguments (about 1e-10 here)
+        assert!(close(zeta(s), rhs, 1e-9));
     }
 }
