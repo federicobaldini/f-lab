@@ -102,7 +102,7 @@ $\Lambda*\mathbf 1=\log$, that is, $\displaystyle\sum_{d\mid n}\Lambda(d)=\log n
 Write $n=\prod p^{k_p}$. The divisors $d$ of $n$ with $\Lambda(d)\ne0$ are the prime powers $p^j$ with $1\le j\le k_p$, and each contributes $\log p$. So the sum is $\sum_pk_p\log p=\log n$.
 :::
 
-This identity is unique factorisation written as a convolution. It is the form in which the primes enter analytic number theory: $\Lambda$ weights each prime $p$ by $\log p$, and the sum $\sum_{n\le x}\Lambda(n)$ is the Chebyshev function that the planned [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens) module estimates.
+This identity is unique factorisation written as a convolution. It is the form in which the primes enter analytic number theory: $\Lambda$ weights each prime $p$ by $\log p$, and the sum $\sum_{n\le x}\Lambda(n)$ is the Chebyshev function that the [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens) module estimates.
 
 ### Dirichlet series
 

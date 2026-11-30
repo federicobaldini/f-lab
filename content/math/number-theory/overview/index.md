@@ -56,11 +56,11 @@ Congruences can be added and multiplied, so the remainders modulo $m$ form a rin
 
 **Arithmetic functions and approximation.** Functions such as the number of divisors $d(n)$ and Euler's $\varphi(n)$ are multiplicative, and Möbius inversion moves between a function and its sums over divisors. Continued fractions run the Euclidean algorithm on a real number and give its best rational approximations, and they solve Pell's equation $x^2-Dy^2=1$.
 
-**The distribution of primes.** Elementary methods already show that $\pi(x)$ lies between two constant multiples of $x/\log x$ (Chebyshev), and that there is always a prime between $n$ and $2n$ (Bertrand's postulate). The full prime number theorem and Dirichlet's theorem need complex analysis. The key step of the prime number theorem, $\zeta(1+it)\ne0$, is proved in [The Gamma and Zeta Functions](/math/complex-analysis/gamma-and-zeta), which also outlines the rest of the proof.
+**The distribution of primes.** Elementary methods already show that $\pi(x)$ lies between two constant multiples of $x/\log x$ (Chebyshev), and that there is always a prime between $n$ and $2n$ (Bertrand's postulate). Both are proved in [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens). The full prime number theorem and Dirichlet's theorem need complex analysis. The key step of the prime number theorem, $\zeta(1+it)\ne0$, is proved in [The Gamma and Zeta Functions](/math/complex-analysis/gamma-and-zeta), which also outlines the rest of the proof.
 
 ## Map of the subject
 
-Modules 1–4 and 6 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1–4, 6 and 8 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Foundations.**
 
@@ -78,10 +78,10 @@ Modules 1–4 and 6 are published. The others are planned and will appear as the
 6. [Arithmetic Functions](/math/number-theory/arithmetic-functions): multiplicative functions, Dirichlet convolution, Möbius inversion, average orders by the hyperbola method, Euler products.
 7. [Continued Fractions](/math/number-theory/continued-fractions) (planned): best approximations and Pell's equation.
 
-**The distribution of primes** (planned).
+**The distribution of primes.**
 
-8. [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens): the order of magnitude of $\pi(x)$ by elementary means.
-9. [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem): Dirichlet's theorem with characters and $L$-functions.
+8. [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens): the order of magnitude of $\pi(x)$ from the central binomial coefficient, Bertrand's postulate, and Mertens' theorems on $\sum1/p$ and $\prod(1-1/p)$.
+9. [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) (planned): Dirichlet's theorem with characters and $L$-functions.
 
 After the first module, the strands are largely independent. Continued fractions need only divisibility and sequences from real analysis. The last two modules use [Real Analysis](/math/real-analysis/overview) and, for Dirichlet's theorem, [Complex Analysis](/math/complex-analysis/overview).
 

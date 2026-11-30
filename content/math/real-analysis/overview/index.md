@@ -113,7 +113,7 @@ The dependencies allow other orders. Series and topology both need only sequence
 ## Where it leads
 
 - **Complex analysis.** Functions of a complex variable that are differentiable once turn out to be differentiable infinitely often, which is false for real functions (see the [overview](/math/complex-analysis/overview) of that subject). Most of its proofs rely on the real-analysis modules above.
-- **Number theory.** Estimates for sums and integrals are the language of the distribution of primes: the planned modules on [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens) and [continued fractions](/math/number-theory/continued-fractions) depend on series and sequences.
+- **Number theory.** Estimates for sums and integrals are the language of the distribution of primes: the module on [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens) and the planned one on [continued fractions](/math/number-theory/continued-fractions) depend on series and sequences.
 - **Measure and integration.** The Riemann integral fails to commute with pointwise limits in cases that matter. Lebesgue's integral, defined through measure, fixes this and is the basis of probability theory and functional analysis.
 - **Analysis in several variables and differential equations.** Completeness, compactness and uniform convergence are the tools behind the existence theorems for ordinary and partial differential equations, and behind error estimates in numerical analysis.
 
