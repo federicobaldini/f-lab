@@ -4,6 +4,8 @@
 
 f-lab is a library of rigorous, interactive explanations of mathematics, physics, chemistry, biology and engineering. Each module explains one idea. It starts with a figure you can manipulate, then states the definitions and theorems and proves them. The modules are ordered by their prerequisites, so you can always follow the path back to what a topic builds on.
 
+**Live site: [federicobaldini.github.io/f-lab](https://federicobaldini.github.io/f-lab/)**
+
 <p align="center">
   <img src="docs/images/argument-principle.gif" width="720" alt="Argument principle: dragging the contour γ over zeros and poles changes the winding number of f(γ) around 0">
 </p>

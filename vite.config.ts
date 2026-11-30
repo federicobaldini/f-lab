@@ -6,6 +6,8 @@ import { setupMarkdown } from './build/markdown'
 import { termIndex } from './build/term-index'
 
 export default defineConfig({
+  // URL prefix of the deployed site: "/" by default, "/f-lab/" on GitHub Pages (set by the workflow).
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     Vue({ include: [/\.vue$/, /\.md$/] }),
     Markdown({
