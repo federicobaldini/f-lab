@@ -1,10 +1,10 @@
 <script setup lang="ts">
-/** Standard figure frame: stage, optional controls row, caption. `wide` breaks out of the text column. */
-withDefaults(defineProps<{ caption?: string; wide?: boolean }>(), { wide: false })
+/** Standard figure frame: stage, optional controls row, caption. It always stays within the text column. */
+defineProps<{ caption?: string }>()
 </script>
 
 <template>
-  <figure class="figure" :class="{ wide }">
+  <figure class="figure">
     <div class="figure-stage"><slot /></div>
     <div v-if="$slots.controls" class="figure-controls"><slot name="controls" /></div>
     <figcaption v-if="caption || $slots.caption">

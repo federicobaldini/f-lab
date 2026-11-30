@@ -25,7 +25,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.8rem">
       <button v-for="s in SCALES" :key="s" class="chip" :class="{ active: X === s }" type="button" @click="X = s">X = {{ fmt(s) }}</button>
     </div>

@@ -31,7 +31,7 @@ const titleTex = computed(() => (scaled.value ? `S_{${N.value}}(${N.value}\\,z)\
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="ch in choices" :key="ch.id" class="chip" :class="{ active: selected.id === ch.id }" type="button" @click="selected = ch">
         <Tex :tex="ch.scaled ? 'e^z,\\ \\text{zeros scaled by } 1/N' : presetById(ch.id).tex" />

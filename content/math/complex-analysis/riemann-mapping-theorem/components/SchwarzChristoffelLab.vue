@@ -32,7 +32,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="p in polygonPresets" :key="p.id" class="chip" type="button" @click="vertices = p.vertices.map((v) => ({ ...v }))">{{ p.label }}</button>
     </div>

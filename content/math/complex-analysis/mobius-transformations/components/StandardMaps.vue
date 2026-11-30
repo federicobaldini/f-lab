@@ -16,7 +16,7 @@ const unit: C[] = Array.from({ length: 161 }, (_, j) => c(Math.cos((2 * Math.PI 
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="s in standardMaps" :key="s.id" class="chip" :class="{ active: selected === s.id }" type="button" @click="selected = s.id">
         <Tex :tex="s.tex" />

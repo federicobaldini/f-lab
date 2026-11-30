@@ -46,7 +46,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <NumberLine :min="0" :max="1" :ticks="9" :height="34 + ROW * (n + 1)" label="Cantor set construction">
       <template #default="{ X, y }">
         <g v-for="(I, k) in levels" :key="k">

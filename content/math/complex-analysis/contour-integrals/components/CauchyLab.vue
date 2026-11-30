@@ -101,7 +101,7 @@ const setVertex = (k: number, z: C) => (vertices.value = vertices.value.map((v, 
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <p class="formula"><Tex :tex="formula" /></p>
     <div class="two">
       <div>

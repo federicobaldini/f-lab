@@ -24,7 +24,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="pt-scroll">
       <table class="pt" :class="{ compact: !showNumbers }" aria-label="Powers a to the k modulo n">
         <thead>

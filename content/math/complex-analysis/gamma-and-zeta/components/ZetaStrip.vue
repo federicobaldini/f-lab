@@ -25,7 +25,7 @@ function choose(k: number) {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="(w, k) in windows" :key="k" class="chip" :class="{ active: selected === k }" type="button" @click="choose(k)">{{ w.label }}</button>
     </div>

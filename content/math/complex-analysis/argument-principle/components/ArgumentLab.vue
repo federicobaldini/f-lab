@@ -55,7 +55,7 @@ const cycleOrder = (k: number) => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">z-plane: drag zeros (green), poles (red), the centre of γ; click a chip below to change an order</p>

@@ -26,7 +26,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">the real line: f(x) = 1/(1 + x²) (black) and its Taylor polynomial of degree N at a (blue)</p>

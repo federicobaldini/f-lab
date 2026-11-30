@@ -57,7 +57,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="q in germs" :key="q.id" class="chip" :class="{ active: selected === q.id }" type="button" @click="selected = q.id">
         <Tex :tex="q.tex" />

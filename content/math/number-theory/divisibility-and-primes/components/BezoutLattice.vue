@@ -56,7 +56,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button
         v-for="p in presets"

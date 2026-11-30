@@ -21,7 +21,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">P<sub>N</sub>(z) = πz Π<sub>n≤N</sub>(1 − z²/n²), N = {{ N }}</p>

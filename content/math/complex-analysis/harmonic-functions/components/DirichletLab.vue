@@ -58,7 +58,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="p in boundaryPresets" :key="p.id" class="chip" :class="{ active: selected === p.id }" type="button" @click="selected = p.id">{{ p.label }}</button>
     </div>

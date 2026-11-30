@@ -42,7 +42,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <Plane imag-unit="i" :view="square(3.2)" label="Complex plane with z, w and the chosen operation" unit-circle>
         <template v-if="op === 'sum'">

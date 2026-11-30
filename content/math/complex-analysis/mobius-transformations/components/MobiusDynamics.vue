@@ -42,7 +42,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="k in ['elliptic', 'hyperbolic', 'loxodromic', 'parabolic'] as const" :key="k" class="chip" :class="{ active: cls === k }" type="button" @click="preset(k)">{{ k }}</button>
     </div>

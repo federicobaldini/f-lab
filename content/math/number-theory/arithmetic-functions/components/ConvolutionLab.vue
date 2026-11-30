@@ -71,7 +71,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.6rem">
       <button v-for="p in presets" :key="p.name" class="chip" :class="{ active: fId === p.f && gId === p.g }" type="button" @click="(fId = p.f), (gId = p.g)">{{ p.name }}</button>
     </div>

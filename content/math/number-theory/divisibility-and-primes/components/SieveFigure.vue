@@ -31,7 +31,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="sieve" role="img" :aria-label="`Sieve of Eratosthenes up to ${N} after ${state.done.length} passes`">
       <span
         v-for="c in state.cells"

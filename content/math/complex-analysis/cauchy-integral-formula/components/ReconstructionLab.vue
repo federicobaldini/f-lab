@@ -55,7 +55,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="(t, id) in labTex" :key="id" class="chip" :class="{ active: fn === id }" type="button" @click="fn = id">
         <Tex :tex="`f(z) = ${t}`" />

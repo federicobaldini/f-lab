@@ -19,7 +19,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <Plot :x="{ min: -Math.PI, max: Math.PI, label: 'x' }" :y="{ min: -1.4, max: 1.4 }" :height="320" label="Fourier partial sums of the square wave">
       <PlotRule :y="wilbrahamGibbsLimit" color="var(--c2)" />
       <PlotFunction :f="squareWave" breaks color="var(--ink)" :width="2.4" />

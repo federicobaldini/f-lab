@@ -35,7 +35,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">drag the starting point z; dots: 400 exit positions</p>

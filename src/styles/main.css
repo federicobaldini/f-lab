@@ -360,8 +360,6 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
-  /* Wide figures size their breakout from this width (see .figure.wide). */
-  container-type: inline-size;
 }
 /* In the single-column layout the article is centred, so the free space is split evenly. */
 .module-layout > .module-page {
@@ -692,13 +690,6 @@ code {
   border-radius: var(--radius);
   font-family: var(--font-ui);
   font-size: 0.92rem;
-}
-/* Wide figures break out of the text column into the free space beside it, up to 5rem a side.
-   The free space is measured against the module layout (a size container): half of what is left
-   once the column takes --measure, so the figure never runs past the page gutter. With the TOC
-   column present (≥1180px) the TOC is capped at 9.5rem, which leaves room for the full 5rem. */
-.figure.wide {
-  margin-inline: calc(-1 * clamp(0px, (100cqi - var(--measure)) / 2, 5rem));
 }
 .figure figcaption {
   margin-top: 0.8rem;

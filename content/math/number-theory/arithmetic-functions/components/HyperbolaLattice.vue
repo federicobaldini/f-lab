@@ -40,7 +40,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">lattice points under ab = N; blue: a ≤ √N, orange: b ≤ √N, green: both</p>

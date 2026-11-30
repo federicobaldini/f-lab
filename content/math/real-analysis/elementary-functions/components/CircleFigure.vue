@@ -47,7 +47,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">t ↦ (C<sub>N</sub>(t), S<sub>N</sub>(t)) for 0 ≤ t ≤ {{ T_MAX }}</p>

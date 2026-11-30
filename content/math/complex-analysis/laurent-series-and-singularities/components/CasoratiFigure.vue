@@ -32,7 +32,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">w-plane: drag the target value w (try w = 0)</p>

@@ -49,7 +49,7 @@ docs/            architecture and the module authoring guide
 - Use Rust/WASM only when TS is measurably too slow: per-pixel work, large simulations, O(n²) or worse per frame. WASM always runs in a Web Worker via Comlink, and it is loaded lazily from the component that needs it.
 - Prose math is rendered at build time, and invalid TeX fails the build. Use `<Tex>` only for labels that change at runtime. Shared macros (`\C`, `\Re`, `\dbar`, `\Log`, `\Res`, …) live in `src/viz/tex-macros.ts`.
 - Colours: use CSS tokens (`var(--c1)`…`var(--c5)`, `--ink`, `--muted`, …). Never hard-code colours. Both themes must work.
-- Figures must work on a phone (390 px): use `.two` for side-by-side panes and `<Figure wide>` for breakouts. Draggable elements also need keyboard support (PlanePoint provides it).
+- Figures must work on a phone (390 px): use `.two` for side-by-side panes (figures stay within the text column). Draggable elements also need keyboard support (PlanePoint provides it).
 - Never cite from memory: every reference detail (edition, year, chapter, theorem, page) must be checked against a source in the same session, or removed. See the source-check step of the `/new-module` skill.
 
 ## Commits

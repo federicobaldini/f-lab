@@ -50,7 +50,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="two">
       <div>
         <p class="pane-title">drag the centre a and the poles p₁, p₂ of f(z) = 1/((z − p₁)(z − p₂))</p>

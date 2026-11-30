@@ -34,7 +34,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="p in seriesPresets" :key="p.id" class="chip" :class="{ active: selected === p.id }" type="button" @click="selected = p.id">
         <Tex :tex="`f(z) = ${p.id === 'basel' ? p.tex(0) : '\\frac{1}{z^2+a^2}'}`" />

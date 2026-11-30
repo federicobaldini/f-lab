@@ -47,7 +47,7 @@ const reading = computed(() => {
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="pp-input">
       <label class="control" style="flex: 1">
         <span class="control-label"><i>f</i>(<i>z</i>) =</span>

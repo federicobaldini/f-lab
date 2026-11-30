@@ -33,7 +33,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.8rem">
       <button v-for="p in presets" :key="p" class="chip" :class="{ active: n === p }" type="button" @click="n = p">n = {{ p }}</button>
     </div>

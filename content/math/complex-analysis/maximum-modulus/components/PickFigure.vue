@@ -34,7 +34,7 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <Figure wide>
+  <Figure>
     <div class="chips" style="margin-bottom: 0.7rem">
       <button v-for="d in discMaps" :key="d.id" class="chip" :class="{ active: selected === d.id }" type="button" @click="selected = d.id">
         <Tex :tex="`f(z) = ${d.tex}`" />
