@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/powers-and-roots'],
   tags: ['binary', 'two’s complement', 'floating point', 'code', 'parity'],
   outline: [
     'Positional notation; base conversion',

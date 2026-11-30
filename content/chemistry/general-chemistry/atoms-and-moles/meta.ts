@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/powers-and-roots'],
   tags: ['mole', 'Avogadro number', 'isotope', 'atomic mass', 'chemical formula'],
   outline: [
     'Lavoisier, Proust and Dalton; elements, compounds, mixtures',

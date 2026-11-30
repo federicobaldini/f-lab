@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: ['math/foundations/induction'],
+  prerequisites: ['math/foundations/induction', 'math/elementary-mathematics/algebraic-expressions'],
   tags: ['combinatorics', 'permutation', 'combination', 'binomial coefficient'],
   outline: [
     'Multiplication principle; arrangements and permutations',

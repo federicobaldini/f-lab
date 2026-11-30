@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/absolute-value-and-radical-equations'],
   tags: ['real numbers', 'completeness', 'supremum', 'Archimedean property', 'density', 'nested intervals', 'Dedekind cuts', 'uncountability'],
   references: [
     { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 1', year: 1976 },

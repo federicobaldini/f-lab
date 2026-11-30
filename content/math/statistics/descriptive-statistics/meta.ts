@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/functions-and-graphs'],
   tags: ['histogram', 'mean', 'median', 'variance', 'correlation coefficient'],
   outline: [
     'Frequency tables, histograms, ogives',

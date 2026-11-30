@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: ['math/foundations/sets-functions-relations'],
+  prerequisites: ['math/foundations/sets-functions-relations', 'math/elementary-mathematics/fractions-and-rationals'],
   tags: ['group', 'ring', 'field', 'algebraic structure'],
   outline: [
     'Operations, groupoids, groups, rings, fields',

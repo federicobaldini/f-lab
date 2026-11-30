@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/numbers-and-operations'],
   tags: [
     'divisibility',
     'greatest common divisor',

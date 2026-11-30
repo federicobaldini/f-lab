@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 10,
-  prerequisites: ['math/linear-algebra/linear-maps', 'math/linear-algebra/inner-product-spaces'],
+  prerequisites: ['math/linear-algebra/linear-maps', 'math/linear-algebra/inner-product-spaces', 'math/elementary-geometry/coordinate-geometry'],
   tags: ['affine space', 'line', 'plane', 'distance', 'parallelism'],
   outline: [
     'Cartesian and parametric equations; converting between them',

@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: ['math/linear-algebra/affine-euclidean-geometry'],
+  prerequisites: ['math/linear-algebra/affine-euclidean-geometry', 'math/elementary-geometry/constructions', 'math/elementary-geometry/conic-sections'],
   tags: ['geometric construction', 'tangent', 'conic', 'involute'],
   outline: [
     'Bisectors, perpendiculars, tangents, fillets',

@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: [],
+  prerequisites: ['math/elementary-mathematics/powers-and-roots', 'math/elementary-geometry/trigonometry'],
   tags: ['SI units', 'dimensional analysis', 'vector', 'cross product', 'axial vector'],
   outline: [
     'SI units and standards; dimensional analysis',

@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 2,
-  prerequisites: ['math/linear-algebra/algebraic-structures'],
+  prerequisites: ['math/linear-algebra/algebraic-structures', 'math/elementary-mathematics/linear-systems'],
   tags: ['linear system', 'Gaussian elimination', 'echelon form', 'pivot'],
   outline: [
     'Matrices and their operations; Ax = b',

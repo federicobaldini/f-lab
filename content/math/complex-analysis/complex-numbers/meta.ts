@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 1,
-  prerequisites: ['math/real-analysis/real-numbers'],
+  prerequisites: ['math/real-analysis/real-numbers', 'math/elementary-geometry/trigonometry'],
   tags: ['complex numbers', 'polar form', 'roots of unity', 'Riemann sphere', 'stereographic projection'],
   references: [
     { authors: 'L. V. Ahlfors', title: 'Complex Analysis', note: '3rd ed., McGraw-Hill, Ch. 1', year: 1979 },

@@ -6,7 +6,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'planned',
   order: 1,
-  prerequisites: ['math/linear-algebra/algebraic-structures'],
+  prerequisites: ['math/linear-algebra/algebraic-structures', 'math/elementary-geometry/transformations'],
   tags: ['group', 'symmetry', 'subgroup', 'Lagrange theorem', 'coset'],
   outline: [
     'Symmetries of a square; group axioms; multiplication tables',

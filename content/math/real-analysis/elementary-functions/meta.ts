@@ -7,7 +7,7 @@ export default defineModule({
   level: 'undergraduate',
   status: 'published',
   order: 12,
-  prerequisites: ['math/real-analysis/uniform-convergence', 'math/real-analysis/taylor', 'math/real-analysis/riemann-integral'],
+  prerequisites: ['math/real-analysis/uniform-convergence', 'math/real-analysis/taylor', 'math/real-analysis/riemann-integral', 'math/elementary-mathematics/exponentials-and-logarithms', 'math/elementary-geometry/trigonometry'],
   tags: ['exponential function', 'natural logarithm', 'real powers', 'sine and cosine', 'definition of π', 'Euler number', 'inverse trigonometric functions', 'hyperbolic functions', 'Cauchy functional equation', 'Hamel basis', 'Euler formula'],
   references: [
     { authors: 'W. Rudin', title: 'Principles of Mathematical Analysis', note: '3rd ed., McGraw-Hill, Ch. 8', year: 1976 },
