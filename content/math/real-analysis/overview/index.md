@@ -78,7 +78,7 @@ This is proved in [Sequences and Series of Functions](/math/real-analysis/unifor
 
 ## Map of the subject
 
-The modules form four strands, plus two planned complements. The order below is a valid reading order. Each module lists its direct prerequisites at the top of its page.
+The modules form four strands, plus two complements. The order below is a valid reading order. Each module lists its direct prerequisites at the top of its page.
 
 **Foundations.**
 
@@ -103,10 +103,10 @@ The modules form four strands, plus two planned complements. The order below is 
 10. [Sequences and Series of Functions](/math/real-analysis/uniform-convergence): uniform convergence and what it preserves.
 11. [The Weierstrass Approximation Theorem](/math/real-analysis/weierstrass-approximation): Bernstein polynomials and the Stone–Weierstrass theorem.
 
-**Complements** (planned).
+**Complements.**
 
-12. [The Elementary Functions](/math/real-analysis/elementary-functions): exp, log, real powers and the trigonometric functions defined by power series.
-13. [Techniques of Integration](/math/real-analysis/integration-techniques): integration by parts, substitution and partial fractions.
+12. [The Elementary Functions](/math/real-analysis/elementary-functions): exp, log, real powers and the trigonometric functions defined by power series, and π as twice the first zero of cos.
+13. [Techniques of Integration](/math/real-analysis/integration-techniques) (planned): integration by parts, substitution and partial fractions.
 
 The dependencies allow other orders. Series and topology both need only sequences, so either can come first. The Riemann integral needs only continuity, so it can be read before differentiation.
 
