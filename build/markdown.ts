@@ -5,6 +5,7 @@
  *   Invalid TeX fails the build, so mistakes surface in `npm run build` / `npm run check`.
  * - Rendered math is wrapped in `v-pre` so Vue never interprets `{{` inside KaTeX output.
  * - `::: theorem Name` style containers produce numbered, theorem-like environments.
+ * - Site-relative links (`[text](/math/…)`) render as `<RouterLink>`.
  */
 import katex from 'katex'
 import type { MarkdownExit } from 'markdown-exit'
@@ -64,6 +65,9 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
 
+/** A link to a page of this site ("/math/…"), as opposed to an external, protocol-relative or in-page link. */
+export const isInternalHref = (href: string) => href.startsWith('/') && !href.startsWith('//')
+
 export function setupMarkdown(md: MarkdownExit): void {
   // markdown-it plugins are runtime-compatible with markdown-exit; only their typings differ.
   const use = (plugin: unknown, options?: unknown) => md.use(plugin as never, options as never)
@@ -81,6 +85,27 @@ export function setupMarkdown(md: MarkdownExit): void {
     const t = tokens[idx]!
     return `<div v-pre class="math-display has-eqno" id="eq-${slugify(t.info)}">${renderMath(t.content, true)}<span class="eqno">(${md.utils.escapeHtml(t.info)})</span></div>\n`
   }
+
+  // Site-relative links ("/math/…") become <RouterLink>: they navigate inside the app instead of
+  // reloading it, and the router adds the deployment base path (e.g. "/f-lab/" on GitHub Pages).
+  // Links do not nest, but a stack keeps each link_close paired with its link_open.
+  md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+    const token = tokens[idx]!
+    const href = token.attrGet('href') ?? ''
+    const internal = isInternalHref(href)
+    const stack = ((env as Record<string, unknown>).__routerLinks ??= []) as boolean[]
+    stack.push(internal)
+    if (!internal) return self.renderToken(tokens, idx, options)
+    const attrs = (token.attrs ?? [])
+      .filter(([name]) => name !== 'href')
+      .map(([name, value]) => ` ${name}="${md.utils.escapeHtml(value)}"`)
+      .join('')
+    return `<RouterLink to="${md.utils.escapeHtml(href)}"${attrs}>`
+  }
+  md.renderer.rules.link_close = (tokens, idx, options, env, self) =>
+    ((env as Record<string, unknown>).__routerLinks as boolean[] | undefined)?.pop()
+      ? '</RouterLink>'
+      : self.renderToken(tokens, idx, options)
 
   use(anchor, { slugify, level: [2, 3], tabIndex: false })
 

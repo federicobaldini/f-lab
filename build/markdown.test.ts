@@ -23,6 +23,20 @@ describe('markdown pipeline', () => {
     expect(html).toContain('<details class="env env-solution">')
   })
 
+  it('renders site-relative links as RouterLink and leaves the others alone', () => {
+    const html = render(
+      'See [holomorphy](/math/complex-analysis/holomorphy "Holomorphy"), ' +
+        '[the theorem](/math/complex-analysis/residue-theorem#theorem-residue-theorem), ' +
+        '[Wikipedia](https://en.wikipedia.org/), [a host](//example.org/) and [below](#exercises).',
+    )
+    expect(html).toContain('<RouterLink to="/math/complex-analysis/holomorphy" title="Holomorphy">holomorphy</RouterLink>')
+    expect(html).toContain('<RouterLink to="/math/complex-analysis/residue-theorem#theorem-residue-theorem">the theorem</RouterLink>')
+    expect(html).toContain('<a href="https://en.wikipedia.org/">Wikipedia</a>')
+    expect(html).toContain('<a href="//example.org/">a host</a>')
+    expect(html).toContain('<a href="#exercises">below</a>')
+    expect(html.match(/<\/RouterLink>/g)).toHaveLength(2)
+  })
+
   it('wraps math in v-pre and fails on invalid TeX', () => {
     expect(render('Inline $\\frac{1}{{z}}$ here.')).toContain('<span v-pre class="math-inline">')
     expect(() => render('$\\frac{1}$')).toThrow()
