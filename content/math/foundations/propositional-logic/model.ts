@@ -5,12 +5,9 @@
  *   each with the cells that witness it or refute it.
  */
 import { colCount, related, type Relation, relationFrom, rowCount } from '@/numerics/relation'
-import type { LogicLabPreset } from '@/viz/logic/presets'
+import type { ClaimedPreset } from '@/viz/logic/presets'
 
 // ───────────────────────── truth-table presets ─────────────────────────
-
-/** A lab preset together with the verdict the text claims (equivalent / valid). */
-export type ClaimedPreset = LogicLabPreset & { holds: boolean }
 
 export const labPresets: ClaimedPreset[] = [
   {

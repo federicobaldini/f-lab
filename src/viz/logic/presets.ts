@@ -24,5 +24,8 @@ export interface EquivalencePreset {
 
 export type LogicLabPreset = ConsequencePreset | EquivalencePreset
 
+/** A preset together with the verdict the module's text claims (equivalent / valid), checked in its tests. */
+export type ClaimedPreset = LogicLabPreset & { holds: boolean }
+
 /** Largest number of distinct variables the lab tabulates (2^5 = 32 rows). */
 export const LAB_MAX_VARIABLES = 5
