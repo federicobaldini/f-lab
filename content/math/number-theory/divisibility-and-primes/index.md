@@ -111,7 +111,7 @@ The quotients are the digits of the continued fraction of $a/b$:
 $$
 \frac{1071}{462}=2+\cfrac{1}{3+\cfrac17}.
 $$
-The Fibonacci pairs, all of whose quotients are $1$, give the convergents of $[1;1,1,\dots]=\varphi$, the continued fraction with the smallest possible quotients. The planned continued-fractions module develops this.
+The Fibonacci pairs, all of whose quotients are $1$, give the convergents of $[1;1,1,\dots]=\varphi$, the continued fraction with the smallest possible quotients. The module on [continued fractions](/math/number-theory/continued-fractions) develops this.
 :::
 
 ## Bézout's identity

@@ -54,13 +54,13 @@ Congruences can be added and multiplied, so the remainders modulo $m$ form a rin
 
 **Squares.** Which integers are squares modulo a prime $p$? Euler's criterion answers it for each $a$ separately, and the law of quadratic reciprocity connects the answers for different primes. For example, it decides whether $x^2\equiv 5\pmod p$ is solvable by looking only at $p$ modulo $5$.
 
-**Arithmetic functions and approximation.** Functions such as the number of divisors $d(n)$ and Euler's $\varphi(n)$ are multiplicative, and Möbius inversion moves between a function and its sums over divisors. Continued fractions run the Euclidean algorithm on a real number and give its best rational approximations, and they solve Pell's equation $x^2-Dy^2=1$.
+**Arithmetic functions and approximation.** Functions such as the number of divisors $d(n)$ and Euler's $\varphi(n)$ are multiplicative, and Möbius inversion moves between a function and its sums over divisors. Continued fractions run the Euclidean algorithm on a real number and give its best rational approximations, and they solve Pell's equation $x^2-Dy^2=1$. Both are proved in [Continued Fractions](/math/number-theory/continued-fractions).
 
 **The distribution of primes.** Elementary methods already show that $\pi(x)$ lies between two constant multiples of $x/\log x$ (Chebyshev), and that there is always a prime between $n$ and $2n$ (Bertrand's postulate). Both are proved in [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens). The full prime number theorem and Dirichlet's theorem need complex analysis. The key step of the prime number theorem, $\zeta(1+it)\ne0$, is proved in [The Gamma and Zeta Functions](/math/complex-analysis/gamma-and-zeta), which also outlines the rest of the proof.
 
 ## Map of the subject
 
-Modules 1–6 and 8 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1–8 are published. Module 9 is planned and will appear when it is written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Foundations.**
 
@@ -76,7 +76,7 @@ Modules 1–6 and 8 are published. The others are planned and will appear as the
 **Arithmetic functions and approximation.**
 
 6. [Arithmetic Functions](/math/number-theory/arithmetic-functions): multiplicative functions, Dirichlet convolution, Möbius inversion, average orders by the hyperbola method, Euler products.
-7. [Continued Fractions](/math/number-theory/continued-fractions) (planned): best approximations and Pell's equation.
+7. [Continued Fractions](/math/number-theory/continued-fractions): convergents as best rational approximations, Klein's lattice picture, periodic expansions of quadratic irrationals, and Pell's equation.
 
 **The distribution of primes.**
 
