@@ -106,7 +106,7 @@ The modules form four strands, plus two complements. The order below is a valid 
 **Complements.**
 
 12. [The Elementary Functions](/math/real-analysis/elementary-functions): exp, log, real powers and the trigonometric functions defined by power series, and π as twice the first zero of cos.
-13. [Techniques of Integration](/math/real-analysis/integration-techniques) (planned): integration by parts, substitution and partial fractions.
+13. [Techniques of Integration](/math/real-analysis/integration-techniques): integration by parts, substitution and partial fractions, and why $e^{-x^2}$ has no elementary primitive.
 
 The dependencies allow other orders. Series and topology both need only sequences, so either can come first. The Riemann integral needs only continuity, so it can be read before differentiation.
 
