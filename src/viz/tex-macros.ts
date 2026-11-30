@@ -14,6 +14,7 @@ export const texMacros: Readonly<Record<string, string>> = {
   '\\Log': '\\operatorname{Log}',
   '\\Res': '\\operatorname{Res}',
   '\\ord': '\\operatorname{ord}',
+  '\\leg': '\\left(\\frac{#1}{#2}\\right)',
   '\\id': '\\operatorname{id}',
   '\\dbar': '\\bar{\\partial}',
   '\\eps': '\\varepsilon',
