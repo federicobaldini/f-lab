@@ -1,17 +1,12 @@
 /**
- * Fermat, Euler and Wilson: Euler's φ, modular exponentiation by square-and-multiply, Wilson's theorem,
+ * Fermat, Euler and Wilson: square-and-multiply with its steps, Wilson's theorem,
  * the Fermat test with its liars and witnesses, Carmichael numbers (Korselt's criterion), and toy RSA.
  * Inputs are safe integers; products modulo n go through BigInt when they could exceed 2^53.
  * Pure logic, no Vue.
  */
-import { factorize, gcd, inverseMod, mod } from '@/numerics/integers'
+import { factorize, gcd, inverseMod, mod, mulMod, powMod } from '@/numerics/integers'
 
-/** a·b mod n, exact for all safe integers. */
-export function mulMod(a: number, b: number, n: number): number {
-  const p = a * b
-  if (Number.isSafeInteger(p)) return mod(p, n)
-  return Number(((BigInt(a) * BigInt(b)) % BigInt(n) + BigInt(n)) % BigInt(n))
-}
+export { mulMod, phi, powMod } from '@/numerics/integers'
 
 /** One step of square-and-multiply, for display: the bit read and the accumulator after it. */
 export interface PowStep {
@@ -44,14 +39,6 @@ export function powModSteps(a: number, k: number, n: number): { value: number; s
   return { value: k === 0 ? 1 : value, steps, multiplications }
 }
 
-export const powMod = (a: number, k: number, n: number): number => powModSteps(a, k, n).value
-
-/** Euler's φ(n) = n ∏_{p | n} (1 − 1/p), from the factorisation. */
-export function phi(n: number): number {
-  let r = n
-  for (const [p] of factorize(n)) r = (r / p) * (p - 1)
-  return r
-}
 
 /** (n − 1)! mod n. */
 export function factorialMod(n: number): number {

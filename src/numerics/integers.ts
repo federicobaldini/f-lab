@@ -1,7 +1,8 @@
 /**
  * Integer arithmetic for number-theory models: the division theorem, gcd and Bézout coefficients,
- * residues and inverses modulo n, primality and factorisation by trial division.
- * All inputs are safe integers (|n| < 2^53). Pure logic, no Vue.
+ * residues, inverses and powers modulo n, primality and factorisation by trial division, Euler's φ.
+ * All inputs are safe integers (|n| < 2^53); products modulo n go through BigInt when they could
+ * exceed 2^53. Pure logic, no Vue.
  */
 
 /** Quotient and remainder with 0 ≤ r < |b| (the division theorem), for any integer a and b ≠ 0. */
@@ -45,6 +46,26 @@ export function inverseMod(a: number, n: number): number | null {
   return d === 1 ? mod(x, n) : null
 }
 
+/** a·b mod n, exact for all safe integers. */
+export function mulMod(a: number, b: number, n: number): number {
+  const p = a * b
+  if (Number.isSafeInteger(p)) return mod(p, n)
+  return Number(((BigInt(a) * BigInt(b)) % BigInt(n) + BigInt(n)) % BigInt(n))
+}
+
+/** aᵏ mod n for k ≥ 0, by square-and-multiply (right to left). */
+export function powMod(a: number, k: number, n: number): number {
+  if (n === 1) return 0
+  let base = mod(a, n)
+  let r = 1
+  while (k > 0) {
+    if (k % 2 === 1) r = mulMod(r, base, n)
+    base = mulMod(base, base, n)
+    k = Math.floor(k / 2)
+  }
+  return r
+}
+
 /** The units of ℤ/nℤ: the residues coprime to n. */
 export const units = (n: number): number[] => Array.from({ length: n }, (_, k) => k).filter((k) => gcd(k, n) === 1)
 
@@ -69,4 +90,11 @@ export function factorize(n: number): [number, number][] {
   }
   if (n > 1) out.push([n, 1])
   return out
+}
+
+/** Euler's φ(n) = n ∏_{p | n} (1 − 1/p), from the factorisation. */
+export function phi(n: number): number {
+  let r = n
+  for (const [p] of factorize(n)) r = (r / p) * (p - 1)
+  return r
 }

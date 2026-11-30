@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { divMod, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, units } from './integers'
+import { divMod, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -32,5 +32,20 @@ describe('residues, primes and factorisation', () => {
     expect([1, 2, 9, 97, 561].map(isPrime)).toEqual([false, true, false, true, false])
     expect(factorize(561)).toEqual([[3, 1], [11, 1], [17, 1]])
     expect(factorize(360)).toEqual([[2, 3], [3, 2], [5, 1]])
+  })
+})
+
+describe('powers modulo n and Euler’s φ', () => {
+  it('mulMod is exact beyond 2^53', () => {
+    const n = 2 ** 40 + 15
+    expect(mulMod(n - 1, n - 1, n)).toBe(1)
+  })
+  it('powMod agrees with BigInt exponentiation', () => {
+    for (const [a, k, n] of [[7, 2026, 10], [2, 340, 341], [123456, 789012, 999983], [3, 0, 7], [-2, 3, 7], [5, 9, 1]] as const) {
+      expect(powMod(a, k, n)).toBe(Number(((BigInt(a) ** BigInt(k) % BigInt(n)) + BigInt(n)) % BigInt(n)))
+    }
+  })
+  it('phi counts the units', () => {
+    for (let n = 1; n <= 200; n++) expect(phi(n)).toBe(units(n).length || 1)
   })
 })
