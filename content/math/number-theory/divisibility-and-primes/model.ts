@@ -3,30 +3,10 @@
  * linear Diophantine equations, the sieve of Eratosthenes and factorisation.
  * All inputs are safe integers (|n| < 2^53); the figures stay far below that.
  */
-import { divMod, extendedGcd } from '@/numerics/integers'
+import { extendedGcd } from '@/numerics/integers'
 import { primesUpTo } from '@/numerics/primes'
 
-export { divMod, extendedGcd, factorize, gcd, isPrime } from '@/numerics/integers'
-
-/** One line a = q·b + r of the Euclidean algorithm. */
-export interface EuclidStep {
-  a: number
-  b: number
-  q: number
-  r: number
-}
-
-/** The division steps of the Euclidean algorithm on a, b ≥ 1 (the last one has r = 0). */
-export function euclidSteps(a: number, b: number): EuclidStep[] {
-  if (a < 1 || b < 1) throw new RangeError('euclidSteps expects a, b ≥ 1')
-  const steps: EuclidStep[] = []
-  while (b !== 0) {
-    const { q, r } = divMod(a, b)
-    steps.push({ a, b, q, r })
-    ;[a, b] = [b, r]
-  }
-  return steps
-}
+export { divMod, euclidSteps, type EuclidStep, extendedGcd, factorize, gcd, isPrime } from '@/numerics/integers'
 
 /** An axis-parallel square [x, x+size] × [y, y+size], tagged with the Euclid step that cut it off. */
 export interface TileSquare {

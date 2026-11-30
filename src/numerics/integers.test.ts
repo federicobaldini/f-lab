@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { divisors, divMod, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, primeDivisors, units } from './integers'
+import { divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, primeDivisors, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -9,6 +9,12 @@ describe('integer arithmetic', () => {
       expect(r).toBeLessThan(Math.abs(b!))
       expect(q * b! + r).toBe(a)
     }
+  })
+  it('euclidSteps: quotients of 1071/462 and of a negative numerator', () => {
+    expect(euclidSteps(1071, 462).map((s) => s.q)).toEqual([2, 3, 7])
+    // −17/5 = −4 + 3/5 and 5/3 = [1; 1, 2], so −17/5 = [−4; 1, 1, 2]
+    expect(euclidSteps(-17, 5).map((s) => s.q)).toEqual([-4, 1, 1, 2])
+    expect(() => euclidSteps(3, 0)).toThrow()
   })
   it('gcd and Bézout coefficients', () => {
     expect(gcd(1071, -462)).toBe(21)

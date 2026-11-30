@@ -13,6 +13,29 @@ export function divMod(a: number, b: number): { q: number; r: number } {
   return { q: (a - r) / b, r }
 }
 
+/** One line a = q·b + r of the Euclidean algorithm. */
+export interface EuclidStep {
+  a: number
+  b: number
+  q: number
+  r: number
+}
+
+/**
+ * The division steps of the Euclidean algorithm on an integer a and b ≥ 1 (the last one has r = 0).
+ * The quotients are the partial quotients of the continued fraction of a/b.
+ */
+export function euclidSteps(a: number, b: number): EuclidStep[] {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || b < 1) throw new RangeError('euclidSteps expects an integer a and an integer b ≥ 1')
+  const steps: EuclidStep[] = []
+  while (b !== 0) {
+    const { q, r } = divMod(a, b)
+    steps.push({ a, b, q, r })
+    ;[a, b] = [b, r]
+  }
+  return steps
+}
+
 export function gcd(a: number, b: number): number {
   a = Math.abs(a)
   b = Math.abs(b)
