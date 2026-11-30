@@ -1,6 +1,6 @@
 /**
  * URL-backed state shared by the graph views: checked domains, selected subject, pinned item,
- * "only this tree", and the availability / reading-progress view. Everything lives in the query
+ * "only this tree", whether dependents are shown, and the availability / reading-progress view. Everything lives in the query
  * string so a view can be bookmarked and compared across pages.
  */
 import { computed } from 'vue'
@@ -52,5 +52,25 @@ export function useGraphQuery() {
   const toggleFocus = (id: string) => setFocus(focus.value === id ? null : id)
   const setOnly = (on: boolean) => setQuery({ only: on ? '1' : undefined })
 
-  return { param, setQuery, view, setView, domains, toggleDomain, subject, setSubject, focus, setFocus, toggleFocus, only, setOnly }
+  /** Off by default: a pinned or hovered item shows only what it builds on, not what builds on it. */
+  const dependents = computed(() => param('dependents') === '1')
+  const setDependents = (on: boolean) => setQuery({ dependents: on ? '1' : undefined })
+
+  return {
+    param,
+    setQuery,
+    view,
+    setView,
+    domains,
+    toggleDomain,
+    subject,
+    setSubject,
+    focus,
+    setFocus,
+    toggleFocus,
+    only,
+    setOnly,
+    dependents,
+    setDependents,
+  }
 }

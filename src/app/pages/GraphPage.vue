@@ -4,7 +4,7 @@
  * - columns are recomputed for what is shown, and roots sit next to the modules that use them;
  * - long arrows are routed through lanes and ordered with the nodes, which removes most crossings;
  * - arrows implied by a longer chain are hidden unless asked for;
- * - boxes carry their domain colour; hover or pin shows prerequisites (blue) and dependents (green);
+ * - boxes carry their domain colour; hover or pin shows prerequisites (blue) and, if asked for, dependents (green);
  * - a search box and zoom help to find a module among hundreds.
  */
 import { computed, nextTick, onMounted, ref } from 'vue'
@@ -32,7 +32,8 @@ const subjectOptions = computed(() => subjects.filter((s) => q.domains.value.has
 
 const visible = computed<ModuleEntry[]>(() => {
   if (only.value) {
-    const tree = new Set([focus.value!, ...ancestors.get(focus.value!)!, ...descendants(graphModules, focus.value!)])
+    const below = q.dependents.value ? descendants(graphModules, focus.value!) : []
+    const tree = new Set([focus.value!, ...ancestors.get(focus.value!)!, ...below])
     return graphModules.filter((m) => tree.has(m.id))
   }
   return graphModules.filter(
@@ -56,7 +57,9 @@ const geometry = computed(() => placeBoxes(layout.value, SIZES))
 const hovered = ref<string | null>(null)
 const active = computed(() => focus.value ?? hovered.value)
 const up = computed(() => (active.value ? ancestors.get(active.value)! : null))
-const down = computed(() => (active.value ? descendants(graphModules, active.value) : null))
+const down = computed(() =>
+  active.value ? (q.dependents.value ? descendants(graphModules, active.value) : new Set<string>()) : null,
+)
 
 const edges = computed(() =>
   graphNodes.value.flatMap((n) =>
@@ -113,8 +116,8 @@ const pickMatch = (id: string | undefined) => {
       <h1>Knowledge graph</h1>
       <p class="lede">
         Arrows go from a module to the modules that build on it; long arrows run in lanes, and arrows implied by a longer
-        chain are hidden. Hover over a module to see its prerequisites (blue) and what builds on it (green); click to pin
-        the tree so you can follow it step by step, double-click to open the module. Dashed boxes are
+        chain are hidden. Hover over a module to see its prerequisites (blue), and what builds on it (green) if
+        dependents are shown; click to pin the tree so you can follow it step by step, double-click to open the module. Dashed boxes are
         {{ q.view.value === 'progress' ? 'modules you have not read yet' : 'planned modules' }}.
       </p>
       <div class="graph-controls">
@@ -151,6 +154,10 @@ const pickMatch = (id: string | undefined) => {
         <label class="control">
           <input type="checkbox" :checked="allLinks" @change="setAllLinks(!allLinks)" />
           Show implied links
+        </label>
+        <label class="control">
+          <input type="checkbox" :checked="q.dependents.value" @change="q.setDependents(!q.dependents.value)" />
+          Show dependents
         </label>
         <div class="graph-search">
           <label class="control">

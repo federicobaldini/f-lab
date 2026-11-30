@@ -2,7 +2,7 @@
 /**
  * Subject map: one node per subject, one link per pair of subjects whose modules depend on each
  * other, weighted by the number of module-level prerequisites. Layered layout (see registry/layout).
- * Hover a subject to see what it builds on (accent) and what builds on it (green); click to pin.
+ * Hover a subject to see what it builds on (accent) and, if dependents are shown, what builds on it (green).
  */
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -46,7 +46,8 @@ const feedback = new Set(full.removed.map(([a, b]) => `${a}>${b}`))
 const ancestors = ancestorSets(full.nodes)
 
 const focus = computed(() => (q.focus.value && subjectById.has(q.focus.value) ? q.focus.value : null))
-const treeOf = (id: string) => new Set([id, ...ancestors.get(id)!, ...descendants(full.nodes, id)])
+const treeOf = (id: string) =>
+  new Set([id, ...ancestors.get(id)!, ...(q.dependents.value ? descendants(full.nodes, id) : [])])
 const only = computed(() => focus.value !== null && q.only.value)
 
 const shown = computed(() =>
@@ -65,7 +66,9 @@ const geometry = computed(() => placeBoxes(layout.value, SIZES))
 const hovered = ref<string | null>(null)
 const active = computed(() => focus.value ?? hovered.value)
 const up = computed(() => (active.value ? ancestors.get(active.value)! : null))
-const down = computed(() => (active.value ? descendants(full.nodes, active.value) : null))
+const down = computed(() =>
+  active.value ? (q.dependents.value ? descendants(full.nodes, active.value) : new Set<string>()) : null,
+)
 
 const edges = computed(() => {
   const shownIds = new Set(shown.value.map((s) => s.id))
@@ -142,7 +145,8 @@ onMounted(() => {
       <h1>Subject map</h1>
       <p class="lede">
         One box per subject. An arrow from A to B means modules of B build on modules of A; thicker arrows carry more
-        prerequisites. Hover over a subject to see what it builds on (blue) and what builds on it (green); click it to pin.
+        prerequisites. Hover over a subject to see what it builds on (blue), and what builds on it (green) if dependents
+        are shown; click it to pin.
         Dashed arrows close a loop between subjects.
       </p>
       <div class="graph-controls">
@@ -170,6 +174,10 @@ onMounted(() => {
         <label class="control">
           <input type="checkbox" :checked="allLinks" @change="setAllLinks(!allLinks)" />
           Show implied links
+        </label>
+        <label class="control">
+          <input type="checkbox" :checked="q.dependents.value" @change="q.setDependents(!q.dependents.value)" />
+          Show dependents
         </label>
       </div>
       <p class="graph-progress muted" role="status">
