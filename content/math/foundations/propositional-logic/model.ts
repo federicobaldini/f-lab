@@ -4,6 +4,7 @@
  * - Quantifier order on a finite relation R ⊆ X × Y: the four mixed statements ∀x∃y, ∃y∀x, ∃x∀y, ∀y∃x,
  *   each with the cells that witness it or refute it.
  */
+import { colCount, related, type Relation, relationFrom, rowCount } from '@/numerics/relation'
 import type { LogicLabPreset } from '@/viz/logic/presets'
 
 // ───────────────────────── truth-table presets ─────────────────────────
@@ -97,9 +98,6 @@ export const labPresets: ClaimedPreset[] = [
 
 // ───────────────────────── quantifier order ─────────────────────────
 
-/** A relation on finite sets X = {1,…,m} (rows) and Y = {1,…,n} (columns): R[x][y] is true when R(x, y) holds. */
-export type Relation = boolean[][]
-
 export type Pattern = 'AxEy' | 'EyAx' | 'ExAy' | 'AyEx'
 
 export const patterns: { id: Pattern; tex: string; negTex: string; words: string }[] = [
@@ -119,9 +117,6 @@ export interface Explanation {
   bad: Cell[]
 }
 
-const rows = (R: Relation) => R.length
-const cols = (R: Relation) => R[0]?.length ?? 0
-const at = (R: Relation, x: number, y: number) => R[x]?.[y] === true
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
 
 /**
@@ -130,14 +125,14 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i)
  * its negation, obtained by swapping the quantifiers and negating R.
  */
 export function explain(p: Pattern, R: Relation): Explanation {
-  const m = rows(R)
-  const n = cols(R)
+  const m = rowCount(R)
+  const n = colCount(R)
   const transpose = p === 'AyEx' || p === 'EyAx'
   // Work with "lines" = rows (x first) or columns (y first), and "positions" along a line.
   const lines = transpose ? n : m
   const len = transpose ? m : n
   const cell = (line: number, k: number): Cell => (transpose ? [k, line] : [line, k])
-  const val = (line: number, k: number) => at(R, ...cell(line, k))
+  const val = (line: number, k: number) => related(R, ...cell(line, k))
 
   if (p === 'AxEy' || p === 'AyEx') {
     // ∀ line ∃ position: pick the first marked cell of each line; a line with none refutes it entirely.
@@ -157,12 +152,6 @@ export function explain(p: Pattern, R: Relation): Explanation {
 }
 
 export const holds = (p: Pattern, R: Relation) => explain(p, R).holds
-
-export const complement = (R: Relation): Relation => R.map((row) => row.map((b) => !b))
-
-/** Build an m × n relation from a predicate on 1-based x and y. */
-export const relationFrom = (m: number, n: number, pred: (x: number, y: number) => boolean): Relation =>
-  range(m).map((i) => range(n).map((j) => pred(i + 1, j + 1)))
 
 export interface RelationPreset {
   id: string

@@ -44,7 +44,7 @@ Components are imported in a `<script setup>` block at the top of `index.md` and
 ## 5. Figures
 
 - A figure must let the reader **check** a statement in the text. The caption says what to do and what to observe.
-- Use the kit: `Figure` (frame, controls slot, caption; it stays within the text column), `Plane` (equal-scale SVG plane), `PlanePoint` (draggable, keyboard accessible, `v-model`), `PlaneArrow`, `PlanePath`, `Readout` (TeX labels, live values), `Slider`, `Tex`, `ResidueCircle` (the residues modulo n on a circle, with arrows for a map), `DomainColoring` (phase portraits through WASM).
+- Use the kit: `Figure` (frame, controls slot, caption; it stays within the text column), `Plane` (equal-scale SVG plane), `PlanePoint` (draggable, keyboard accessible, `v-model`), `PlaneArrow`, `PlanePath`, `Readout` (TeX labels, live values), `Slider`, `Tex`, `ResidueCircle` (the residues modulo n on a circle, with arrows for a map), `RelationGrid` (a finite relation as a table of toggle cells, with witness marks and tints), `DomainColoring` (phase portraits through WASM).
 - Plane points have type `Point`: a real `Vec2 = { x, y }` or a complex `C = { re, im }`. `PlanePoint` writes back in the shape it was given. Vertical tick labels have no suffix unless you pass `imag-unit="i"`, as every complex-plane figure does.
 - Layout: `.two` for two panes (stacked on phones), `.chips` and `.chip` for preset buttons, `.control` for labelled inputs.
 - Colours: `var(--c1..c5)` and the semantic tokens only.

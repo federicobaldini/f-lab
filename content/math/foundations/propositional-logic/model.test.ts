@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { entails, equivalent, isTautology, parseFormula, implies, and, or, v, type Formula, valuations, evaluate, TOP } from '@/numerics/logic'
-import { complement, explain, holds, labPresets, type Pattern, patterns, type Relation, relationPresets } from './model'
-
-/** All m × n relations (2^(mn) of them). */
-function allRelations(m: number, n: number): Relation[] {
-  const out: Relation[] = []
-  for (let mask = 0; mask < 2 ** (m * n); mask++) out.push(Array.from({ length: m }, (_, i) => Array.from({ length: n }, (_, j) => ((mask >> (i * n + j)) & 1) === 1)))
-  return out
-}
+import { allRelations, complement } from '@/numerics/relation'
+import { explain, holds, labPresets, type Pattern, patterns, relationPresets } from './model'
 
 describe('truth-table presets', () => {
   it('each preset has the verdict the text claims', () => {

@@ -5,8 +5,9 @@
  * when it fails, the witnesses of its negation (red).
  */
 import { computed, ref, watch } from 'vue'
-import { Figure, Readout, Tex } from '@/viz'
-import { explain, type Pattern, patterns, type Relation, relationPresets } from '../model'
+import { copyRelation, type Relation, sameRelation } from '@/numerics/relation'
+import { Figure, Readout, RelationGrid, Tex } from '@/viz'
+import { explain, type Pattern, patterns, relationPresets } from '../model'
 
 const selectedPreset = ref('equal')
 const R = ref<Relation>([])
@@ -14,12 +15,12 @@ watch(
   selectedPreset,
   (id) => {
     const p = relationPresets.find((q) => q.id === id)
-    if (p) R.value = p.R.map((row) => [...row])
+    if (p) R.value = copyRelation(p.R)
   },
   { immediate: true },
 )
 const preset = computed(() => relationPresets.find((q) => q.id === selectedPreset.value))
-const edited = computed(() => !preset.value || JSON.stringify(preset.value.R) !== JSON.stringify(R.value))
+const edited = computed(() => !preset.value || !sameRelation(preset.value.R, R.value))
 
 const pattern = ref<Pattern>('AxEy')
 const info = computed(() => patterns.find((p) => p.id === pattern.value)!)
@@ -27,6 +28,7 @@ const ex = computed(() => explain(pattern.value, R.value))
 const key = (x: number, y: number) => `${x},${y}`
 const goodSet = computed(() => new Set(ex.value.good.map(([x, y]) => key(x, y))))
 const badSet = computed(() => new Set(ex.value.bad.map(([x, y]) => key(x, y))))
+const mark = (x: number, y: number) => (goodSet.value.has(key(x, y)) ? 'good' : badSet.value.has(key(x, y)) ? 'bad' : undefined)
 
 const results = computed(() => patterns.map((p) => ({ ...p, holds: explain(p.id, R.value).holds })))
 const rows = computed(() => [
@@ -42,15 +44,13 @@ function toggle(x: number, y: number) {
   const row = R.value[x]
   if (row) row[y] = !row[y]
 }
-const size = 5
-const idx = Array.from({ length: size }, (_, i) => i)
 </script>
 
 <template>
   <Figure>
     <div class="chips">
       <span class="muted chip-label">R(x, y):</span>
-      <button v-for="p in relationPresets" :key="p.id" class="chip" :class="{ active: selectedPreset === p.id && !edited }" type="button" @click="selectedPreset = p.id; R = p.R.map((r) => [...r])">
+      <button v-for="p in relationPresets" :key="p.id" class="chip" :class="{ active: selectedPreset === p.id && !edited }" type="button" @click="selectedPreset = p.id; R = copyRelation(p.R)">
         <Tex :tex="p.tex" />
       </button>
     </div>
@@ -61,33 +61,7 @@ const idx = Array.from({ length: size }, (_, i) => i)
       </button>
     </div>
     <div class="two">
-      <div class="grid-wrap">
-        <table class="grid" aria-label="Relation R on {1,…,5} × {1,…,5}; press a cell to toggle it">
-          <thead>
-            <tr>
-              <th scope="col"><span class="corner">x \ y</span></th>
-              <th v-for="y in idx" :key="y" scope="col">{{ y + 1 }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="x in idx" :key="x">
-              <th scope="row">{{ x + 1 }}</th>
-              <td v-for="y in idx" :key="y">
-                <button
-                  type="button"
-                  class="cell"
-                  :class="{ on: R[x]?.[y], good: goodSet.has(key(x, y)), bad: badSet.has(key(x, y)) }"
-                  :aria-pressed="R[x]?.[y] ? 'true' : 'false'"
-                  :aria-label="`R(${x + 1}, ${y + 1}) is ${R[x]?.[y] ? 'true' : 'false'}`"
-                  @click="toggle(x, y)"
-                >
-                  {{ R[x]?.[y] ? '●' : '' }}
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <RelationGrid :relation="R" :mark="mark" label="Relation R on {1,…,5} × {1,…,5}; press a cell to toggle it" @toggle="toggle" />
       <div>
         <Readout :rows="rows" />
         <p class="verdict">
@@ -114,58 +88,6 @@ const idx = Array.from({ length: size }, (_, i) => i)
 .chip-label {
   font-size: 0.8rem;
   align-self: center;
-}
-.grid-wrap {
-  display: flex;
-  justify-content: center;
-  overflow-x: auto;
-}
-.grid {
-  border-collapse: separate;
-  border-spacing: 3px;
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-}
-.grid th,
-.grid td {
-  padding: 0;
-  border: none;
-  text-align: center;
-}
-.grid th {
-  color: var(--muted);
-  font-weight: 500;
-  padding: 0 0.2rem;
-}
-.corner {
-  font-size: 0.7rem;
-  white-space: nowrap;
-}
-.cell {
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 0;
-}
-.cell.on {
-  background: var(--accent-soft);
-}
-.cell:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-.cell.good {
-  border: 2px solid var(--good);
-  background: color-mix(in srgb, var(--good) 22%, transparent);
-}
-.cell.bad {
-  border: 2px solid var(--bad);
-  background: color-mix(in srgb, var(--bad) 18%, transparent);
 }
 .verdict {
   margin: 0.8rem 0 0.4rem;
