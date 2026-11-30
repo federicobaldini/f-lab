@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discreteLog, divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, isPrimitiveRoot, leastPrimitiveRoot, mod, mulMod, multiplicativeOrder, phi, powMod, primeDivisors, units } from './integers'
+import { discreteLog, divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, isPrimitiveRoot, isqrt, isSquare, leastPrimitiveRoot, mod, mulMod, multiplicativeOrder, phi, powMod, primeDivisors, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -85,5 +85,21 @@ describe('orders and primitive roots', () => {
   it('discreteLog inverts powMod', () => {
     for (let i = 0; i < 16; i++) expect(discreteLog(powMod(3, i, 17), 3, 17)).toBe(i)
     expect(discreteLog(3, 2, 7)).toBeNull()
+  })
+})
+
+describe('integer square roots', () => {
+  it('isqrt is exact around perfect squares, including near 2^53', () => {
+    for (let k = 0; k < 200; k++) {
+      expect(isqrt(k * k)).toBe(k)
+      if (k > 0) expect(isqrt(k * k - 1)).toBe(k - 1)
+    }
+    const big = 94906265 // ⌊√(2^53)⌋
+    expect(isqrt(big * big)).toBe(big)
+    expect(isqrt(big * big - 1)).toBe(big - 1)
+  })
+  it('isSquare recognises squares only', () => {
+    expect([0, 1, 4, 9, 1681].every(isSquare)).toBe(true)
+    expect([2, 3, 8, 1680, -4, 2.25].some(isSquare)).toBe(false)
   })
 })

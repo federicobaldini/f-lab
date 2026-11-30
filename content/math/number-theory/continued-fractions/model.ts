@@ -4,7 +4,7 @@
  * ‖qα‖; and Pell's equation from the period of √d (in BigInt, since the solutions grow fast).
  * Pure logic, no Vue.
  */
-import { divMod, euclidSteps } from '@/numerics/integers'
+import { divMod, euclidSteps, isqrt, isSquare } from '@/numerics/integers'
 
 /** A fraction p/q, unreduced only if the caller made it so. */
 export interface Fraction {
@@ -59,16 +59,6 @@ export function realCF(alpha: number, maxTerms = 40, maxDenominator = 1e6): numb
   }
   return out
 }
-
-/** ⌊√n⌋ for 0 ≤ n < 2⁵³, exact. */
-export function isqrt(n: number): number {
-  let s = Math.floor(Math.sqrt(n))
-  while (s * s > n) s--
-  while ((s + 1) * (s + 1) <= n) s++
-  return s
-}
-
-export const isSquare = (n: number): boolean => n >= 0 && isqrt(n) ** 2 === n
 
 /** One complete quotient α_n = (P + √d)/Q of a quadratic irrational and its partial quotient a = ⌊α_n⌋. */
 export interface QuadraticState {

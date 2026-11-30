@@ -93,6 +93,18 @@ export function powMod(a: number, k: number, n: number): number {
 /** The units of ℤ/nℤ: the residues coprime to n. */
 export const units = (n: number): number[] => Array.from({ length: n }, (_, k) => k).filter((k) => gcd(k, n) === 1)
 
+/** ⌊√n⌋ for 0 ≤ n < 2⁵³, exact (corrects the rounding of Math.sqrt). */
+export function isqrt(n: number): number {
+  if (!Number.isInteger(n) || n < 0) throw new RangeError('isqrt expects an integer n ≥ 0')
+  let s = Math.floor(Math.sqrt(n))
+  while (s * s > n) s--
+  while ((s + 1) * (s + 1) <= n) s++
+  return s
+}
+
+/** Is n a perfect square (n = k² for an integer k)? */
+export const isSquare = (n: number): boolean => Number.isInteger(n) && n >= 0 && isqrt(n) ** 2 === n
+
 /** Primality by trial division up to √n. */
 export function isPrime(n: number): boolean {
   if (!Number.isInteger(n) || n < 2) return false

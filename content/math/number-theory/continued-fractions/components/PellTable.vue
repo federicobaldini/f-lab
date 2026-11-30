@@ -5,7 +5,8 @@
  */
 import { computed, ref } from 'vue'
 import { Figure, Readout, Slider } from '@/viz'
-import { isSquare, pellFundamental, pellTable, sqrtCF } from '../model'
+import { isSquare } from '@/numerics/integers'
+import { pellFundamental, pellTable, sqrtCF } from '../model'
 
 const d = ref(13)
 const presets = [2, 3, 7, 13, 61, 94]
