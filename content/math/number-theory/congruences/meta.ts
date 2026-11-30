@@ -2,17 +2,16 @@ import { defineModule } from '@/registry/types'
 
 export default defineModule({
   title: 'Congruences',
-  summary: 'Arithmetic modulo n: the ring ℤ/nℤ, its units, linear congruences, and the Chinese remainder theorem as a ring isomorphism.',
+  summary:
+    'Arithmetic modulo n: the ring ℤ/nℤ, its units and inverses by the extended Euclidean algorithm, linear congruences ax ≡ b with exactly gcd(a, n) solutions, the Chinese remainder theorem as a ring isomorphism, and divisibility tests as computations modulo 9, 11 and 1001.',
   level: 'undergraduate',
-  status: 'planned',
+  status: 'published',
   order: 2,
   prerequisites: ['math/number-theory/divisibility-and-primes'],
-  tags: ['congruence', 'modular arithmetic', 'residue classes', 'Chinese remainder theorem', 'modular inverse'],
-  outline: [
-    'Congruence as an equivalence relation compatible with + and ×; the ring ℤ/nℤ',
-    'Units of ℤ/nℤ are the classes coprime to n; inverses by the extended Euclidean algorithm',
-    'Linear congruences ax ≡ b (mod n): solvable iff gcd(a, n) | b, with gcd(a, n) solutions',
-    'Chinese remainder theorem: ℤ/mnℤ ≅ ℤ/mℤ × ℤ/nℤ for coprime m, n; figure: the m × n torus grid walked by k ↦ (k mod m, k mod n)',
-    'Divisibility tests and casting out nines as computations in ℤ/9ℤ and ℤ/11ℤ',
+  tags: ['congruence', 'modular arithmetic', 'residue class', 'ring ℤ/nℤ', 'modular inverse', 'unit', 'zero divisor', 'linear congruence', 'Chinese remainder theorem', 'Sunzi', 'casting out nines', 'divisibility tests'],
+  references: [
+    { authors: 'C. F. Gauss', title: 'Disquisitiones Arithmeticae', note: 'the congruence notation is introduced in Article 2', year: 1801 },
+    { authors: 'K. Ireland, M. Rosen', title: 'A Classical Introduction to Modern Number Theory', note: '2nd ed., Graduate Texts in Mathematics 84, Springer', year: 1990 },
+    { authors: 'Shen Kangsheng', title: 'Historical development of the Chinese remainder theorem', note: 'Archive for History of Exact Sciences 38, 285–305', year: 1988 },
   ],
 })
