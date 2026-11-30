@@ -60,7 +60,7 @@ Congruences can be added and multiplied, so the remainders modulo $m$ form a rin
 
 ## Map of the subject
 
-Modules 1–4, 6 and 8 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1–6 and 8 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Foundations.**
 
@@ -71,7 +71,7 @@ Modules 1–4, 6 and 8 are published. The others are planned and will appear as 
 2. [Congruences](/math/number-theory/congruences): the ring $\Z/m\Z$, inverses, linear congruences and the Chinese remainder theorem.
 3. [Fermat, Euler and Wilson](/math/number-theory/fermat-euler-wilson): the group of units, Fermat's little theorem, Euler's theorem, RSA.
 4. [Primitive Roots](/math/number-theory/primitive-roots): the order of a unit, primitive roots modulo primes, the moduli whose group of units is cyclic, discrete logarithms and Diffie–Hellman.
-5. [Quadratic Reciprocity](/math/number-theory/quadratic-reciprocity) (planned): squares modulo $p$ and Gauss's law.
+5. [Quadratic Reciprocity](/math/number-theory/quadratic-reciprocity): squares modulo $p$, Euler's criterion, the reciprocity law by counting lattice points, the Jacobi symbol, and sums of two squares.
 
 **Arithmetic functions and approximation.**
 
