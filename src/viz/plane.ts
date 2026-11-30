@@ -40,6 +40,8 @@ export interface PlaneContext {
   /** SVG user units per world unit. */
   scale: ComputedRef<number>
   view: ComputedRef<View>
+  /** `url(#…)` of a clip path equal to the plane's rectangle: curves use it, points and labels do not. */
+  clipUrl: string
 }
 
 export const PLANE: InjectionKey<PlaneContext> = Symbol('plane')

@@ -20,7 +20,10 @@ const props = withDefaults(
     unitCircle?: boolean
     /** Suffix for vertical-axis tick labels ("i" for the complex plane). */
     imagUnit?: string
-    /** Clip the slot content to the plane (for curves that run off to infinity). */
+    /**
+     * Clip all slot content to the plane. PlanePath is always clipped; this is for raw SVG in the slot.
+     * Off by default because points and their labels may overhang the edge.
+     */
     clip?: boolean
     label: string
   }>(),
@@ -41,7 +44,8 @@ function toWorld(clientX: number, clientY: number) {
   return vec2(v.value.xMin + p.x / scale.value, v.value.yMax - p.y / scale.value)
 }
 
-provide(PLANE, { X, Y, toWorld, scale, view: v })
+const clipId = `plane-clip-${useId()}`
+provide(PLANE, { X, Y, toWorld, scale, view: v, clipUrl: `url(#${clipId})` })
 
 const gridX = computed(() => (props.grid ? multiplesIn(v.value.xMin, v.value.xMax, props.grid) : []))
 const gridY = computed(() => (props.grid ? multiplesIn(v.value.yMin, v.value.yMax, props.grid) : []))
@@ -50,7 +54,6 @@ const tickY = computed(() => (props.ticks ? multiplesIn(v.value.yMin, v.value.yM
 const clamp = (t: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, t))
 const axisY = computed(() => clamp(Y(0), 0, height.value))
 const axisX = computed(() => clamp(X(0), 0, props.width))
-const clipId = `plane-clip-${useId()}`
 </script>
 
 <template>
@@ -66,7 +69,7 @@ const clipId = `plane-clip-${useId()}`
       <text v-for="x in tickX" :key="'tx' + x" :x="X(x)" :y="axisY + 14" text-anchor="middle">{{ formatTick(x) }}</text>
       <text v-for="y in tickY" :key="'ty' + y" :x="axisX - 5" :y="Y(y) + 4" text-anchor="end">{{ formatTick(y) }}{{ imagUnit }}</text>
     </g>
-    <defs v-if="clip">
+    <defs>
       <clipPath :id="clipId"><rect x="0" y="0" :width="width" :height="height" /></clipPath>
     </defs>
     <g :clip-path="clip ? `url(#${clipId})` : undefined">
