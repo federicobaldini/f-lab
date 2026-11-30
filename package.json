@@ -1,6 +1,7 @@
 {
   "name": "f-lab",
   "private": true,
+  "license": "(MIT AND CC-BY-4.0)",
   "version": "0.1.0",
   "type": "module",
   "description": "A curated, high-performance library of visual, interactive, rigorous explanations across mathematics, physics, chemistry, biology and engineering.",
