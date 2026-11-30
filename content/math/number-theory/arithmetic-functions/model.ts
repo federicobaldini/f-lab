@@ -4,14 +4,13 @@
  * counts, and irreducible polynomials over 𝔽_p (by the Möbius formula and by brute force). Pure logic, no Vue.
  */
 import { divisors, gcd } from '@/numerics/integers'
+import { EULER_GAMMA } from '@/numerics/series'
 
 export { divisors } from '@/numerics/integers'
+export { EULER_GAMMA } from '@/numerics/series'
 
 /** An arithmetic function tabulated on 1..N: t[n] = f(n), t[0] unused (0). */
 export type Table = Float64Array
-
-/** The Euler–Mascheroni constant γ = lim (H_n − log n). */
-export const EULER_GAMMA = 0.5772156649015329
 
 /** Smallest prime factor of each n ≤ N (spf[1] = 1). */
 export function smallestPrimeFactors(N: number): Uint32Array {

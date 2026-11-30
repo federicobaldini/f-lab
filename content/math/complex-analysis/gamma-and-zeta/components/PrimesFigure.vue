@@ -2,21 +2,15 @@
 /** π(x) against x/log x and Li(x), and θ(x)/x, for x up to two million (sieve of Eratosthenes). */
 import { computed, shallowRef } from 'vue'
 import { Figure, Plot, PlotRule, PlotSeries, Readout } from '@/viz'
-import { Li, primeCounts, primesUpTo } from '@/numerics/primes'
+import { Li, primeCounts, primeSum, primesUpTo } from '@/numerics/primes'
 
 const XMAX = 2_000_000
 const primes = shallowRef(primesUpTo(XMAX))
 const xs = Array.from({ length: 160 }, (_, j) => Math.round(10 * (XMAX / 10) ** (j / 159)))
 const counts = computed(() => primeCounts(primes.value, xs))
 const theta = computed(() => {
-  const out: number[] = []
-  let s = 0
-  let i = 0
-  for (const x of xs) {
-    while (i < primes.value.length && primes.value[i]! <= x) s += Math.log(primes.value[i++]!)
-    out.push(s / x)
-  }
-  return out
+  const th = primeSum(primes.value, Math.log)
+  return xs.map((x) => th(x) / x)
 })
 const rLog = computed(() => xs.map((x, j) => [x, counts.value[j]! / (x / Math.log(x))] as const))
 const rLi = computed(() => xs.map((x, j) => [x, counts.value[j]! / Li(x)] as const))

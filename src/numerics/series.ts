@@ -1,3 +1,6 @@
+/** The Euler–Mascheroni constant γ = lim (H_n − log n). */
+export const EULER_GAMMA = 0.5772156649015329
+
 /**
  * Partial sums with Neumaier (improved Kahan) compensated summation, so that
  * figures showing slow convergence (e.g. Σ 1/k² → π²/6) are not polluted by

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { partialSums, sumTerms } from './series'
+import { EULER_GAMMA, partialSums, sumTerms } from './series'
 
 describe('compensated partial sums', () => {
   it('Basel sum: S_N = π²/6 − 1/N + O(1/N²)', () => {
@@ -14,5 +14,12 @@ describe('compensated partial sums', () => {
   })
   it('returns every partial sum', () => {
     expect([...partialSums((k) => k, 4)]).toEqual([1, 3, 6, 10])
+  })
+})
+
+describe('Euler–Mascheroni constant', () => {
+  it('H_N − log N − 1/(2N) → γ', () => {
+    const N = 1_000_000
+    expect(sumTerms((k) => 1 / k, N) - Math.log(N) - 1 / (2 * N)).toBeCloseTo(EULER_GAMMA, 11)
   })
 })
