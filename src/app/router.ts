@@ -4,7 +4,14 @@ export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
-    { path: '/graph', name: 'graph', component: () => import('./pages/GraphPage.vue') },
+    {
+      path: '/graph',
+      component: () => import('./graph/GraphShell.vue'),
+      children: [
+        { path: '', name: 'graph', component: () => import('./pages/GraphPage.vue') },
+        { path: 'subjects', name: 'graph-subjects', component: () => import('./pages/SubjectMapPage.vue') },
+      ],
+    },
     { path: '/index', name: 'index', component: () => import('./pages/IndexPage.vue') },
     { path: '/notes', name: 'notes', component: () => import('./pages/NotesPage.vue') },
     { path: '/:domain/:subject', name: 'subject', component: () => import('./pages/SubjectPage.vue'), props: true },

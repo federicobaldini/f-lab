@@ -1120,6 +1120,107 @@ select,
   opacity: 0.18;
 }
 
+/* Graph views: tabs, the layered module graph and the subject map. */
+.graph-tabs {
+  max-width: var(--measure);
+  padding-top: 1.5rem;
+}
+.graph-tabs .chip {
+  text-decoration: none;
+}
+.graph-search .text-input {
+  font-family: inherit;
+}
+.graph-tabs + .graph-page .graph-header {
+  padding-top: 1.2rem;
+}
+.graph-controls + .graph-controls {
+  margin-top: 0.6rem;
+}
+.graph-swatch {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+}
+.graph-node rect.graph-stripe {
+  stroke: none;
+}
+.graph-node rect.graph-bar-track {
+  stroke: none;
+  fill: var(--line);
+}
+.graph-node rect.graph-bar {
+  stroke: none;
+  fill: var(--accent);
+}
+.graph-node.upstream rect:first-child {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.graph-node.downstream rect:first-child {
+  stroke: var(--c3);
+  stroke-width: 2;
+}
+.graph-edge.lit-down {
+  stroke: var(--c3);
+  stroke-width: 2;
+}
+.graph-edge.dashed {
+  stroke-dasharray: 6 4;
+}
+.graph-summary {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+}
+.graph-neighbours h3 {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+}
+.graph-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.graph-search {
+  position: relative;
+}
+.graph-matches {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  min-width: 18rem;
+  max-width: calc(100vw - 2rem);
+  margin: 0.2rem 0 0;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.graph-matches button {
+  display: block;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+.graph-matches button:hover,
+.graph-matches button:focus-visible {
+  background: var(--surface-2);
+}
+
 /* ───────────────────────── highlights and comments ───────────────────────── */
 .module-page {
   position: relative;
