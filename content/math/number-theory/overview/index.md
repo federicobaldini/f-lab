@@ -60,7 +60,7 @@ Congruences can be added and multiplied, so the remainders modulo $m$ form a rin
 
 ## Map of the subject
 
-The first four modules are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1–4 and 6 are published. The others are planned and will appear as they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Foundations.**
 
@@ -73,10 +73,10 @@ The first four modules are published. The others are planned and will appear as 
 4. [Primitive Roots](/math/number-theory/primitive-roots): the order of a unit, primitive roots modulo primes, the moduli whose group of units is cyclic, discrete logarithms and Diffie–Hellman.
 5. [Quadratic Reciprocity](/math/number-theory/quadratic-reciprocity) (planned): squares modulo $p$ and Gauss's law.
 
-**Arithmetic functions and approximation** (planned).
+**Arithmetic functions and approximation.**
 
-6. [Arithmetic Functions](/math/number-theory/arithmetic-functions): multiplicative functions, Dirichlet convolution, Möbius inversion.
-7. [Continued Fractions](/math/number-theory/continued-fractions): best approximations and Pell's equation.
+6. [Arithmetic Functions](/math/number-theory/arithmetic-functions): multiplicative functions, Dirichlet convolution, Möbius inversion, average orders by the hyperbola method, Euler products.
+7. [Continued Fractions](/math/number-theory/continued-fractions) (planned): best approximations and Pell's equation.
 
 **The distribution of primes** (planned).
 
