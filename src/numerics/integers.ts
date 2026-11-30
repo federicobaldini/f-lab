@@ -1,5 +1,6 @@
 /**
- * Integer arithmetic for number-theory models: the division theorem, gcd and Bézout coefficients.
+ * Integer arithmetic for number-theory models: the division theorem, gcd and Bézout coefficients,
+ * residues and inverses modulo n, primality and factorisation by trial division.
  * All inputs are safe integers (|n| < 2^53). Pure logic, no Vue.
  */
 
@@ -32,4 +33,40 @@ export function extendedGcd(a: number, b: number): { d: number; x: number; y: nu
   }
   // `+ 0` turns −0 into 0.
   return r0 < 0 ? { d: -r0, x: -x0 + 0, y: -y0 + 0 } : { d: r0, x: x0 + 0, y: y0 + 0 }
+}
+
+/** The least non-negative residue of a modulo n ≥ 1. */
+export const mod = (a: number, n: number): number => divMod(a, n).r
+
+/** The inverse of a modulo n in {0, …, n − 1}, or null if gcd(a, n) ≠ 1. */
+export function inverseMod(a: number, n: number): number | null {
+  const { d, x } = extendedGcd(mod(a, n), n)
+  if (n === 1) return 0
+  return d === 1 ? mod(x, n) : null
+}
+
+/** The units of ℤ/nℤ: the residues coprime to n. */
+export const units = (n: number): number[] => Array.from({ length: n }, (_, k) => k).filter((k) => gcd(k, n) === 1)
+
+/** Primality by trial division up to √n. */
+export function isPrime(n: number): boolean {
+  if (!Number.isInteger(n) || n < 2) return false
+  for (let p = 2; p * p <= n; p++) if (n % p === 0) return false
+  return true
+}
+
+/** Prime factorisation of n ≥ 1 by trial division, as [prime, exponent] pairs in increasing order. */
+export function factorize(n: number): [number, number][] {
+  if (!Number.isInteger(n) || n < 1) throw new RangeError('factorize expects an integer n ≥ 1')
+  const out: [number, number][] = []
+  for (let p = 2; p * p <= n; p++) {
+    let e = 0
+    while (n % p === 0) {
+      n /= p
+      e++
+    }
+    if (e > 0) out.push([p, e])
+  }
+  if (n > 1) out.push([n, 1])
+  return out
 }

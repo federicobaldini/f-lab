@@ -6,7 +6,7 @@
 import { divMod, extendedGcd } from '@/numerics/integers'
 import { primesUpTo } from '@/numerics/primes'
 
-export { divMod, extendedGcd, gcd } from '@/numerics/integers'
+export { divMod, extendedGcd, factorize, gcd, isPrime } from '@/numerics/integers'
 
 /** One line a = q·b + r of the Euclidean algorithm. */
 export interface EuclidStep {
@@ -103,27 +103,7 @@ export function sieve(N: number): Int32Array {
   return crossedBy
 }
 
-export function isPrime(n: number): boolean {
-  if (!Number.isInteger(n) || n < 2) return false
-  for (let p = 2; p * p <= n; p++) if (n % p === 0) return false
-  return true
-}
 
-/** Prime factorisation of n ≥ 1 by trial division, as [prime, exponent] pairs in increasing order. */
-export function factorize(n: number): [number, number][] {
-  if (!Number.isInteger(n) || n < 1) throw new RangeError('factorize expects an integer n ≥ 1')
-  const out: [number, number][] = []
-  for (let p = 2; p * p <= n; p++) {
-    let e = 0
-    while (n % p === 0) {
-      n /= p
-      e++
-    }
-    if (e > 0) out.push([p, e])
-  }
-  if (n > 1) out.push([n, 1])
-  return out
-}
 
 /** Fibonacci numbers F_0 = 0, F_1 = 1, F_{k+1} = F_k + F_{k−1}. */
 export function fibonacci(k: number): number {

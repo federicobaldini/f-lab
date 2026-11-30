@@ -3,22 +3,11 @@
  * (also for non-coprime moduli) and digit-sum tests. All inputs are safe integers.
  * Pure logic, no Vue.
  */
-import { divMod, extendedGcd, gcd } from '@/numerics/integers'
+import { extendedGcd, gcd, inverseMod, mod } from '@/numerics/integers'
 
-/** The least non-negative residue of a modulo n ≥ 1. */
-export const mod = (a: number, n: number): number => divMod(a, n).r
+export { inverseMod, mod, units } from '@/numerics/integers'
 
 export const lcm = (a: number, b: number): number => (a === 0 || b === 0 ? 0 : Math.abs((a / gcd(a, b)) * b))
-
-/** The inverse of a modulo n in {0, …, n − 1}, or null if gcd(a, n) ≠ 1. */
-export function inverseMod(a: number, n: number): number | null {
-  const { d, x } = extendedGcd(mod(a, n), n)
-  if (n === 1) return 0
-  return d === 1 ? mod(x, n) : null
-}
-
-/** The units of ℤ/nℤ: the residues coprime to n. */
-export const units = (n: number): number[] => Array.from({ length: n }, (_, k) => k).filter((k) => gcd(k, n) === 1)
 
 /**
  * All solutions x ∈ {0, …, n − 1} of ax ≡ b (mod n), in increasing order. There are d = gcd(a, n) of them
