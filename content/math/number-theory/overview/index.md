@@ -81,7 +81,7 @@ Modules 1–8 are published. Module 9 is planned and will appear when it is writ
 **The distribution of primes.**
 
 8. [Chebyshev and Mertens](/math/number-theory/chebyshev-and-mertens): the order of magnitude of $\pi(x)$ from the central binomial coefficient, Bertrand's postulate, and Mertens' theorems on $\sum1/p$ and $\prod(1-1/p)$.
-9. [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) (planned): Dirichlet's theorem with characters and $L$-functions.
+9. [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem): characters of $(\Z/q\Z)^\times$ and their orthogonality, Dirichlet $L$-functions, the reduction of Dirichlet's theorem to $L(1,\chi)\ne0$ and its proof, and Chebyshev's bias in prime races.
 
 After the first module, the strands are largely independent. Continued fractions need only divisibility and sequences from real analysis. The last two modules use [Real Analysis](/math/real-analysis/overview) and, for Dirichlet's theorem, [Complex Analysis](/math/complex-analysis/overview).
 

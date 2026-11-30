@@ -337,7 +337,7 @@ Everything above uses only unique factorisation, binomial coefficients and calcu
 - **Signs.** On the range of the figure, $\sum_{p\le x}\frac1p-\log\log x-M$ is positive and $e^\gamma\log x\prod_{p\le x}(1-\frac1p)$ is below $1$. Guy Robin proved in 1983 that both differences change sign infinitely often. As with many questions about primes, numerical evidence up to $10^7$ says little about the truth for all $x$.
 
 ::: remark Elementary proofs of the prime number theorem
-"Elementary" here means without complex analysis, not easy. In 1949 Atle Selberg and Paul Erdős found proofs of the prime number theorem of this kind, starting from an elementary asymptotic formula proved by Selberg. They need ideas well beyond this module. The analytic method extends with characters to primes in arithmetic progressions, the subject of the planned [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) module.
+"Elementary" here means without complex analysis, not easy. In 1949 Atle Selberg and Paul Erdős found proofs of the prime number theorem of this kind, starting from an elementary asymptotic formula proved by Selberg. They need ideas well beyond this module. The analytic method extends with characters to primes in arithmetic progressions, the subject of [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) module.
 :::
 
 ## Exercises

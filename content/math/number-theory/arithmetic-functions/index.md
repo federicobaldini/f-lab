@@ -269,7 +269,7 @@ Applied to $f(n)n^{-s}$ for real $s>1$, the theorem gives
 $$
 \zeta(s)=\prod_p\frac1{1-p^{-s}},\qquad\frac1{\zeta(s)}=\sum_{n\ge1}\frac{\mu(n)}{n^s}=\prod_p\big(1-p^{-s}\big),\qquad\zeta(s)^2=\sum_{n\ge1}\frac{d(n)}{n^s}=\prod_p\frac1{(1-p^{-s})^2} .
 $$
-Differentiating $\log\zeta(s)=-\sum_p\log(1-p^{-s})$ term by term, which we do not justify here, gives $-\frac{\zeta'(s)}{\zeta(s)}=\sum_n\Lambda(n)n^{-s}$, the Dirichlet-series form of $\Lambda*\mathbf 1=\log$. The [Gamma and Zeta](/math/complex-analysis/gamma-and-zeta) module continues $\zeta$ to the complex plane and uses exactly this function to prove the prime number theorem. The planned [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) module does the same with characters in place of $\mathbf 1$.
+Differentiating $\log\zeta(s)=-\sum_p\log(1-p^{-s})$ term by term, which we do not justify here, gives $-\frac{\zeta'(s)}{\zeta(s)}=\sum_n\Lambda(n)n^{-s}$, the Dirichlet-series form of $\Lambda*\mathbf 1=\log$. The [Gamma and Zeta](/math/complex-analysis/gamma-and-zeta) module continues $\zeta$ to the complex plane and uses exactly this function to prove the prime number theorem. The [Primes in Arithmetic Progressions](/math/number-theory/dirichlet-theorem) module does the same with characters in place of $\mathbf 1$.
 
 ## Exercises
 
