@@ -5,7 +5,7 @@
  */
 import { computed, ref, watch } from 'vue'
 import { gcd } from '@/numerics/integers'
-import { Figure, Plane, PlaneArrow, PlanePoint, Readout, Slider, square, vec2 } from '@/viz'
+import { Figure, Readout, ResidueCircle, Slider } from '@/viz'
 import { inverseMod, mod, solveLinearCongruence } from '../model'
 
 const n = ref(12)
@@ -15,21 +15,13 @@ watch(n, (v) => {
   a.value = Math.min(a.value, v - 1)
   b.value = Math.min(b.value, v - 1)
 })
-const R = 1
-const at = (k: number) => {
-  const t = Math.PI / 2 - (2 * Math.PI * k) / n.value
-  return vec2(R * Math.cos(t), R * Math.sin(t))
-}
-const label = (k: number) => {
-  const t = Math.PI / 2 - (2 * Math.PI * k) / n.value
-  return vec2(1.17 * Math.cos(t), 1.17 * Math.sin(t))
-}
 const residues = computed(() => Array.from({ length: n.value }, (_, k) => k))
 const d = computed(() => gcd(a.value, n.value))
 const sol = computed(() => solveLinearCongruence(a.value, b.value, n.value).solutions)
 const image = computed(() => new Set(residues.value.map((x) => mod(a.value * x, n.value))))
-const arrows = computed(() => residues.value.filter((x) => mod(a.value * x, n.value) !== x).map((x) => ({ x, from: at(x), to: at(mod(a.value * x, n.value)) })))
+const arrows = computed(() => residues.value.map((x) => [x, mod(a.value * x, n.value)] as const))
 const inv = computed(() => inverseMod(a.value, n.value))
+const radius = (k: number) => (sol.value.includes(k) || k === b.value ? 7.5 : 5)
 const color = (k: number) => (sol.value.includes(k) ? 'var(--good)' : k === b.value ? 'var(--c2)' : image.value.has(k) ? 'var(--c1)' : 'var(--muted)')
 
 const rows = computed(() => [
@@ -47,13 +39,7 @@ const rows = computed(() => [
 
 <template>
   <Figure>
-    <Plane :view="square(1.35)" :grid="false" :ticks="false" :axes="false" :width="420" label="Residues modulo n on a circle with the map x to a x">
-      <template #default="{ X, Y }">
-        <PlaneArrow v-for="ar in arrows" :key="ar.x" :from="ar.from" :to="ar.to" color="var(--c4)" :width="1.2" :head="6" />
-        <PlanePoint v-for="k in residues" :key="k" :model-value="at(k)" fixed :color="color(k)" :radius="sol.includes(k) || k === b ? 7.5 : 5" />
-        <text v-for="k in residues" :key="'t' + k" :x="X(label(k).x)" :y="Y(label(k).y) + 4" text-anchor="middle" class="res-label">{{ k }}</text>
-      </template>
-    </Plane>
+    <ResidueCircle :n="n" :arrows="arrows" :color="color" :radius="radius" label="Residues modulo n on a circle with the map x to a x" />
     <Readout :rows="rows" style="margin-top: 0.6rem" />
     <template #controls>
       <Slider v-model="n" label="n" :min="2" :max="30" />
@@ -68,9 +54,3 @@ const rows = computed(() => [
   </Figure>
 </template>
 
-<style scoped>
-.res-label {
-  font-size: 12px;
-  fill: var(--ink-2);
-}
-</style>
