@@ -63,7 +63,7 @@ For all propositions $p,q$, the implication $p\to q$ is equivalent to its contra
 
 These are proved in [Propositions and Quantifiers](/math/foundations/propositional-logic). With them, any statement can be negated mechanically, which is the first step of every proof by contradiction.
 
-**Proof techniques.** A statement $p\to q$ can be proved directly (assume $p$, derive $q$), by contraposition (assume $\lnot q$, derive $\lnot p$), or by contradiction (assume $p$ and $\lnot q$, derive something false). An existence statement can be proved by constructing an example or, non-constructively, by showing that non-existence leads to a contradiction. A universal statement is refuted by a single counterexample, as $n=40$ refutes "$n^2+n+41$ is always prime". These are the subject of [Proof Techniques](/math/foundations/proof-techniques) (*planned*).
+**Proof techniques.** A statement $p\to q$ can be proved directly (assume $p$, derive $q$), by contraposition (assume $\lnot q$, derive $\lnot p$), or by contradiction (assume $p$ and $\lnot q$, derive something false). An existence statement can be proved by constructing an example or, non-constructively, by showing that non-existence leads to a contradiction. A universal statement is refuted by a single counterexample, as $n=40$ refutes "$n^2+n+41$ is always prime". These are the subject of [Proof Techniques](/math/foundations/proof-techniques).
 
 **Sets, functions and relations.** Almost every mathematical object is a set with structure.
 
@@ -87,12 +87,12 @@ What makes this subject different from its neighbours is that its objects are st
 
 ## Map of the subject
 
-Modules 1 and 3 are published. Modules 2, 4 and 5 are planned and will appear when they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1, 2 and 3 are published. Modules 4 and 5 are planned and will appear when they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Logic.**
 
 1. [Propositions and Quantifiers](/math/foundations/propositional-logic): connectives and truth tables, implication and its contrapositive, logical consequence, quantifiers and how to negate nested ones, with the ε–δ definitions as examples.
-2. [Proof Techniques](/math/foundations/proof-techniques) (*planned*): direct proof, contraposition, contradiction ($\sqrt2$ is irrational), constructive and non-constructive existence, counterexamples.
+2. [Proof Techniques](/math/foundations/proof-techniques): direct proof, contraposition and contradiction as valid argument forms ($\sqrt2$ and every $\sqrt d$ with $d$ not a square are irrational), proof by cases, constructive and non-constructive existence, uniqueness, and counterexamples that show which hypotheses are needed.
 
 **Sets and numbers.**
 
