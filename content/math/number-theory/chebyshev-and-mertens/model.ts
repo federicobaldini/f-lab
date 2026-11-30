@@ -4,27 +4,18 @@
  * postulate), and the three sums of Mertens with their residuals. Pure logic, no Vue; the sieve and the
  * prime sums are in @/numerics/primes.
  */
-import { chebyshevPsi, countUpTo, primeSum, primesUpTo } from '@/numerics/primes'
+import { chebyshevPsi, countUpTo, primeSum, sievedPrimes } from '@/numerics/primes'
 import { EULER_GAMMA } from '@/numerics/series'
 
 export { EULER_GAMMA } from '@/numerics/series'
+export { logSpaced } from '@/numerics/grid'
+export { sievedPrimes } from '@/numerics/primes'
 
 /** The Meissel–Mertens constant M = lim (Σ_{p ≤ x} 1/p − log log x) (OEIS A077761). */
 export const MEISSEL_MERTENS = 0.2614972128476428
 
 /** Chebyshev's constant A = log(2^{1/2} 3^{1/3} 5^{1/5} / 30^{1/30}); his bounds were A and 6A/5. */
 export const CHEBYSHEV_A = Math.log(2) / 2 + Math.log(3) / 3 + Math.log(5) / 5 - Math.log(30) / 30
-
-let cache: Uint32Array | null = null
-let cacheLimit = 0
-/** The primes ≤ N, sieved once per page and shared by the figures. */
-export function sievedPrimes(N: number): Uint32Array {
-  if (!cache || cacheLimit < N) {
-    cacheLimit = Math.max(N, 2 * cacheLimit)
-    cache = primesUpTo(cacheLimit)
-  }
-  return cache.subarray(0, countUpTo(cache, N))
-}
 
 /** Evaluators for the functions of the module, built from one prime list (all O(log n) per call). */
 export interface PrimeFunctions {
@@ -51,9 +42,6 @@ export function primeFunctions(primes: ArrayLike<number>): PrimeFunctions {
     product: (x) => Math.exp(logSum(x)),
   }
 }
-
-/** n points from a to b, evenly spaced in log x. */
-export const logSpaced = (a: number, b: number, n: number): number[] => Array.from({ length: n }, (_, j) => a * (b / a) ** (j / (n - 1)))
 
 // ---------------------------------------------------------------- the central binomial coefficient
 

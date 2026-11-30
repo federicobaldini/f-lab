@@ -3,21 +3,9 @@
  * moduli with a primitive root (1, 2, 4, pᵏ, 2pᵏ), Carmichael's λ, discrete logarithms and toy Diffie–Hellman.
  * Inputs are safe integers. Pure logic, no Vue.
  */
-import { divisors, factorize, gcd, mod, phi, powMod, primeDivisors, units } from '@/numerics/integers'
+import { divisors, factorize, gcd, isPrimitiveRoot, mod, multiplicativeOrder, phi, powMod, primeDivisors, units } from '@/numerics/integers'
 
-export { divisors, phi, powMod, primeDivisors, units } from '@/numerics/integers'
-
-/**
- * The order of a modulo n: the least k ≥ 1 with aᵏ ≡ 1 (mod n), or null if gcd(a, n) ≠ 1. Computed from the
- * factorisation of φ(n): start from φ(n) and remove each prime factor q while a^(k/q) ≡ 1 still holds.
- */
-export function multiplicativeOrder(a: number, n: number): number | null {
-  if (n === 1) return 1
-  if (gcd(mod(a, n), n) !== 1) return null
-  let k = phi(n)
-  for (const q of primeDivisors(k)) while (k % q === 0 && powMod(a, k / q, n) === 1) k /= q
-  return k
-}
+export { discreteLog, divisors, isPrimitiveRoot, leastPrimitiveRoot, multiplicativeOrder, phi, powMod, primeDivisors, units } from '@/numerics/integers'
 
 /** The order by brute force: repeated multiplication until 1. Independent check of multiplicativeOrder. */
 export function orderByIteration(a: number, n: number): number | null {
@@ -32,9 +20,6 @@ export function orderByIteration(a: number, n: number): number | null {
   return k
 }
 
-/** g is a primitive root modulo n: a unit of order φ(n). */
-export const isPrimitiveRoot = (g: number, n: number): boolean => multiplicativeOrder(g, n) === phi(n)
-
 /**
  * The test used in practice: for n with φ(n) = m, a unit g is a primitive root iff g^(m/q) ≢ 1 (mod n) for every
  * prime q | m. Returns the primes q that fail (empty iff g is a primitive root).
@@ -46,12 +31,6 @@ export function primitiveRootTest(g: number, n: number): { q: number; value: num
 
 /** All primitive roots modulo n in {1, …, n − 1} (for n = 1, [0]). */
 export const primitiveRoots = (n: number): number[] => units(n).filter((g) => isPrimitiveRoot(g, n))
-
-/** The least positive primitive root modulo n, or null if there is none. */
-export function leastPrimitiveRoot(n: number): number | null {
-  for (const g of units(n)) if (isPrimitiveRoot(g, n)) return g
-  return null
-}
 
 /** n is 1, 2, 4, pᵏ or 2pᵏ with p an odd prime and k ≥ 1. */
 export function hasPrimitiveRootForm(n: number): boolean {
@@ -106,19 +85,6 @@ export function carmichaelLambda(n: number): number {
     L = lcm(L, p === 2 && k >= 3 ? q / 4 : phi(q))
   }
   return L
-}
-
-/** The discrete logarithm (index) of a to the base g modulo n: the least i ≥ 0 with gⁱ ≡ a, or null. */
-export function discreteLog(a: number, g: number, n: number): number | null {
-  const target = mod(a, n)
-  let x = 1 % n
-  const ord = multiplicativeOrder(g, n)
-  if (ord === null) return null
-  for (let i = 0; i < ord; i++) {
-    if (x === target) return i
-    x = mod(x * g, n)
-  }
-  return null
 }
 
 /** The solutions x ∈ {0, …, n − 1} of xᵏ ≡ a (mod n), by search (for small n). */

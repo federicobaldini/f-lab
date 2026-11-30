@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chebyshevPsi, countUpTo, integerRoot, Li, primeCounts, primeSum, primesUpTo } from './primes'
+import { chebyshevPsi, countUpTo, integerRoot, Li, primeCounts, primeSum, primesUpTo, sievedPrimes } from './primes'
 
 describe('primes', () => {
   const primes = primesUpTo(1_000_000)
@@ -42,5 +42,10 @@ describe('primes', () => {
       if (m === 1) psi += Math.log(p)
       expect(chebyshevPsi(theta, n)).toBeCloseTo(psi, 9)
     }
+  })
+  it('sievedPrimes agrees with the sieve and grows on demand', () => {
+    expect(Array.from(sievedPrimes(30))).toEqual([2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
+    expect(sievedPrimes(1_000_000).length).toBe(78498)
+    expect(sievedPrimes(100).length).toBe(25)
   })
 })

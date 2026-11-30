@@ -68,3 +68,14 @@ export function chebyshevPsi(theta: (x: number) => number, x: number): number {
   for (let k = 1; 2 ** k <= x; k++) s += theta(integerRoot(x, k))
   return s
 }
+
+let cache: Uint32Array | null = null
+let cacheLimit = 0
+/** The primes ≤ N from one sieve shared by every caller on the page (re-sieved, doubling, when N grows). */
+export function sievedPrimes(N: number): Uint32Array {
+  if (!cache || cacheLimit < N) {
+    cacheLimit = Math.max(N, 2 * cacheLimit)
+    cache = primesUpTo(cacheLimit)
+  }
+  return cache.subarray(0, countUpTo(cache, N))
+}

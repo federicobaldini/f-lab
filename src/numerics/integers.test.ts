@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, primeDivisors, units } from './integers'
+import { discreteLog, divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, isPrimitiveRoot, leastPrimitiveRoot, mod, mulMod, multiplicativeOrder, phi, powMod, primeDivisors, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -65,5 +65,25 @@ describe('divisors', () => {
   it('primeDivisors', () => {
     expect(primeDivisors(360)).toEqual([2, 3, 5])
     expect(primeDivisors(1)).toEqual([])
+  })
+})
+
+describe('orders and primitive roots', () => {
+  it('multiplicativeOrder matches repeated multiplication', () => {
+    for (const n of [7, 12, 27, 50]) for (const a of units(n)) {
+      let k = 1
+      for (let x = a % n; x !== 1 % n; x = (x * a) % n) k++
+      expect(multiplicativeOrder(a, n)).toBe(k)
+    }
+    expect(multiplicativeOrder(6, 9)).toBeNull()
+  })
+  it('least primitive roots: 3 mod 7, 2 mod 9, none mod 8 or 15', () => {
+    expect([7, 9, 8, 15].map(leastPrimitiveRoot)).toEqual([3, 2, null, null])
+    expect(isPrimitiveRoot(14, 29)).toBe(true)
+    expect(isPrimitiveRoot(14, 29 * 29)).toBe(false)
+  })
+  it('discreteLog inverts powMod', () => {
+    for (let i = 0; i < 16; i++) expect(discreteLog(powMod(3, i, 17), 3, 17)).toBe(i)
+    expect(discreteLog(3, 2, 7)).toBeNull()
   })
 })
