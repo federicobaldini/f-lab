@@ -92,6 +92,21 @@ export function factorize(n: number): [number, number][] {
   return out
 }
 
+/** The distinct primes dividing n ≥ 1, increasing. */
+export const primeDivisors = (n: number): number[] => factorize(n).map(([p]) => p)
+
+/** The positive divisors of n ≥ 1, increasing, by trial division up to √n. */
+export function divisors(n: number): number[] {
+  const small: number[] = []
+  const large: number[] = []
+  for (let d = 1; d * d <= n; d++) {
+    if (n % d !== 0) continue
+    small.push(d)
+    if (d * d !== n) large.unshift(n / d)
+  }
+  return [...small, ...large]
+}
+
 /** Euler's φ(n) = n ∏_{p | n} (1 − 1/p), from the factorisation. */
 export function phi(n: number): number {
   let r = n

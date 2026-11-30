@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { divMod, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, units } from './integers'
+import { divisors, divMod, extendedGcd, factorize, gcd, inverseMod, isPrime, mod, mulMod, phi, powMod, primeDivisors, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -47,5 +47,17 @@ describe('powers modulo n and Euler’s φ', () => {
   })
   it('phi counts the units', () => {
     for (let n = 1; n <= 200; n++) expect(phi(n)).toBe(units(n).length || 1)
+  })
+})
+
+describe('divisors', () => {
+  it('lists the divisors in increasing order', () => {
+    expect(divisors(1)).toEqual([1])
+    expect(divisors(36)).toEqual([1, 2, 3, 4, 6, 9, 12, 18, 36])
+    for (let n = 1; n <= 300; n++) expect(divisors(n)).toEqual(Array.from({ length: n }, (_, k) => k + 1).filter((d) => n % d === 0))
+  })
+  it('primeDivisors', () => {
+    expect(primeDivisors(360)).toEqual([2, 3, 5])
+    expect(primeDivisors(1)).toEqual([])
   })
 })

@@ -3,24 +3,9 @@
  * moduli with a primitive root (1, 2, 4, pᵏ, 2pᵏ), Carmichael's λ, discrete logarithms and toy Diffie–Hellman.
  * Inputs are safe integers. Pure logic, no Vue.
  */
-import { factorize, gcd, mod, phi, powMod, units } from '@/numerics/integers'
+import { divisors, factorize, gcd, mod, phi, powMod, primeDivisors, units } from '@/numerics/integers'
 
-export { phi, powMod, units } from '@/numerics/integers'
-
-/** The distinct primes dividing n ≥ 1, increasing. */
-export const primeDivisors = (n: number): number[] => factorize(n).map(([p]) => p)
-
-/** The positive divisors of n ≥ 1, increasing. */
-export function divisors(n: number): number[] {
-  const small: number[] = []
-  const large: number[] = []
-  for (let d = 1; d * d <= n; d++) {
-    if (n % d !== 0) continue
-    small.push(d)
-    if (d * d !== n) large.unshift(n / d)
-  }
-  return [...small, ...large]
-}
+export { divisors, phi, powMod, primeDivisors, units } from '@/numerics/integers'
 
 /**
  * The order of a modulo n: the least k ≥ 1 with aᵏ ≡ 1 (mod n), or null if gcd(a, n) ≠ 1. Computed from the
