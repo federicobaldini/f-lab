@@ -3,6 +3,7 @@
  * is the distance from a to the complex poles ±i, which are invisible on the real line.
  * Pure logic, no Vue.
  */
+import { polyEval } from '@/numerics/polynomial'
 
 export const lorentzian = (x: number) => 1 / (1 + x * x)
 
@@ -26,12 +27,8 @@ export function taylorCoefficients(a: number, N: number): number[] {
   return out
 }
 
-/** The Taylor polynomial Σ_{n≤N} c_n (x − a)ⁿ, evaluated by Horner's rule. */
-export function taylorPolynomial(coeffs: readonly number[], a: number, x: number): number {
-  let s = 0
-  for (let n = coeffs.length - 1; n >= 0; n--) s = s * (x - a) + coeffs[n]!
-  return s
-}
+/** The Taylor polynomial Σ_{n≤N} c_n (x − a)ⁿ. */
+export const taylorPolynomial = (coeffs: readonly number[], a: number, x: number): number => polyEval(coeffs, x - a)
 
 /** Radius of convergence at a: the distance |a − i| = √(1 + a²) to the nearest pole. */
 export const radius = (a: number) => Math.hypot(1, a)

@@ -1,6 +1,7 @@
 /**
  * Taylor polynomials at 0 for a few presets, with their Lagrange error bounds where one is available.
  */
+import { horner } from '@/numerics/polynomial'
 
 export interface TaylorPreset {
   id: string
@@ -83,9 +84,5 @@ export const presets: TaylorPreset[] = [
   },
 ]
 
-/** P_n(x) = Σ_{k≤n} c_k x^k by Horner's rule. */
-export function taylorPolynomial(coeff: (k: number) => number, n: number, x: number): number {
-  let s = 0
-  for (let k = n; k >= 0; k--) s = s * x + coeff(k)
-  return s
-}
+/** P_n(x) = Σ_{k≤n} c_k x^k. */
+export const taylorPolynomial = (coeff: (k: number) => number, n: number, x: number): number => horner(coeff, n, x)
