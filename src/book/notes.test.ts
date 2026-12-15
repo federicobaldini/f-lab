@@ -82,7 +82,8 @@ describe('annotate', () => {
     expect(chapter.body).toContain('\\flabfrom{1}{3}\\flabnumbered{flabtheorem}{Theorem}{Name}\\flabto{1}{3}')
     expect(chapter.body).toContain('\\flabfrom{1}{4}Five\\flabto{1}{4} \\hyperref')
     expect(margin).toBe('\\flabnote{1}{why $x$?}')
-    expect(end).toBe('')
+    // For a page whose margins are full; LaTeX decides.
+    expect(end).toMatch(/^\\flabifmoved\{1\}\{\\addsec\*\{My notes\}\}\n\n\\flabifmoved\{1\}\{\\begin\{flabbox\}[\s\S]*why \$x\$\?\n\\end\{flabbox\}\}$/)
   })
   it('keeps marks out of the table of contents', () => {
     expect(run([highlight({ quote: 'Title' })]).chapter.body).toContain('\\section[{Title}]{\\flabfrom{1}{1}Title\\flabto{1}{1}}')
@@ -90,7 +91,7 @@ describe('annotate', () => {
   it('puts the module note, lost passages and long comments at the end', () => {
     const { margin, end } = run([highlight({ quote: 'gone', comment: 'c' }), highlight({ quote: 'four', comment: 'long '.repeat(200) })], 'mine')
     expect(end).toMatch(/^\\addsec\*\{My notes\}\n\nmine\n\n\\begin\{flabbox\}[\s\S]*gone\n\n\\flabcomment c\n[\s\S]*four\n\n\\flabcomment long/)
-    expect(margin).toBe('\\flabnote{2}{See \\emph{My notes}, page~\\pageref{note:2}.}')
+    expect(margin).toBe('\\flabnote{2}{\\flabsee{2}}')
   })
   it('leaves the text as it is without highlights', () => {
     expect(run([]).chapter.body).not.toContain('flabfrom')

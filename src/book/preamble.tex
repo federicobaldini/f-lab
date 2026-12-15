@@ -54,10 +54,16 @@
 % work inside boxes, where \marginpar does not. A passage is marked in pieces: {passage}{piece}.
 \makeatletter
 \newcommand{\flabnote}[2]{\expandafter\long\expandafter\gdef\csname flab@note@#1\endcsname{#2}}
+% Pages are counted from the start of their chapter: when the notes at the end of a chapter take more pages,
+% the positions in the later chapters stay valid, and a few passes are enough for any number of chapters.
+\newcount\flab@pageid
+\AddToHook{shipout/before}{%
+  \ifnum\flab@pageid<\numexpr\value{chapter}*10000\relax\global\flab@pageid=\numexpr\value{chapter}*10000\relax\fi
+  \global\advance\flab@pageid\@ne}
 \newcommand{\flab@save}[5]{% command, passage, piece, height, depth
   \pdfsavepos
   \begingroup
-  \edef\x{\endgroup\write\@auxout{\string#1{#2}{#3}{\noexpand\number\ReadonlyShipoutCounter}%
+  \edef\x{\endgroup\write\@auxout{\string#1{#2}{#3}{\noexpand\number\flab@pageid}%
     {\noexpand\number\pdflastxpos sp}{\noexpand\number\pdflastypos sp}{\the\dimexpr#4}{\the\dimexpr#5}}}\x}
 \newcommand{\flabfrom}[2]{\leavevmode
   % After the line, not before it (\vadjust pre): there the page could break between a heading and its text.
@@ -129,6 +135,18 @@
   \fi\fi}
 
 % Notes stand at the height of their passage, on the side it is closer to, and push each other along.
+% A column that is too long is set smaller, to 80% at most; if that is not enough, its longest notes move
+% to the end of the chapter and leave a reference. The .aux file tells the next pass which ones moved.
+\newcommand{\flabsee}[1]{See \emph{My notes}, page~\pageref{note:#1}.}
+\newcommand{\flabmoved}[1]{\expandafter\gdef\csname flab@moved@#1\endcsname{}}
+\newcommand{\flabifmoved}[1]{\@tempswafalse
+  \@for\x:=#1\do{\ifcsname flab@moved@\x\endcsname\@tempswatrue\fi}%
+  \if@tempswa\expandafter\@firstofone\else\expandafter\@gobble\fi}
+\newsavebox{\flab@tmp}
+\newcommand{\flab@typeset}[2]{% passage, size in tenths: smaller letters, the same width on the page
+  \setbox\flab@tmp\hbox{\begin{minipage}[t]{\dimexpr\flabnotewidth*10/#2\relax}\normalfont\footnotesize\color{black}\raggedright
+    \setlength{\parskip}{3pt}\csname flab@note@#1\endcsname\end{minipage}}%
+  \ifnum#2<10 \setbox\flab@tmp\hbox{\scalebox{.#2}{\box\flab@tmp}}\fi}
 \newcount\flab@n
 \newcount\flab@i
 \newcommand{\flab@set}[2]{\expandafter\xdef\csname flab@v@#1\endcsname{#2}}
@@ -138,9 +156,8 @@
   \flab@get{#1}{1}%
   \ifnum\flab@pa=\flab@page\relax
     \ifflab@oneline\edef\flab@xe{\flab@xb}\else\edef\flab@xe{\flab@xr}\fi
-    \setbox\@tempboxa\vbox{\begin{minipage}[t]{\flabnotewidth}\normalfont\footnotesize\color{black}\raggedright
-      \setlength{\parskip}{3pt}\csname flab@note@#1\endcsname\end{minipage}}%
-    \@tempdima=\dimexpr\ht\@tempboxa+\dp\@tempboxa+\flabnotesep\relax
+    \flab@typeset{#1}{10}%
+    \@tempdima=\dimexpr\ht\flab@tmp+\dp\flab@tmp+\flabnotesep\relax
     \def\flab@s{L}\def\flab@o{R}%
     \ifdim\dimexpr\flab@right-\flab@xe<\dimexpr\flab@xa-\flab@left\relax\def\flab@s{R}\def\flab@o{L}\fi
     \ifdim\dimexpr\flab@val{H\flab@s}+\@tempdima>\textheight
@@ -149,7 +166,8 @@
     \flab@set{n\flab@s}{\the\flab@n}%
     \edef\flab@k{\flab@s\the\flab@n}%
     \ifcsname flab@box@\flab@k\endcsname\else\expandafter\newbox\csname flab@box@\flab@k\endcsname\fi
-    \global\setbox\flab@box\flab@k\box\@tempboxa
+    \global\setbox\flab@box\flab@k\box\flab@tmp
+    \flab@set{i\flab@k}{#1}%
     \flab@set{H\flab@s}{\the\dimexpr\flab@val{H\flab@s}+\@tempdima}%
     \flab@set{x\flab@k}{\if L\flab@s\flab@xa\else\flab@xe\fi}%
     \flab@set{y\flab@k}{\the\dimexpr\flab@ya-\flab@da+1pt}%
@@ -157,10 +175,37 @@
   \fi\fi\fi\fi}
 
 \newcommand{\flab@height}[1]{\dimexpr\ht\flab@box{#1}+\dp\flab@box{#1}\relax}
+\newif\ifflab@more
+\newcommand{\flab@resize}[2]{% side, size
+  \flab@set{H#1}{0pt}\flab@i=\z@
+  \@whilenum\flab@i<\flab@val{n#1}\do{\advance\flab@i\@ne\edef\flab@k{#1\the\flab@i}%
+    \flab@typeset{\flab@val{i\flab@k}}{#2}%
+    \global\setbox\flab@box\flab@k\box\flab@tmp
+    \flab@set{H#1}{\the\dimexpr\flab@val{H#1}+\flab@height\flab@k+\flabnotesep}}}
+\newcommand{\flab@movelongest}[1]{%
+  \@tempdima=20pt \let\flab@k\@empty \flab@i=\z@ % a note of two lines gains nothing
+  \@whilenum\flab@i<\flab@val{n#1}\do{\advance\flab@i\@ne
+    \ifdim\flab@height{#1\the\flab@i}>\@tempdima
+      \@tempdima=\flab@height{#1\the\flab@i}\edef\flab@k{#1\the\flab@i}\fi}%
+  \ifx\flab@k\@empty\flab@morefalse\else
+    \edef\x{\flab@val{i\flab@k}}%
+    \immediate\write\@auxout{\string\flabmoved{\x}}%
+    \expandafter\xdef\csname flab@note@\x\endcsname{\noexpand\flabsee{\x}}%
+    \@tempdima=\dimexpr\flab@val{H#1}-\@tempdima\relax
+    \flab@typeset{\x}{8}%
+    \global\setbox\flab@box\flab@k\box\flab@tmp
+    \flab@set{H#1}{\the\dimexpr\@tempdima+\flab@height\flab@k}%
+  \fi}
+\newcommand{\flab@fit}[1]{%
+  \ifdim\flab@val{H#1}>\textheight\flab@resize{#1}{9}\fi
+  \ifdim\flab@val{H#1}>\textheight\flab@resize{#1}{8}\fi
+  \flab@moretrue
+  \@whilesw\ifflab@more\fi{\ifdim\flab@val{H#1}>\textheight\flab@movelongest{#1}\else\flab@morefalse\fi}}
+
 \newcommand{\flab@column}[1]{%
   \flab@n=\flab@val{n#1}\relax
   \ifnum\flab@n>\z@
-    \ifdim\flab@val{H#1}>\textheight % too many for the page: smaller
+    \ifdim\flab@val{H#1}>\textheight % only references and notes of a line or two, and still too many
       \edef\flab@ratio{\strip@pt\dimexpr.97pt*\number\textheight/\number\dimexpr\flab@val{H#1}\relax}%
       \flab@i=\z@
       \@whilenum\flab@i<\flab@n\do{\advance\flab@i\@ne
@@ -182,7 +227,7 @@
 \newcommand{\flab@draw}[1]{%
   \edef\flab@t{\flab@val{t\flab@k}}\edef\flab@x{\flab@val{x\flab@k}}\edef\flab@y{\flab@val{y\flab@k}}%
   \if L#1%
-    \edef\flab@in{\the\dimexpr\flab@left-\flabnotegap}\edef\flab@edge{\flab@left}\edef\flab@nx{\the\dimexpr\flab@in-3pt-\flabnotewidth}%
+    \edef\flab@in{\the\dimexpr\flab@left-\flabnotegap}\edef\flab@edge{\flab@left}\edef\flab@nx{\the\dimexpr\flab@in-3pt-\wd\flab@box\flab@k}%
   \else
     \edef\flab@in{\the\dimexpr\flab@right+\flabnotegap}\edef\flab@edge{\the\flab@right}\edef\flab@nx{\the\dimexpr\flab@in+3pt}%
   \fi
@@ -206,11 +251,12 @@
   \node[anchor=north west,inner sep=0pt,outer sep=0pt]at(\flab@nx,\flab@t){\box\flab@box\flab@k};}
 
 \AddToHook{shipout/foreground}{%
-  \edef\flab@page{\number\ReadonlyShipoutCounter}%
+  \edef\flab@page{\number\flab@pageid}%
   \ifcsname flab@page@\flab@page\endcsname
     % The notes are set before the picture, inside which TeX has no text font.
     \flab@set{nL}{0}\flab@set{nR}{0}\flab@set{HL}{0pt}\flab@set{HR}{0pt}%
     \begingroup\let\do\flab@addnote\csname flab@page@\flab@page\endcsname\endgroup
+    \flab@fit{L}\flab@fit{R}%
     \put(0,-\paperheight){\begin{tikzpicture}[overlay]
       \begingroup\pgfsetblendmode{darken}\let\do\flab@highlight\csname flab@page@\flab@page\endcsname\endgroup
       \flab@column{L}\flab@column{R}%

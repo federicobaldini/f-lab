@@ -216,7 +216,10 @@ export function typedTex(text: string): string {
 
 // ── chapters ─────────────────────────────────────────────────────────────────
 
-/** Longer comments do not fit beside the text; they go to the end of the chapter. */
+/**
+ * Longer comments go to the end of the chapter, whatever the page looks like. Where the shorter ones do not
+ * fit either, the preamble sends the longest of the page there (`\flabmoved`).
+ */
 const MARGIN_CHARS = 700
 
 export interface ChapterNotes {
@@ -267,17 +270,20 @@ export function annotate(
   const isLong = (h: Highlight) => h.comment.length > MARGIN_CHARS
   const margin = highlights
     .filter((h) => isMarked(h) && h.comment)
-    .map((h) => `\\flabnote{${h.number}}{${isLong(h) ? `See \\emph{My notes}, page~\\pageref{note:${h.number}}.` : typedTex(h.comment)}}`)
-  const atEnd = highlights.filter((h) => !isMarked(h) || isLong(h))
+    .map((h) => `\\flabnote{${h.number}}{${isLong(h) ? `\\flabsee{${h.number}}` : typedTex(h.comment)}}`)
+  const isAtEnd = (h: (typeof highlights)[number]) => !isMarked(h) || isLong(h)
+  // Only LaTeX knows which comments fit beside their page, so the others are here too, on condition.
+  const atEnd = highlights.filter((h) => isAtEnd(h) || h.comment)
   const formulas = atEnd.some((h) => h.html.includes('class=')) ? formulaIndex(md, source) : { byKey: new Map(), byText: new Map() }
   const end =
     (own || atEnd.length) &&
     [
-      '\\addsec*{My notes}',
+      own || atEnd.some(isAtEnd) ? '\\addsec*{My notes}' : `\\flabifmoved{${atEnd.map((h) => h.number).join(',')}}{\\addsec*{My notes}}`,
       own,
       ...atEnd.map((h) => {
         const comment = typedTex(h.comment)
-        return `\\begin{flabbox}{flabremark}\n\\phantomsection\\label{note:${h.number}}${passageTex(h, formulas)}${comment && `\n\n\\flabcomment ${comment}`}\n\\end{flabbox}`
+        const box = `\\begin{flabbox}{flabremark}\n\\phantomsection\\label{note:${h.number}}${passageTex(h, formulas)}${comment && `\n\n\\flabcomment ${comment}`}\n\\end{flabbox}`
+        return isAtEnd(h) ? box : `\\flabifmoved{${h.number}}{${box}}`
       }),
     ]
       .filter(Boolean)
