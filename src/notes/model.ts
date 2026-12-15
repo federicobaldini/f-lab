@@ -78,6 +78,18 @@ export function parseNotes(raw: unknown): NotesData {
   return data
 }
 
+/** The notes of an exported file. Throws when the file is something else. */
+export function readExport(json: string): NotesData {
+  let raw: unknown
+  try {
+    raw = JSON.parse(json)
+  } catch {
+    raw = null
+  }
+  if (!isObject(raw) || raw.version !== 1 || !Array.isArray(raw.highlights)) throw new Error('That file is not an f-lab notes export.')
+  return parseNotes(raw)
+}
+
 /** Both sets of notes; where both have the same highlight, module note or read mark, the more recent wins. */
 export function mergeNotes(a: NotesData, b: NotesData): NotesData {
   const byId = new Map(a.highlights.map((h) => [h.id, h]))

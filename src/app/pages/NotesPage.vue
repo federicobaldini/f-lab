@@ -72,9 +72,11 @@ async function upload(event: Event) {
   input.value = ''
   if (!file) return
   try {
-    const n = importNotes(await file.text())
+    const incoming = importNotes(await file.text())
+    const n = incoming.highlights.length
+    const m = Object.keys(incoming.notes).length
     passages.clear()
-    message.value = `Imported ${n} highlight${n === 1 ? '' : 's'}; notes already here were kept.`
+    message.value = `Imported ${n} highlight${n === 1 ? '' : 's'} and ${m} module note${m === 1 ? '' : 's'}; notes already here were kept.`
   } catch {
     message.value = 'That file is not an f-lab notes export.'
   }

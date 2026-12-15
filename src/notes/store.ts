@@ -1,6 +1,6 @@
 /** The reader's notes as shared reactive state, saved to localStorage and kept in sync across tabs. */
 import { computed, ref } from 'vue'
-import { emptyNotes, type Highlight, mergeNotes, newId, type NotesData, parseNotes } from './model'
+import { emptyNotes, type Highlight, mergeNotes, newId, type NotesData, parseNotes, readExport } from './model'
 
 const KEY = 'f-lab:notes'
 
@@ -75,10 +75,10 @@ export function exportNotes(): string {
   return JSON.stringify(data.value, null, 2)
 }
 
-/** Adds the notes of an exported file to the current ones; returns how many highlights the file held. */
-export function importNotes(json: string): number {
-  const incoming = parseNotes(JSON.parse(json))
+/** Adds the notes of an exported file to the current ones; returns what the file held. */
+export function importNotes(json: string): NotesData {
+  const incoming = readExport(json)
   data.value = mergeNotes(data.value, incoming)
   save()
-  return incoming.highlights.length
+  return incoming
 }

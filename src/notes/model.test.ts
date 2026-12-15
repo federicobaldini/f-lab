@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyNotes, type Highlight, mergeNotes, parseNotes } from './model'
+import { emptyNotes, type Highlight, mergeNotes, parseNotes, readExport } from './model'
 
 const h = (id: string, updated: number, comment = ''): Highlight => ({
   id,
@@ -64,5 +64,13 @@ describe('mergeNotes', () => {
       n: { read: true, updated: 1 },
       o: { read: true, updated: 3 },
     })
+  })
+})
+
+describe('readExport', () => {
+  it('reads what was exported and refuses other files', () => {
+    const data = { ...emptyNotes(), highlights: [h('a', 1, 'c')] }
+    expect(readExport(JSON.stringify(data))).toEqual(data)
+    for (const other of ['', 'null', '{}', '{"version":2,"highlights":[]}']) expect(() => readExport(other)).toThrow('not an f-lab notes export')
   })
 })
