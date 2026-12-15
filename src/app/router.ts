@@ -13,6 +13,9 @@ export const router = createRouter({
       ],
     },
     { path: '/index', name: 'index', component: () => import('./pages/IndexPage.vue') },
+    { path: '/book', name: 'book', component: () => import('./pages/BookPage.vue') },
+    // Print sheet for the figures of the book, opened in a hidden frame (src/book/figures.ts).
+    { path: '/book/figures', component: () => import('./pages/BookFiguresPage.vue') },
     { path: '/notes', name: 'notes', component: () => import('./pages/NotesPage.vue') },
     { path: '/:domain/:subject', name: 'subject', component: () => import('./pages/SubjectPage.vue'), props: true },
     { path: '/:domain/:subject/:topic', name: 'module', component: () => import('./pages/ModulePage.vue'), props: true },

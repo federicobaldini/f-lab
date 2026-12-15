@@ -24,6 +24,11 @@ export default defineConfig({
     },
   },
   worker: { format: 'es' },
+  // Imported only inside a worker, which hangs if Vite discovers and bundles it after the worker has started.
+  optimizeDeps: { include: ['comlink'] },
+  server: { watch: { ignored: ['**/dist-book/**'] } },
+  // The TeX files of the book builder (vendor/pdftex) are fetched as they are.
+  assetsInclude: ['**/*.pack'],
   build: {
     target: 'es2022',
     // KaTeX fonts are tiny; keep them as files so they are cached independently.

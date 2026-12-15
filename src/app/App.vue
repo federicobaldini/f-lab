@@ -11,6 +11,7 @@ import { cycleTheme, theme } from './theme'
       <RouterLink to="/graph"><span class="wide-only">Knowledge graph</span><span class="narrow-only">Graph</span></RouterLink>
       <RouterLink to="/index">Index</RouterLink>
       <RouterLink to="/notes">Notes</RouterLink>
+      <RouterLink to="/book">Book</RouterLink>
       <button class="theme-toggle" type="button" :title="`Theme: ${theme}`" @click="cycleTheme">
         {{ theme === 'dark' ? '☾' : theme === 'light' ? '☀' : '◐' }}
       </button>
