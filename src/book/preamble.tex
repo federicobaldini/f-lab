@@ -1,0 +1,74 @@
+% Preamble of the f-lab book. The shared math macros are added after it by build/book.ts.
+\documentclass[11pt,a4paper,twoside,open=any,parskip=half,DIV=11,BCOR=8mm,numbers=noenddot]{scrbook}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=0.92]{sourcesanspro}
+\usepackage{textcomp,microtype,graphicx,xcolor}
+\usepackage{booktabs,tabularx,adjustbox,enumitem,placeins}
+\usepackage[many]{tcolorbox}
+\usepackage[automark,headsepline]{scrlayer-scrpage}
+\usepackage[unicode,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{flabaccent}{HTML}{1F4E8C}
+\definecolor{flabtheorem}{HTML}{1F4E8C}
+\definecolor{flabdefinition}{HTML}{2A7A5E}
+\definecolor{flabremark}{HTML}{8A6D2F}
+\definecolor{flabexample}{HTML}{6A4C9C}
+\definecolor{flabevidence}{HTML}{2A7F8F}
+\hypersetup{colorlinks,linkcolor=flabaccent,urlcolor=flabaccent,bookmarksdepth=2}
+
+\addtokomafont{disposition}{\color{black}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+% Wider number columns: a book can have chapter 45 and section 45.12.
+\RedeclareSectionCommand[tocnumwidth=2.2em]{chapter}
+\RedeclareSectionCommand[tocindent=2.2em,tocnumwidth=3.2em]{section}
+\emergencystretch=3em
+\allowdisplaybreaks
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{topsep=0.3em,itemsep=0.2em,parsep=0.2em}
+
+% Figures stay in their section, close to the text that discusses them.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{5}
+\addtokomafont{caption}{\small}
+\addtokomafont{captionlabel}{\sffamily\bfseries}
+\AddToHook{cmd/section/before}{\FloatBarrier}
+
+% All boxes of a chapter share one counter, as on the site: "Theorem 5" there is "3.5" here.
+\newcounter{flabresult}[chapter]
+\renewcommand{\theflabresult}{\thechapter.\arabic{flabresult}}
+\newtcolorbox{flabbox}[1]{enhanced,breakable,parbox=false,frame hidden,boxrule=0pt,sharp corners,
+  colback=#1!4,borderline west={2pt}{0pt}{#1},left=10pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=10pt plus 3pt,after skip=10pt plus 3pt}
+\newcommand{\flabhead}[3]{{\sffamily\bfseries\small\color{#1}#2}%
+  \if\relax\detokenize{#3}\relax\else\ {\normalfont\itshape(#3)}\fi{\sffamily\bfseries\color{#1}.}\ }
+\newcommand{\flabnumbered}[3]{\refstepcounter{flabresult}\flabhead{#1}{#2 \theflabresult}{#3}}
+\newcommand{\flabplain}[3]{\phantomsection\flabhead{#1}{#2}{#3}}
+\newenvironment{flabderivation}[1][Derivation]{\par\textit{#1.} }{\par}
+\newcommand{\flabsolution}[1]{\par\medskip\noindent{\sffamily\bfseries\small\color{flabexample}#1.}\ }
+
+% Displayed formula with an optional tag. One that is too wide for the page is scaled to fit.
+\newsavebox{\flabmeasure}
+\newlength{\flabroom}
+\newcommand{\flabdisplay}[2][]{%
+  \setlength{\flabroom}{\linewidth}%
+  \if\relax\detokenize{#1}\relax\else\addtolength{\flabroom}{-3.5em}\fi
+  \sbox{\flabmeasure}{$\displaystyle #2$}%
+  \begin{equation*}%
+  \ifdim\wd\flabmeasure>\flabroom\resizebox{\flabroom}{!}{\usebox{\flabmeasure}}\else#2\fi
+  \if\relax\detokenize{#1}\relax\else\tag{#1}\fi
+  \end{equation*}}
+
+\newcommand{\flabfigure}[2]{\begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{#1}%
+  \if\relax\detokenize{#2}\relax\else\caption{#2}\fi\end{figure}}
+\newcommand{\flabnofigure}[1]{\begin{center}\fbox{\parbox{0.8\linewidth}{\centering\small #1}}\end{center}}
