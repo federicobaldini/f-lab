@@ -2,6 +2,8 @@
 /** The reader's own note on a module, saved as they type. */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import { hasMath } from './math'
+import NoteText from './NoteText.vue'
 import { highlightsOf, moduleNotes, saved, setModuleNote } from './store'
 
 const props = defineProps<{ module: string }>()
@@ -63,9 +65,11 @@ onBeforeUnmount(() => {
       @input="onInput(($event.target as HTMLTextAreaElement).value)"
       @blur="flush"
     ></textarea>
+    <p v-if="hasMath(text)" class="note-preview"><NoteText :text="text" /></p>
     <p class="module-note-meta muted">
       <span v-if="!saved">Your browser is not saving notes; export them from the Notes page.</span>
       <span v-else>Saved in this browser.</span>
+      Write formulas between dollar signs: <code>$x^2$</code>.
       Select any passage to highlight it or comment on it.
       <RouterLink v-if="count" to="/notes">{{ count }} highlight{{ count === 1 ? '' : 's' }} in this module →</RouterLink>
     </p>

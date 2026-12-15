@@ -1593,6 +1593,15 @@ select,
   border-color: var(--accent);
   color: var(--bg);
 }
+.note-preview {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.note-math {
+  white-space: normal;
+}
 .module-note-meta {
   margin: 0.4rem 0 0;
   font-size: 0.82rem;

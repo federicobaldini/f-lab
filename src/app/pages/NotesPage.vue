@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { fold } from '@/glossary/text'
 import { moduleById, modules, subjectById } from '@/registry'
 import type { Highlight } from '@/notes/model'
+import NoteText from '@/notes/NoteText.vue'
 import { sanitizePassage } from '@/notes/sanitize'
 import { exportNotes, highlights, importNotes, moduleNotes, readModules, removeHighlight, saved } from '@/notes/store'
 
@@ -120,13 +121,13 @@ function remove(h: Highlight) {
         <RouterLink v-if="moduleById.has(g.id)" :to="`/${g.id}`">{{ g.title }}</RouterLink>
         <template v-else>{{ g.title }}</template>
       </h2>
-      <p v-if="g.note" class="notes-summary">{{ g.note }}</p>
+      <p v-if="g.note" class="notes-summary"><NoteText :text="g.note" /></p>
       <ul class="notes-list">
         <li v-for="h in g.highlights" :key="h.id">
           <RouterLink class="notes-passage" :to="{ path: `/${g.id}`, query: { highlight: h.id } }">
             <span v-if="passage(h)" class="quote-html" v-html="passage(h)" />
             <q v-else>{{ h.quote }}</q>
-            <span v-if="h.comment" class="notes-comment">{{ h.comment }}</span>
+            <span v-if="h.comment" class="notes-comment"><NoteText :text="h.comment" /></span>
           </RouterLink>
           <button type="button" class="notes-remove" :aria-label="`Delete highlight: ${h.quote.slice(0, 60)}`" @click="remove(h)">
             ×

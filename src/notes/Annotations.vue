@@ -11,6 +11,8 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { FORMULA, contextOf, formulasIn, locateQuote, mapText, passageHtml, rangeAt, selectionOffsets } from './anchoring'
+import { hasMath } from './math'
+import NoteText from './NoteText.vue'
 import { sanitizePassage } from './sanitize'
 import { addHighlight, highlightsOf, removeHighlight, setComment } from './store'
 import LookupCard from '@/lookup/LookupCard.vue'
@@ -368,17 +370,18 @@ onBeforeUnmount(() => {
           :value="draft"
           rows="2"
           maxlength="4000"
-          placeholder="Write a comment…"
+          placeholder="Write a comment… Formulas: $x^2$"
           aria-label="Comment on the highlighted passage"
           @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
         ></textarea>
+        <p v-if="hasMath(draft)" class="note-preview"><NoteText :text="draft" @drawn="layout" /></p>
         <div class="annotation-buttons">
           <button type="button" class="annotation-remove" @click.stop="remove(h.id)">Delete</button>
           <button type="button" class="annotation-done" @click.stop="close">Done</button>
         </div>
       </template>
       <button v-else type="button" class="annotation-comment" :aria-label="`Edit comment: ${h.comment}`">
-        {{ h.comment }}
+        <NoteText :text="h.comment" @drawn="layout" />
       </button>
     </div>
   </aside>
@@ -393,10 +396,11 @@ onBeforeUnmount(() => {
           :value="draft"
           rows="2"
           maxlength="4000"
-          placeholder="Write a comment…"
+          placeholder="Write a comment… Formulas: $x^2$"
           aria-label="Comment on the highlighted passage"
           @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
         ></textarea>
+        <p v-if="hasMath(draft)" class="note-preview"><NoteText :text="draft" /></p>
         <div class="annotation-buttons">
           <button type="button" class="annotation-remove" @click="remove(active.id)">Delete highlight</button>
           <button type="button" class="annotation-done" @click="close">Done</button>
