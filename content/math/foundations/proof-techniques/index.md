@@ -62,7 +62,7 @@ A **proof by contradiction** of a statement $S$ assumes $\lnot S$ and derives a 
 A real number is **rational** if it equals $p/q$ for some integers $p$ and $q$ with $q\ne0$, and **irrational** otherwise.
 :::
 
-The proof below uses one property of the positive integers. **Well-ordering principle:** every nonempty set of positive integers has a least element. It is used here as known, and it is discussed with induction in [Induction and the Natural Numbers](/math/foundations/induction) (*planned*).
+The proof below uses one property of the positive integers. **Well-ordering principle:** every nonempty set of positive integers has a least element. It is used here as known, and it is proved from the axioms in [Induction and the Natural Numbers](/math/foundations/induction).
 
 ::: theorem √2 is irrational
 There are no integers $p,q$ with $q\ne0$ and $(p/q)^2=2$.

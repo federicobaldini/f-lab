@@ -73,7 +73,7 @@ A **function** $f:A\to B$ assigns to every element of the set $A$ exactly one el
 
 Relations generalise functions. An **equivalence relation** sorts a set into disjoint classes, and this is how $\Z/m\Z$, the rationals and many other objects are built. See [Sets, Functions and Relations](/math/foundations/sets-functions-relations).
 
-**Induction.** The natural numbers are characterised by the axioms of Dedekind and Peano. Their key axiom is the principle of induction: if a property holds for $0$ and passes from each $n$ to $n+1$, it holds for every natural number. This principle, its strong form and recursive definitions are the subject of [Induction and the Natural Numbers](/math/foundations/induction) (*planned*).
+**Induction.** The natural numbers are characterised by the axioms of Dedekind and Peano. Their key axiom is the principle of induction: if a property holds for $0$ and passes from each $n$ to $n+1$, it holds for every natural number. This principle, its strong form and recursive definitions are the subject of [Induction and the Natural Numbers](/math/foundations/induction).
 
 **Sizes of infinite sets.** Two sets have the same **cardinality** if there is a bijection between them. Cantor's ideas show that infinite sets come in different sizes.
 
@@ -87,7 +87,7 @@ What makes this subject different from its neighbours is that its objects are st
 
 ## Map of the subject
 
-Modules 1, 2 and 3 are published. Modules 4 and 5 are planned and will appear when they are written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
+Modules 1 to 4 are published. Module 5 is planned and will appear when it is written. The order below is a valid reading order, and each module lists its direct prerequisites at the top of its page.
 
 **Logic.**
 
@@ -97,10 +97,10 @@ Modules 1, 2 and 3 are published. Modules 4 and 5 are planned and will appear wh
 **Sets and numbers.**
 
 3. [Sets, Functions and Relations](/math/foundations/sets-functions-relations): set operations, images and preimages, injective and surjective maps as one-sided inverses, equivalence relations as partitions, quotients and the factorisation of a function, orders.
-4. [Induction and the Natural Numbers](/math/foundations/induction) (*planned*): the Peano axioms, induction and strong induction, the well-ordering principle, recursion.
+4. [Induction and the Natural Numbers](/math/foundations/induction): the Peano axioms, proof by induction and how it fails, the recursion theorem and the uniqueness of $\N$, strong induction and the well-ordering principle and exactly when they are equivalent to induction, structural induction.
 5. [Cardinality](/math/foundations/cardinality) (*planned*): countable and uncountable sets, Cantor's diagonal argument and his theorem on the power set, Schröder–Bernstein.
 
-After module 1 there are two paths. Modules 2 and 4 form the proof strand, and module 3 the set strand. Either can be read first, and module 5 needs both.
+After module 1, modules 2 and 3 can be read in either order. Module 4 uses both, and module 5 builds on modules 3 and 4.
 
 ## Where it leads
 
