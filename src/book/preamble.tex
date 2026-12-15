@@ -1,5 +1,5 @@
 % Preamble of the f-lab book. The shared math macros are added after it by build/book.ts.
-\documentclass[11pt,a4paper,twoside,open=any,parskip=half,DIV=11,BCOR=8mm,numbers=noenddot]{scrbook}
+\documentclass[11pt,a4paper,twoside,open=any,parskip=half,DIV=11,numbers=noenddot]{scrbook}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
@@ -33,6 +33,167 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \setlist{topsep=0.3em,itemsep=0.2em,parsep=0.2em}
 
+% ── margins and the reader's notes ──────────────────────────────────────────
+% Every page has the same wide margins on both sides, for notes: printed ones or by hand.
+\newlength{\flabmargin}
+\setlength{\flabmargin}{43mm}
+\areaset{\dimexpr\paperwidth-2\flabmargin}{\textheight}
+\setlength{\oddsidemargin}{\dimexpr\flabmargin-1in}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setcounter{MaxMatrixCols}{12}
+
+\definecolor{flabhighlight}{HTML}{FFEFA3}
+\definecolor{flabcord}{HTML}{C08A1E}
+\newlength{\flabnotewidth}
+\setlength{\flabnotewidth}{32mm}
+\newcommand{\flabnotegap}{4mm} % between the text and the notes: room for the cords
+\newcommand{\flabnotesep}{7pt} % between two notes
+
+% The marks around a passage write their positions to the .aux file; the next pass draws the highlight,
+% the note and its cord over the finished page. So notes never change how the text is set, and they also
+% work inside boxes, where \marginpar does not. A passage is marked in pieces: {passage}{piece}.
+\makeatletter
+\newcommand{\flabnote}[2]{\expandafter\long\expandafter\gdef\csname flab@note@#1\endcsname{#2}}
+\newcommand{\flab@save}[5]{% command, passage, piece, height, depth
+  \pdfsavepos
+  \begingroup
+  \edef\x{\endgroup\write\@auxout{\string#1{#2}{#3}{\noexpand\number\ReadonlyShipoutCounter}%
+    {\noexpand\number\pdflastxpos sp}{\noexpand\number\pdflastypos sp}{\the\dimexpr#4}{\the\dimexpr#5}}}\x}
+\newcommand{\flabfrom}[2]{\leavevmode
+  \ifinner\else\vadjust pre{\flab@save\flabposline{#1}{#2}{\@totalleftmargin}{\linewidth}}\fi
+  \flab@save\flabposfrom{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
+\newcommand{\flabto}[2]{\flab@save\flabposto{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
+% Before \flabdisplay: the whole formula is (part of) a passage.
+\newcommand{\flabmarkdisplay}[2]{\g@addto@macro\flab@displaymarks{\do{#1}{#2}}}
+\gdef\flab@displaymarks{}
+\newcommand{\flab@markdisplay}[1]{%
+  \def\do##1##2{\flab@save#1{##1}{##2}{\ht\flabmeasure+2pt}{\dp\flabmeasure+2pt}}\flab@displaymarks}
+
+% Read from the .aux file, in the order of the pages.
+\newcommand{\flab@onpage}[3]{%
+  \ifcsname flab@page@#1\endcsname\else\expandafter\gdef\csname flab@page@#1\endcsname{}\fi
+  \expandafter\g@addto@macro\csname flab@page@#1\endcsname{\do{#2}{#3}}}
+\newcommand{\flabposline}[7]{\expandafter\gdef\csname flab@line@#1-#2\endcsname{{#4}{#6}{#7}}}
+\newcommand{\flabposfrom}[7]{\expandafter\gdef\csname flab@from@#1-#2\endcsname{{#3}{#4}{#5}{#6}{#7}}\flab@onpage{#3}{#1}{#2}}
+\newcommand{\flabposto}[7]{\expandafter\gdef\csname flab@to@#1-#2\endcsname{{#3}{#4}{#5}{#6}{#7}}%
+  \ifcsname flab@from@#1-#2\endcsname
+    \@tempcnta=\numexpr\expandafter\expandafter\expandafter\@car\csname flab@from@#1-#2\endcsname\@nil\relax
+    \@whilenum\@tempcnta<#3 \do{\advance\@tempcnta\@ne\edef\x{{\the\@tempcnta}}\expandafter\flab@onpage\x{#1}{#2}}%
+  \fi}
+
+% Lengths of the page, from its lower left corner.
+\newcommand{\flab@left}{\flabmargin}
+\newcommand{\flab@right}{\dimexpr\flabmargin+\textwidth\relax}
+\newcommand{\flab@top}{\dimexpr\paperheight-1in-\topmargin-\headheight-\headsep\relax}
+\newcommand{\flab@bottom}{\dimexpr\flab@top-\textheight\relax}
+
+\newcommand{\flab@getfrom}[5]{\def\flab@pa{#1}\def\flab@xa{#2}\def\flab@ya{#3}\def\flab@ha{#4}\def\flab@da{#5}}
+\newcommand{\flab@getto}[5]{\def\flab@pb{#1}\def\flab@xb{#2}\def\flab@yb{#3}\def\flab@hb{#4}\def\flab@db{#5}}
+\newcommand{\flab@getline}[3]{\edef\flab@xl{\the\dimexpr#1+#2}\edef\flab@xr{\the\dimexpr#1+#2+#3}}
+\newcommand{\flab@get}[2]{%
+  \expandafter\expandafter\expandafter\flab@getfrom\csname flab@from@#1-#2\endcsname
+  \expandafter\expandafter\expandafter\flab@getto\csname flab@to@#1-#2\endcsname
+  \edef\flab@xl{\flab@left}\edef\flab@xr{\the\flab@right}%
+  \ifcsname flab@line@#1-#2\endcsname\expandafter\expandafter\expandafter\flab@getline\csname flab@line@#1-#2\endcsname\fi
+  \flab@onelinefalse
+  \ifnum\flab@pa=\flab@pb\relax\ifdim\dimexpr\flab@ya-\flab@yb<2pt \flab@onelinetrue\fi\fi}
+\newif\ifflab@oneline
+\newcommand{\flab@rect}[4]{\ifdim\dimexpr#4-(#2)>1pt \ifdim\dimexpr#3-(#1)>0pt
+  \path[fill=flabhighlight](\the\dimexpr#1,\the\dimexpr#2)rectangle(\the\dimexpr#3,\the\dimexpr#4);\fi\fi}
+
+\newcommand{\flab@highlight}[2]{\ifcsname flab@to@#1-#2\endcsname
+  \flab@get{#1}{#2}%
+  \ifflab@oneline
+    \flab@rect{\flab@xa-1pt}{\flab@ya-\flab@da}{\flab@xb+1pt}{\flab@ya+\flab@ha}%
+  \else
+    % The first line, the last line, and what is between them on this page.
+    \edef\flab@from{\the\flab@top}\edef\flab@to{\the\flab@bottom}%
+    \ifnum\flab@pa=\flab@page\relax
+      \flab@rect{\flab@xa-1pt}{\flab@ya-\flab@da}{\flab@xr}{\flab@ya+\flab@ha}%
+      \edef\flab@from{\the\dimexpr\flab@ya-\flab@da}\fi
+    \ifnum\flab@pb=\flab@page\relax
+      \flab@rect{\flab@xl}{\flab@yb-\flab@db}{\flab@xb+1pt}{\flab@yb+\flab@hb}%
+      \edef\flab@to{\the\dimexpr\flab@yb+\flab@hb}\fi
+    \flab@rect{\flab@xl}{\flab@to}{\flab@xr}{\flab@from}%
+  \fi\fi}
+
+% Notes stand at the height of their passage, on the side it is closer to, and push each other along.
+\newcount\flab@n
+\newcount\flab@i
+\newcommand{\flab@set}[2]{\expandafter\xdef\csname flab@v@#1\endcsname{#2}}
+\newcommand{\flab@val}[1]{\csname flab@v@#1\endcsname}
+\newcommand{\flab@box}[1]{\csname flab@box@#1\endcsname}
+\newcommand{\flab@addnote}[2]{\ifnum#2=\@ne\ifcsname flab@note@#1\endcsname\ifcsname flab@to@#1-1\endcsname
+  \flab@get{#1}{1}%
+  \ifnum\flab@pa=\flab@page\relax
+    \ifflab@oneline\edef\flab@xe{\flab@xb}\else\edef\flab@xe{\flab@xr}\fi
+    \setbox\@tempboxa\vbox{\begin{minipage}[t]{\flabnotewidth}\normalfont\footnotesize\color{black}\raggedright
+      \setlength{\parskip}{3pt}\csname flab@note@#1\endcsname\end{minipage}}%
+    \@tempdima=\dimexpr\ht\@tempboxa+\dp\@tempboxa+\flabnotesep\relax
+    \def\flab@s{L}\def\flab@o{R}%
+    \ifdim\dimexpr\flab@right-\flab@xe<\dimexpr\flab@xa-\flab@left\relax\def\flab@s{R}\def\flab@o{L}\fi
+    \ifdim\dimexpr\flab@val{H\flab@s}+\@tempdima>\textheight
+      \ifdim\flab@val{H\flab@s}>\flab@val{H\flab@o}\let\flab@s\flab@o\fi\fi
+    \flab@n=\numexpr\flab@val{n\flab@s}+1\relax
+    \flab@set{n\flab@s}{\the\flab@n}%
+    \edef\flab@k{\flab@s\the\flab@n}%
+    \ifcsname flab@box@\flab@k\endcsname\else\expandafter\newbox\csname flab@box@\flab@k\endcsname\fi
+    \global\setbox\flab@box\flab@k\box\@tempboxa
+    \flab@set{H\flab@s}{\the\dimexpr\flab@val{H\flab@s}+\@tempdima}%
+    \flab@set{x\flab@k}{\if L\flab@s\flab@xa\else\flab@xe\fi}%
+    \flab@set{y\flab@k}{\the\dimexpr\flab@ya-\flab@da+1pt}%
+    \flab@set{t\flab@k}{\the\dimexpr\flab@ya+\flab@ha}%
+  \fi\fi\fi\fi}
+
+\newcommand{\flab@height}[1]{\dimexpr\ht\flab@box{#1}+\dp\flab@box{#1}\relax}
+\newcommand{\flab@column}[1]{%
+  \flab@n=\flab@val{n#1}\relax
+  \ifnum\flab@n>\z@
+    \ifdim\flab@val{H#1}>\textheight % too many for the page: smaller
+      \edef\flab@ratio{\strip@pt\dimexpr.97pt*\number\textheight/\number\dimexpr\flab@val{H#1}\relax}%
+      \flab@i=\z@
+      \@whilenum\flab@i<\flab@n\do{\advance\flab@i\@ne
+        \global\setbox\flab@box{#1\the\flab@i}\hbox{\scalebox{\flab@ratio}{\box\flab@box{#1\the\flab@i}}}}%
+    \fi
+    \@tempdima=\flab@top \flab@i=\z@ % downwards
+    \@whilenum\flab@i<\flab@n\do{\advance\flab@i\@ne\edef\flab@k{#1\the\flab@i}%
+      \ifdim\flab@val{t\flab@k}<\@tempdima\@tempdima=\flab@val{t\flab@k}\relax\fi
+      \flab@set{t\flab@k}{\the\@tempdima}%
+      \advance\@tempdima-\dimexpr\flab@height\flab@k+\flabnotesep\relax}%
+    \@tempdima=\flab@bottom \advance\flab@i\@ne % and back up from the foot of the page
+    \@whilenum\flab@i>\@ne\do{\advance\flab@i\m@ne\edef\flab@k{#1\the\flab@i}%
+      \advance\@tempdima\flab@height\flab@k
+      \ifdim\flab@val{t\flab@k}<\@tempdima\flab@set{t\flab@k}{\the\@tempdima}\else\@tempdima=\flab@val{t\flab@k}\relax\fi
+      \flab@draw{#1}%
+      \advance\@tempdima\dimexpr\flabnotesep\relax}%
+  \fi}
+\newcommand{\flab@draw}[1]{%
+  \edef\flab@t{\flab@val{t\flab@k}}\edef\flab@x{\flab@val{x\flab@k}}\edef\flab@y{\flab@val{y\flab@k}}%
+  \if L#1%
+    \edef\flab@in{\the\dimexpr\flab@left-\flabnotegap}\edef\flab@edge{\flab@left}\edef\flab@nx{\the\dimexpr\flab@in-3pt-\flabnotewidth}%
+  \else
+    \edef\flab@in{\the\dimexpr\flab@right+\flabnotegap}\edef\flab@edge{\the\flab@right}\edef\flab@nx{\the\dimexpr\flab@in+3pt}%
+  \fi
+  \edef\flab@mid{\the\dimexpr(\flab@in+\flab@edge)/2}%
+  \edef\flab@b{\the\dimexpr\flab@t-\flab@height\flab@k}\edef\flab@c{\the\dimexpr\flab@t-5pt}%
+  \draw[flabcord,line width=.8pt](\flab@in,\flab@t)--(\flab@in,\flab@b);
+  \draw[flabcord,line width=.6pt](\flab@in,\flab@c)..controls(\flab@mid,\flab@c)and(\flab@mid,\flab@y)..(\flab@edge,\flab@y)--(\flab@x,\flab@y);
+  \path[fill=flabcord](\flab@x,\flab@y)circle[radius=.9pt];
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt]at(\flab@nx,\flab@t){\box\flab@box\flab@k};}
+
+\AddToHook{shipout/foreground}{%
+  \edef\flab@page{\number\ReadonlyShipoutCounter}%
+  \ifcsname flab@page@\flab@page\endcsname
+    % The notes are set before the picture, inside which TeX has no text font.
+    \flab@set{nL}{0}\flab@set{nR}{0}\flab@set{HL}{0pt}\flab@set{HR}{0pt}%
+    \begingroup\let\do\flab@addnote\csname flab@page@\flab@page\endcsname\endgroup
+    \put(0,-\paperheight){\begin{tikzpicture}[overlay]
+      \begingroup\pgfsetblendmode{darken}\let\do\flab@highlight\csname flab@page@\flab@page\endcsname\endgroup
+      \flab@column{L}\flab@column{R}%
+    \end{tikzpicture}}%
+  \fi}
+\makeatother
+
 % Figures stay in their section, close to the text that discusses them.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.7}
@@ -54,19 +215,28 @@
 \newcommand{\flabnumbered}[3]{\refstepcounter{flabresult}\flabhead{#1}{#2 \theflabresult}{#3}}
 \newcommand{\flabplain}[3]{\phantomsection\flabhead{#1}{#2}{#3}}
 \newenvironment{flabderivation}[1][Derivation]{\par\textit{#1.} }{\par}
+\newcommand{\flabcomment}{\noindent{\sffamily\bfseries\small\color{flabremark}Comment.}\ }
 \newcommand{\flabsolution}[1]{\par\medskip\noindent{\sffamily\bfseries\small\color{flabexample}#1.}\ }
 
 % Displayed formula with an optional tag. One that is too wide for the page is scaled to fit.
 \newsavebox{\flabmeasure}
 \newlength{\flabroom}
+\makeatletter
 \newcommand{\flabdisplay}[2][]{%
   \setlength{\flabroom}{\linewidth}%
   \if\relax\detokenize{#1}\relax\else\addtolength{\flabroom}{-3.5em}\fi
   \sbox{\flabmeasure}{$\displaystyle #2$}%
   \begin{equation*}%
-  \ifdim\wd\flabmeasure>\flabroom\resizebox{\flabroom}{!}{\usebox{\flabmeasure}}\else#2\fi
+  \ifdim\wd\flabmeasure>\flabroom
+    \sbox{\flabmeasure}{\resizebox{\flabroom}{!}{\usebox{\flabmeasure}}}%
+    \flab@markdisplay\flabposfrom\usebox{\flabmeasure}\flab@markdisplay\flabposto
+  \else
+    \flab@markdisplay\flabposfrom#2\flab@markdisplay\flabposto
+  \fi
   \if\relax\detokenize{#1}\relax\else\tag{#1}\fi
+  \gdef\flab@displaymarks{}%
   \end{equation*}}
+\makeatother
 
 \newcommand{\flabfigure}[2]{\begin{figure}[!htbp]\centering
   \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{#1}%

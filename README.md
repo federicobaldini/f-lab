@@ -57,7 +57,10 @@ The *Book* page builds the PDF in the browser, with no server: pdfTeX runs as We
 npm run book -- math/number-theory           # a subject, with the modules it depends on
 npm run book -- --all --title "Mathematics"  # everything that is written
 npm run book -- math/number-theory --list    # only show the reading order
+npm run book -- math/number-theory --notes f-lab-notes.json  # with your notes
 ```
+
+Every page has wide margins on both sides for notes. Your own can be printed there: passages are highlighted in the text, comments stand beside them, joined by a line, and module notes close their chapters. Tick *Include my notes* on the *Book* page, or pass the file exported from the *Notes* page with `--notes`.
 
 The result is `dist-book/book.pdf`, next to its LaTeX source. This needs a LaTeX installation with `latexmk` (TeX Live or MacTeX) and Chrome or Chromium to print the figures.
 

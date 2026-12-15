@@ -37,7 +37,7 @@ const SPECIAL: Record<string, string> = {
 }
 
 /** Characters set in math mode: character → [TeX, plain text for PDF bookmarks]. */
-const MATH_CHARS: Record<string, [string, string]> = {
+export const MATH_CHARS: Record<string, [string, string]> = {
   'ℂ': ['\\mathbb{C}', 'C'], 'ℝ': ['\\mathbb{R}', 'R'], 'ℤ': ['\\mathbb{Z}', 'Z'], 'ℚ': ['\\mathbb{Q}', 'Q'],
   'ℕ': ['\\mathbb{N}', 'N'], '𝔽': ['\\mathbb{F}', 'F'], '𝔻': ['\\mathbb{D}', 'D'], '𝕋': ['\\mathbb{T}', 'T'],
   'Γ': ['\\Gamma', 'Gamma'], 'Δ': ['\\Delta', 'Delta'], 'Θ': ['\\Theta', 'Theta'], 'Λ': ['\\Lambda', 'Lambda'],
@@ -73,6 +73,10 @@ for (const [i, c] of [...'₀₁₂₃₄₅₆₇₈₉'].entries()) MATH_CHARS
 /** Printable without a translation in T1 fonts: ASCII, Latin letters with accents, and a few signs. */
 const DIRECT = /[\x20-\x7e\n§¡¿«»–—‘’“”À-ÖØ-öø-ÿĀ-ſ]/u
 
+/** Letters in the range above that T1 fonts do not have. */
+const UNSET = /[ĦħĸĿŀŉŦŧſ]/
+const MISSING = 'missing'
+
 export function escapeText(text: string): string {
   let out = ''
   for (const c of text.normalize('NFC')) {
@@ -80,6 +84,27 @@ export function escapeText(text: string): string {
     else if (MATH_CHARS[c]) out += `\\ensuremath{${MATH_CHARS[c]![0]}}`
     else if (DIRECT.test(c)) out += c
     else throw new Error(`no LaTeX for the character "${c}" (U+${c.codePointAt(0)!.toString(16).toUpperCase()}): add it to src/book/latex.ts`)
+  }
+  return out
+}
+
+/**
+ * Text typed by a reader, which may hold anything: what cannot be printed becomes a square instead of an error.
+ * Doubled signs such as ">>" and "--" stay as typed.
+ */
+export function escapeLoose(text: string): string {
+  let out = ''
+  let last = ''
+  for (const c of text.normalize('NFC').replace(/\t/g, ' ')) {
+    if (c === last && /[-<>,'`]/.test(c)) out += '{}'
+    if (SPECIAL[c] || MATH_CHARS[c] || (DIRECT.test(c) && !UNSET.test(c))) out += escapeText(c)
+    else if (/[\p{C}\p{M}]/u.test(c)) continue
+    else if (last !== MISSING) {
+      out += '\\ensuremath{\\square}'
+      last = MISSING
+      continue
+    } else continue
+    last = c
   }
   return out
 }
@@ -110,9 +135,9 @@ export function macroDefinitions(): string {
 // ── math ─────────────────────────────────────────────────────────────────────
 
 /** LaTeX, unlike KaTeX, does not accept a blank line inside a formula. */
-const formula = (tex: string) => tex.trim().replace(/\n\s*\n/g, '\n')
+export const formula = (tex: string) => tex.trim().replace(/\n\s*\n/g, '\n')
 
-function display(tex: string, eqno?: string): string {
+export function display(tex: string, eqno?: string): string {
   let tag = eqno
   const body = formula(tex).replace(/\\tag\*?\{([^{}]*)\}/, (_, t: string) => {
     tag = t
@@ -154,6 +179,16 @@ export interface ChapterOptions {
   figure: (k: number, component: string) => string
   /** LaTeX of a link to another page of the site, for example "/math/real-analysis/series#exercises". */
   link: (href: string, text: string) => string
+  /** For books with highlights: the visible text of a formula on the site. */
+  formulaText?: (token: Token) => string
+  /** Passages to mark, as offsets in the `text` of an earlier run. */
+  passages?: readonly Passage[]
+}
+
+export interface Passage {
+  id: number
+  start: number
+  end: number
 }
 
 export interface ChapterTex {
@@ -161,7 +196,13 @@ export interface ChapterTex {
   /** Solutions, moved out of the text: on the site they are collapsed. */
   solutions: string
   figures: number
+  /** The text of the page as the site shows it, without white space (only with `formulaText`). */
+  text: string
+  /** Passages with at least one mark in the text. */
+  marked: Set<number>
 }
+
+export const squeeze = (text: string) => text.replace(/[\s\u200b]+/g, '')
 
 type Block = { kind: 'text' | 'display' | 'other'; tex: string }
 
@@ -193,7 +234,68 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
   const solutions: string[] = []
   let figures = 0
   let exercises = 0
+  let boxes = 0
   let pos = 0
+
+  // Marks of highlighted passages. A passage is marked piece by piece, one for each run of text in a block.
+  const { passages = [], formulaText } = options
+  /** Empty while reading what cannot carry marks. */
+  let active = passages
+  let text = ''
+  const pieces = new Map<number, number>()
+  const open = new Set<Passage>()
+  const piece = (p: Passage) => {
+    pieces.set(p.id, (pieces.get(p.id) ?? 0) + 1)
+    return `{${p.id}}{${pieces.get(p.id)}}`
+  }
+  const closeMark = (p: Passage) => {
+    open.delete(p)
+    return `\\flabto{${p.id}}{${pieces.get(p.id)}}`
+  }
+  const closeAll = () => [...open].map(closeMark).join('')
+  const isIn = (p: Passage, length: number) => p.start < text.length + length && p.end > text.length
+  /** One indivisible thing of the page, with the marks that start or end at it. */
+  function atom(site: string, tex: string): string {
+    const length = squeeze(site).length
+    if (!length) return tex
+    let before = ''
+    for (const p of active)
+      if (!open.has(p) && isIn(p, length)) {
+        before += `\\flabfrom${piece(p)}`
+        open.add(p)
+      }
+    text += squeeze(site)
+    return before + tex + [...open].filter((p) => p.end <= text.length).map(closeMark).join('')
+  }
+  function words(content: string): string {
+    const from = text.length
+    const to = from + squeeze(content).length
+    // Without a boundary inside, the text stays in one piece.
+    if (!active.some((p) => p.start < to && p.end > from)) {
+      text += squeeze(content)
+      return escapeText(content)
+    }
+    let out = ''
+    let run = ''
+    const flush = () => {
+      out += atom(run, escapeText(run))
+      run = ''
+    }
+    for (const c of content) {
+      const at = text.length + squeeze(run).length
+      if (active.some((p) => p.end === at || (p.start === at && squeeze(c)))) flush()
+      run += c
+    }
+    // White space before a mark stays outside it, so that a line can break there.
+    flush()
+    return out
+  }
+  function displayed(t: Token, eqno?: string): string {
+    const site = squeeze(formulaText?.(t) ?? '')
+    const marks = active.filter((p) => isIn(p, site.length)).map((p) => `\\flabmarkdisplay${piece(p)}`)
+    text += site + (eqno ? `(${squeeze(eqno)})` : '')
+    return marks.join('') + display(t.content, eqno)
+  }
 
   const label = (anchor: string | null | undefined) => {
     if (!anchor || labels.has(anchor)) return ''
@@ -209,7 +311,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
       switch (t.type) {
         case 'text':
         case 'text_special':
-          out += escapeText(t.content)
+          out += words(t.content)
           break
         case 'softbreak':
           out += '\n'
@@ -218,13 +320,13 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
           out += '\\newline\n'
           break
         case 'code_inline':
-          out += `\\texttt{${escapeText(t.content).replace(/-(?=-)/g, '-{}')}}`
+          out += atom(t.content, `\\texttt{${escapeText(t.content).replace(/-(?=-)/g, '-{}')}}`)
           break
         case 'math_inline':
-          out += `$${formula(t.content)}$`
+          out += atom(formulaText?.(t) ?? '', `$${formula(t.content)}$`)
           break
         case 'math_inline_double':
-          out += `\n${display(t.content)}\n`
+          out += `${closeAll()}\n${displayed(t)}\n`
           break
         case 'strong_open':
           out += '\\textbf{'
@@ -263,11 +365,18 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
           throw new Error(`no LaTeX for the inline token "${t.type}"`)
       }
     }
-    return out.replace(/\n{2,}/g, '\n')
+    return (out + closeAll()).replace(/\n{2,}/g, '\n')
   }
 
   const plainInline = (children: readonly Token[] | null) =>
     plainText((children ?? []).map((t) => (t.type === 'math_inline' ? t.content.replace(/\\[,;:! ]/g, ' ') : t.content)).join(''))
+
+  /** The argument of a heading command. Marks stay out of the table of contents and the page heads. */
+  function headingTex(children: readonly Token[] | null): string {
+    const tex = inline(children)
+    const plain = bookmarked(tex.replace(/\\flab(?:from|to)\{\d+\}\{\d+\}/g, ''), plainInline(children))
+    return tex.includes('\\flabfrom') ? `[{${plain}}]{${tex}}` : `{${plain}}`
+  }
 
   /** Blocks up to the token `close` at the current nesting, which is consumed. */
   function blocks(close?: string): Block[] {
@@ -293,12 +402,12 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
         const children = tokens[pos]!.children
         pos += 2
         const command = { h1: '\\section', h2: '\\section', h3: '\\subsection' }[t.tag] ?? '\\paragraph'
-        return { kind: 'other', tex: `${command}{${bookmarked(inline(children), plainInline(children))}}${label(t.attrGet('id'))}` }
+        return { kind: 'other', tex: `${command}${headingTex(children)}${label(t.attrGet('id'))}` }
       }
       case 'math_block':
-        return { kind: 'display', tex: display(t.content) }
+        return { kind: 'display', tex: displayed(t) }
       case 'math_block_eqno':
-        return { kind: 'display', tex: display(t.content, t.info) }
+        return { kind: 'display', tex: displayed(t, t.info) }
       case 'bullet_list_open':
         return { kind: 'other', tex: list('itemize', '', 'bullet_list_close') }
       case 'ordered_list_open': {
@@ -311,6 +420,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
         return { kind: 'other', tex: table() }
       case 'fence':
       case 'code_block':
+        text += squeeze(t.content)
         return {
           kind: 'other',
           tex: `\\begin{flushleft}\\ttfamily\\small\n${t.content.trimEnd().split('\n').map((l) => escapeText(l).replace(/ /g, '~').replace(/-(?=-)/g, '-{}') || '~').join('\\\\{}\n')}\n\\end{flushleft}`,
@@ -376,7 +486,13 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
   function environment(kind: keyof typeof ENVIRONMENTS, t: Token): Block | null {
     const { label: title, numbered } = ENVIRONMENTS[kind]
     const name = t.info.trim().slice(kind.length).trim()
+    // The site shows "Theorem 5 (Fermat)." here; names carry no marks.
+    if (numbered) boxes++
+    text += squeeze(`${title}${numbered ? boxes : ''}${name ? '(' : ''}`)
+    active = []
     const nameTex = name ? inline(md.parseInline(name, {})[0]?.children ?? null) : ''
+    active = passages
+    text += `${name ? ')' : ''}${kind === 'solution' ? '' : '.'}`
     const anchor = name ? label(`${kind}-${slugify(name)}`) : ''
     // Labels are numbered in source order, so a solution finds the exercise before it.
     if (kind === 'exercise') exercises++
@@ -405,5 +521,5 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
   }
 
   const body = joinBlocks(blocks())
-  return { body, solutions: solutions.join('\n\n'), figures }
+  return { body, solutions: solutions.join('\n\n'), figures, text, marked: new Set(pieces.keys()) }
 }

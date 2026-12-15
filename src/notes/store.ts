@@ -31,6 +31,7 @@ if (typeof window !== 'undefined')
     if (e.key === KEY) data.value = read()
   })
 
+export const allNotes = computed(() => data.value)
 export const highlights = computed(() => data.value.highlights)
 export const moduleNotes = computed(() => data.value.notes)
 /** Ids of the modules the reader has marked as read. */

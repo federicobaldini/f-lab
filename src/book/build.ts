@@ -1,5 +1,6 @@
 /** Builds the PDF of a book in the browser: figures, LaTeX source, typesetting. */
 import * as Comlink from 'comlink'
+import type { NotesData } from '@/notes/model'
 import { moduleById } from '@/registry'
 import { bookTex, defaultTitle, loadSources, logError } from './document'
 import { captureFigures } from './figures'
@@ -13,11 +14,13 @@ export interface BuildOptions {
   /** Empty: chosen from the contents. */
   title: string
   figures: boolean
+  /** The reader's notes, printed in the margins; null to leave them out. */
+  notes: NotesData | null
   signal: AbortSignal
   progress: (message: string) => void
 }
 
-export async function buildPdf({ parts, title, figures, signal, progress }: BuildOptions): Promise<Blob> {
+export async function buildPdf({ parts, title, figures, notes, signal, progress }: BuildOptions): Promise<Blob> {
   const ids = parts.flatMap((p) => p.modules)
   const worker = new Worker(new URL('./tex.worker.ts', import.meta.url), { type: 'module', name: 'tex' })
   const stopped = new Promise<never>((_, reject) => {
@@ -37,7 +40,7 @@ export async function buildPdf({ parts, title, figures, signal, progress }: Buil
       ? await captureFigures(ids, signal, (n) => progress(`Drawing the figures: chapter ${n} of ${ids.length}, ${moduleById.get(ids[n - 1]!)!.title}`))
       : null
     progress('Writing the LaTeX source')
-    const source = bookTex(parts, title.trim() || defaultTitle(parts), sources, captured?.figures ?? null)
+    const source = bookTex(parts, title.trim() || defaultTitle(parts), sources, captured?.figures ?? null, notes)
 
     progress('Loading LaTeX')
     await Promise.race([engine, stopped])

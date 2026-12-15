@@ -6,6 +6,8 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { type BookPart, readingOrder, withPrerequisites } from '@/book/order'
+import { countNotes } from '@/notes/model'
+import { allNotes } from '@/notes/store'
 import { DOMAINS, type DomainId, moduleById, modules, type SubjectEntry, subjectById, subjects } from '@/registry'
 
 document.title = 'Book · f-lab'
@@ -21,6 +23,8 @@ const selected = ref(new Set<string>())
 const addPrerequisites = ref(true)
 const title = ref('')
 const withFigures = ref(true)
+/** Off at first: a book may be meant for someone else. */
+const withNotes = ref(false)
 
 function toggle(ids: string[], on: boolean) {
   const next = new Set(selected.value)
@@ -41,6 +45,7 @@ const parts = computed(() => {
     chapters: p.modules.map((id) => ({ id, number: ++chapter, title: moduleById.get(id)!.title, added: !selected.value.has(id) })),
   }))
 })
+const noteCount = computed(() => countNotes(allNotes.value, chosen.value))
 const added = computed(() => chosen.value.size - selected.value.size)
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
@@ -65,6 +70,7 @@ async function build() {
       parts: parts.value,
       title: title.value,
       figures: withFigures.value,
+      notes: withNotes.value && noteCount.value ? allNotes.value : null,
       signal: controller.signal,
       progress: (message) => (status.value = message),
     })
@@ -141,6 +147,16 @@ onBeforeUnmount(() => {
             <input v-model="withFigures" type="checkbox" />
             <span>Include the figures</span>
           </label>
+          <label class="book-option">
+            <input v-model="withNotes" type="checkbox" :disabled="!noteCount" />
+            <span>
+              Include my notes
+              <span class="muted">({{ noteCount ? `${noteCount}, in the margins` : 'none on these modules' }})</span>
+            </span>
+          </label>
+          <p class="muted book-hint">
+            Highlights and comments go beside the text, module notes at the end of each chapter. Export or import them on the <RouterLink to="/notes">Notes</RouterLink> page.
+          </p>
           <p class="book-actions">
             <button v-if="!job" type="button" class="btn book-build" @click="build">Build PDF</button>
             <button v-else type="button" class="btn" @click="job.abort()">Cancel</button>

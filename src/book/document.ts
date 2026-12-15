@@ -1,7 +1,9 @@
 /** The LaTeX document of the book: title pages, parts, chapters. Runs in the browser and in the command-line tool. */
+import type { NotesData } from '@/notes/model'
 import { DOMAINS, moduleById, type ModuleEntry, type Reference, subjectById } from '@/registry'
 import { createParser } from '../../build/markdown'
-import { type CaptionNode, captionTex, chapterTex, escapeText, href, macroDefinitions, plainText, titleTex } from './latex'
+import { type CaptionNode, captionTex, type ChapterOptions, chapterTex, escapeText, href, macroDefinitions, plainText, titleTex } from './latex'
+import { annotate, type ChapterNotes } from './notes'
 import type { BookPart } from './order'
 import preamble from './preamble.tex?raw'
 
@@ -42,12 +44,13 @@ export async function loadSources(ids: readonly string[]): Promise<Map<string, s
   return new Map(await Promise.all(ids.map(async (id) => [id, await sourceFiles[`/content/${id}/index.md`]!()] as const)))
 }
 
-/** The complete LaTeX source. `figures` is null for a book without printed figures. */
+/** The complete LaTeX source. `figures` is null for a book without printed figures, `notes` for one without the reader's notes. */
 export function bookTex(
   parts: readonly BookPart[],
   title: string,
   sources: ReadonlyMap<string, string>,
   figures: ReadonlyMap<string, readonly BookFigure[]> | null,
+  notes: NotesData | null = null,
 ): string {
   const md = createParser()
   const included = new Set(parts.flatMap((p) => p.modules))
@@ -60,13 +63,15 @@ export function bookTex(
     return tex`\hyperref[${anchor ? `${id}:${anchor}` : label(id)}]{${text}} (Ch.~\ref{${label(id)}})`
   }
 
+  let noteNumber = 0
   const chapter = (m: ModuleEntry) => {
     const printed = figures?.get(m.id)
     const source = sources.get(m.id)
     if (source === undefined) throw new Error(`${m.id}: the text is missing`)
-    let result
-    try {
-      result = chapterTex(md, source, {
+    let annotated: ChapterNotes
+    const convert = (marks?: Pick<ChapterOptions, 'formulaText' | 'passages'>) =>
+      chapterTex(md, source, {
+        ...marks,
         id: m.id,
         link,
         figure: (k, component) => {
@@ -75,9 +80,12 @@ export function bookTex(
           return tex`\flabfigure{${printed[k].file}}{${captionTex(printed[k].caption).trim()}}`
         },
       })
+    try {
+      annotated = notes ? annotate(md, m.id, source, notes, () => ++noteNumber, convert) : { chapter: convert(), margin: '', end: '' }
     } catch (e) {
       throw new Error(`${m.id}: ${e instanceof Error ? e.message : e}`, { cause: e })
     }
+    const { chapter: result, margin, end } = annotated
     if (printed && printed.length !== result.figures) throw new Error(`${m.id}: ${result.figures} figures in the text, ${printed.length} printed`)
 
     const builds = m.prerequisites.map((p) => {
@@ -86,6 +94,7 @@ export function bookTex(
     })
     return [
       tex`\chapter{${titleTex(m.title)}}\label{${label(m.id)}}`,
+      margin,
       tex`{\small\itshape ${escapeText(m.summary)}\par}`,
       tex`{\small\raggedright ${builds.length ? `\\textbf{Builds on:} ${builds.join('; ')}.\\\\` : ''}\textbf{Interactive version:} ${href(site(`/${m.id}`), tex`\nolinkurl{${site(`/${m.id}`)}}`)}\par}`,
       result.body,
@@ -96,6 +105,7 @@ ${result.solutions}`,
 \begin{enumerate}
 ${m.references.map((r) => `\\item{} ${reference(r)}`).join('\n')}
 \end{enumerate}`,
+      end,
     ]
       .filter(Boolean)
       .join('\n\n')
@@ -119,7 +129,7 @@ ${macroDefinitions()}
 \\author{}
 \\date{\\today}
 \\lowertitleback{\\small Text: f-lab, ${href(SITE, tex`\nolinkurl{${SITE}}`)}, licensed under ${href(LICENSE, 'Creative Commons Attribution 4.0 International')} (CC BY 4.0).
-Figures are printed in their initial state; the captions describe the interactive versions on the site.}
+Figures are printed in their initial state; the captions describe the interactive versions on the site.${notes ? ' The marked passages, the notes in the margins and the sections \\emph{My notes} are by the reader, not part of f-lab.' : ''}}
 
 \\begin{document}
 \\frontmatter

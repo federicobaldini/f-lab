@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path'
 import { type BookFigure, bookTex, defaultTitle, loadSources, logError } from '../src/book/document'
 import { readingOrder, withPrerequisites } from '../src/book/order'
+import { countNotes, type NotesData } from '../src/notes/model'
 import { moduleById, modules } from '../src/registry'
 import { printFigures } from './book-figures'
 import { findChrome, which } from './chrome'
@@ -18,6 +19,8 @@ export interface BookOptions {
   prerequisites?: boolean
   title?: string
   figures?: boolean
+  /** The reader's notes, printed in the margins. */
+  notes?: NotesData
 }
 
 export interface BookResult {
@@ -57,6 +60,7 @@ export async function buildBook(options: BookOptions, env: { origin: string; out
   const parts = readingOrder(selected, modules)
   const ids = parts.flatMap((p) => p.modules)
   const warnings: string[] = []
+  if (options.notes && !countNotes(options.notes, ids)) warnings.push('The notes file has no notes on these modules.')
 
   // A clean folder: files of an earlier selection must not survive.
   for (const f of ['book.tex', 'book.pdf', 'figures']) rmSync(join(env.outDir, f), { recursive: true, force: true })
@@ -73,7 +77,7 @@ export async function buildBook(options: BookOptions, env: { origin: string; out
 
   progress('Writing the LaTeX source')
   const file = join(env.outDir, 'book.tex')
-  writeFileSync(file, bookTex(parts, options.title?.trim() || defaultTitle(parts), await loadSources(ids), figures))
+  writeFileSync(file, bookTex(parts, options.title?.trim() || defaultTitle(parts), await loadSources(ids), figures, options.notes ?? null))
 
   const command = which('latexmk')
   if (!command || !which('pdflatex')) {

@@ -110,6 +110,12 @@ export function mergeNotes(a: NotesData, b: NotesData): NotesData {
   return { version: 1, highlights: [...byId.values()].sort((x, y) => x.created - y.created), notes, read }
 }
 
+/** How many notes the given modules have. */
+export function countNotes(notes: NotesData, modules: Iterable<string>): number {
+  const ids = new Set(modules)
+  return notes.highlights.filter((h) => ids.has(h.module)).length + Object.keys(notes.notes).filter((id) => ids.has(id)).length
+}
+
 export const newId = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
     ? crypto.randomUUID()

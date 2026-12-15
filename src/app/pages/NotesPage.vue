@@ -106,7 +106,7 @@ function remove(h: Highlight) {
     <p class="notes-status muted" role="status">
       <template v-if="message">{{ message }}</template>
       <template v-else-if="!saved">This browser is not saving notes right now. Export them so they are not lost.</template>
-      <template v-else>Notes and read marks are kept in this browser only. Export them to keep a copy or to move them to another device.</template>
+      <template v-else>Notes and read marks are kept in this browser only. Export them to keep a copy or to move them to another device. The <RouterLink to="/book">Book</RouterLink> page can print them with the modules.</template>
     </p>
 
     <p v-if="!total" class="empty-state">

@@ -11,6 +11,7 @@
  *   --only         only the modules given, without their prerequisites
  *   --list         print the reading order and stop
  *   --no-figures   links instead of figures (faster, needs no Chrome)
+ *   --notes FILE   add your notes to the chapters (a file exported from the Notes page)
  *   --title TEXT   title of the book
  *   --out DIR      output folder (default: dist-book)
  *
@@ -33,6 +34,7 @@ try {
       only: { type: 'boolean' },
       list: { type: 'boolean' },
       'no-figures': { type: 'boolean' },
+      notes: { type: 'string' },
       title: { type: 'string' },
       out: { type: 'string', default: 'dist-book' },
       help: { type: 'boolean', short: 'h' },
@@ -49,6 +51,7 @@ if (values.help || (!values.all && !positionals.length)) {
 }
 
 const outDir = resolve(values.out)
+const notesFile = values.notes && resolve(values.notes)
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
 const server = await createServer({ logLevel: 'error', server: { port: 5290, host: '127.0.0.1', open: false } })
 try {
@@ -64,12 +67,14 @@ try {
       for (const id of part.modules) console.log(`${String(++n).padStart(4)}. ${titles.get(id)}`)
     }
   } else {
+    const { readExport } = await server.ssrLoadModule('/src/notes/model.ts')
+    const notes = notesFile && readExport(readFileSync(notesFile, 'utf8'))
     await server.listen()
     const { buildBook } = await server.ssrLoadModule('/build/book.ts')
     const tty = process.stdout.isTTY
     let last = ''
     const result = await buildBook(
-      { modules: selected, prerequisites: !values.only, title: values.title, figures: !values['no-figures'] },
+      { modules: selected, prerequisites: !values.only, title: values.title, figures: !values['no-figures'], notes },
       { origin: server.resolvedUrls.local[0], outDir },
       (message) => {
         const step = message.replace(/\d+ of /, '')
