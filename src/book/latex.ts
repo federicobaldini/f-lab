@@ -23,7 +23,7 @@ const SPECIAL: Record<string, string> = {
   '~': '\\textasciitilde{}',
   '^': '\\textasciicircum{}',
   '"': '\\textquotedbl{}',
-  '`': '\\textasciigrave{}',
+  '`': '\\`{}', // the text font has no \textasciigrave
   '\u00a0': '~',
   '\u2009': '\\,',
   '\u202f': '\\,',
