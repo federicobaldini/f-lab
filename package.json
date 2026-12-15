@@ -19,7 +19,8 @@
     "test:rust": "cargo test --workspace",
     "check": "npm run wasm && npm run typecheck && npm run test && npm run test:rust && vite build",
     "new-module": "node scripts/new-module.mjs",
-    "next-module": "node scripts/next-module.mjs"
+    "next-module": "node scripts/next-module.mjs",
+    "book": "npm run wasm && node scripts/book.mjs"
   },
   "dependencies": {
     "comlink": "^4.4.2",
