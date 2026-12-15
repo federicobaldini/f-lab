@@ -60,7 +60,8 @@
   \edef\x{\endgroup\write\@auxout{\string#1{#2}{#3}{\noexpand\number\ReadonlyShipoutCounter}%
     {\noexpand\number\pdflastxpos sp}{\noexpand\number\pdflastypos sp}{\the\dimexpr#4}{\the\dimexpr#5}}}\x}
 \newcommand{\flabfrom}[2]{\leavevmode
-  \ifinner\else\vadjust pre{\flab@save\flabposline{#1}{#2}{\@totalleftmargin}{\linewidth}}\fi
+  % After the line, not before it (\vadjust pre): there the page could break between a heading and its text.
+  \ifinner\else\vadjust{\flab@save\flabposline{#1}{#2}{\@totalleftmargin}{\linewidth}}\fi
   \flab@save\flabposfrom{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
 \newcommand{\flabto}[2]{\flab@save\flabposto{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
 % Before \flabdisplay: the whole formula is (part of) a passage.
