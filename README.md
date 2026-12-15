@@ -31,6 +31,7 @@ f-lab is a library of rigorous, interactive explanations of mathematics, physics
 - **Rigour.** Definitions, theorems and proofs are written out in full. Numerical claims in the text are covered by unit tests.
 - **Prerequisite graph.** Each module lists what it depends on, and the knowledge graph shows the whole map.
 - **Reader tools.** Highlights, comments and reading progress are stored in your browser and can be exported as JSON. An index of terms helps you find where an idea is defined.
+- **Printable.** Choose modules on the *Book* page to typeset them with LaTeX, in your browser, as one PDF whose chapters follow the prerequisites.
 - **Fast.** Prose math is rendered with KaTeX at build time. Each module is a separate lazy chunk. Heavy numerics, such as per-pixel phase portraits, run in Rust compiled to WebAssembly inside a Web Worker.
 
 ## Status
@@ -47,6 +48,18 @@ npm install
 npm run dev        # builds the Rust/WASM crates on first run, then starts Vite
 npm run check      # WASM build, type check, Vitest, cargo test, production build
 ```
+
+## Printing a book
+
+The *Book* page builds the PDF in the browser, with no server: pdfTeX runs as WebAssembly, and the figures are included as images. The same book can be built on the command line, with vector figures:
+
+```bash
+npm run book -- math/number-theory           # a subject, with the modules it depends on
+npm run book -- --all --title "Mathematics"  # everything that is written
+npm run book -- math/number-theory --list    # only show the reading order
+```
+
+The result is `dist-book/book.pdf`, next to its LaTeX source. This needs a LaTeX installation with `latexmk` (TeX Live or MacTeX) and Chrome or Chromium to print the figures.
 
 ## Project layout
 
@@ -70,7 +83,8 @@ Corrections are welcome: a wrong sign, a gap in a proof, or a figure that misbeh
 
 ## License
 
-The project uses two licenses:
+The project uses two licenses, and includes third-party files with their own:
 
-- **Code** (everything outside `content/` and `docs/`, including `src/`, `crates/`, `build/`, `scripts/`, `templates/`, and the `.vue` and `.ts` files inside `content/`): [MIT](LICENSE).
+- **Code** (everything outside `content/`, `docs/` and `vendor/`, including `src/`, `crates/`, `build/`, `scripts/`, `templates/`, and the `.vue` and `.ts` files inside `content/`): [MIT](LICENSE).
 - **Text and educational content** (the `index.md` files in `content/`, and `docs/`): [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (CC BY 4.0). You may share and adapt it, as long as you credit f-lab and link to the license.
+- **TeX engine, macros and fonts** (`vendor/pdftex/`): the GNU GPL, the LaTeX Project Public License and others, listed in [vendor/pdftex/README.md](vendor/pdftex/README.md).

@@ -17,6 +17,7 @@ Node ≥ 22.12 is required (see `.nvmrc`).
 | `npm test` | Vitest only (includes the registry integrity test) |
 | `npm run new-module -- <domain>/<subject>/<topic> ["Title"]` | scaffold a module from `templates/module/` |
 | `npm run next-module [-- N]` | rank the planned modules whose prerequisites are all written (what `/new-module` with no argument proposes) |
+| `npm run book -- <id>… [--only] [--list]` | print modules, subjects or a domain as one LaTeX book in `dist-book/book.pdf` (needs LaTeX and Chrome) |
 | `npm run wasm -- --force` | rebuild all WASM crates |
 
 ## Layout
@@ -33,9 +34,12 @@ src/viz/complex/ DomainColoring (phase portraits rendered in a worker by the com
 src/numerics/    tested TS numerics (complex arithmetic, Wirtinger derivatives, quadrature, winding numbers)
 src/registry/    content discovery + prerequisite-graph validation
 src/notes/       reader highlights, comments and module notes (localStorage, JSON export)
+src/book/        the printed book: reading order, Markdown → LaTeX, figure capture, pdfTeX in a worker
 src/glossary/    term index search and find-in-page; the index is built by build/term-index.ts
 crates/<name>/   Rust crates; any crate with crate-type "cdylib" is built to src/wasm/<name>/ (git-ignored)
 build/markdown.ts  Markdown pipeline (KaTeX at build time, ::: environments)
+build/book*.ts   `npm run book`: the same LaTeX, with vector figures from headless Chrome and the local LaTeX
+vendor/pdftex/   third-party pdfTeX (WASM), macros and fonts; not MIT, see its README before changing the preamble
 docs/            architecture and the module authoring guide
 ```
 

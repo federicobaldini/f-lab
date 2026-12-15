@@ -41,6 +41,17 @@ crates/<name> ──(wasm-pack, scripts/build-wasm.mjs)──► src/wasm/<name>
 - **Graph views** (`/graph`, `/graph/subjects`) share their filters through the query string (`src/app/graph/useGraphQuery.ts`). Both use the layered layout in `src/registry/layout.ts`: longest-path layers with late roots pulled right, virtual nodes for long edges, barycentre sweeps, and transitive reduction of the drawn edges. The subject map collapses module prerequisites into weighted links between subjects and breaks the rare cycles before layout.
 - **The index** (`/index`) is built from the parsed Markdown, not from word counts. Its terms are bold text (inside definition boxes, the defined term), box names, headings, and module titles and tags. Every paragraph is kept too, so a search also lists the paragraphs that mention a word. Stopwords and words under three letters are not searched. Writing `**term**` inside a `::: definition` is what puts a term in the index as *defined*.
 
+## The printed book
+
+The *Book* page builds the PDF entirely in the browser (`src/book/build.ts`), and `npm run book` builds it with the LaTeX and the Chrome of your computer (`build/book.ts`). Both use the same order and the same LaTeX source (`src/book/document.ts`):
+
+1. **Order** (`src/book/order.ts`): a topological order of the selected modules that changes subject as rarely as possible. Subjects that can be finished without interruption come first, then those that rest on fewer modules of other subjects. A subject is split, and later *continued*, only when the prerequisites force it. Each run of a subject is a part, each module a chapter.
+2. **Figures**: the page `/book/figures` mounts the modules one at a time and shows each figure alone, in its initial state. Captions are read from the page and set by LaTeX. Every figure component must have one `.figure` root (which `Figure` provides), because figures are matched to the text by order.
+   - In the browser, the page runs in a hidden frame and draws each figure to a PNG through an SVG `foreignObject` (`src/book/capture.ts`).
+   - On the command line, headless Chrome prints each figure to a vector PDF (`build/book-figures.ts`, `build/chrome.ts`).
+3. **Text** (`src/book/latex.ts`): the Markdown tokens of the site become LaTeX. The shared KaTeX macros are exported as LaTeX commands. Box numbers match the site ("Theorem 5" is "Theorem 12.5" in chapter 12), and solutions move to the end of the chapter. A construct or character without a translation is an error, and a test translates all the content.
+4. **Typesetting**, with the preamble in `src/book/preamble.tex`: pdfTeX compiled to WebAssembly, in a worker (`src/book/tex.worker.ts`), or the local `latexmk`. Formulas wider than the page are scaled to fit. The browser has only the packages and fonts in `vendor/pdftex/`; its README explains how to add more.
+
 ## Hosting
 
 `npm run build` produces a static site in `dist/` and can be deployed on any static host. `public/_redirects` gives SPA fallback on Cloudflare Pages and Netlify. On GitHub Pages, set `base` in `vite.config.ts` and add a 404 fallback.
