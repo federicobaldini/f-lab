@@ -171,6 +171,7 @@
       \ifdim\flab@val{t\flab@k}<\@tempdima\@tempdima=\flab@val{t\flab@k}\relax\fi
       \flab@set{t\flab@k}{\the\@tempdima}%
       \advance\@tempdima-\dimexpr\flab@height\flab@k+\flabnotesep\relax}%
+    \def\flab@reach{-\maxdimen}\def\flab@lane{0}%
     \@tempdima=\flab@bottom \advance\flab@i\@ne % and back up from the foot of the page
     \@whilenum\flab@i>\@ne\do{\advance\flab@i\m@ne\edef\flab@k{#1\the\flab@i}%
       \advance\@tempdima\flab@height\flab@k
@@ -185,11 +186,23 @@
   \else
     \edef\flab@in{\the\dimexpr\flab@right+\flabnotegap}\edef\flab@edge{\the\flab@right}\edef\flab@nx{\the\dimexpr\flab@in+3pt}%
   \fi
-  \edef\flab@mid{\the\dimexpr(\flab@in+\flab@edge)/2}%
   \edef\flab@b{\the\dimexpr\flab@t-\flab@height\flab@k}\edef\flab@c{\the\dimexpr\flab@t-5pt}%
-  \draw[flabcord,line width=.8pt](\flab@in,\flab@t)--(\flab@in,\flab@b);
-  \draw[flabcord,line width=.6pt](\flab@in,\flab@c)..controls(\flab@mid,\flab@c)and(\flab@mid,\flab@y)..(\flab@edge,\flab@y)--(\flab@x,\flab@y);
-  \path[fill=flabcord](\flab@x,\flab@y)circle[radius=.9pt];
+  % The cord is a trace: straight runs and round corners. Where the upright runs of two cords would
+  % meet, each takes a lane of its own, in the order in which they do not cross.
+  \ifdim\flab@c<\flab@y\relax
+    \edef\flab@lo{\flab@c}\edef\flab@hi{\flab@y}\def\flab@start{\flab@edge}\def\flab@end{\flab@in}%
+  \else
+    \edef\flab@lo{\flab@y}\edef\flab@hi{\flab@c}\def\flab@start{\flab@in}\def\flab@end{\flab@edge}%
+  \fi
+  \ifdim\flab@lo<\dimexpr\flab@reach+2pt\relax
+    \ifnum\flab@lane<3 \edef\flab@lane{\number\numexpr\flab@lane+1}\fi
+  \else\def\flab@lane{0}\fi
+  \ifdim\flab@hi>\flab@reach\relax\edef\flab@reach{\flab@hi}\fi
+  \edef\flab@mid{\the\dimexpr\flab@start+(\flab@end-\flab@start)*(10+3*\flab@lane)/20}%
+  \edef\flab@r{\the\dimexpr(\flab@hi-\flab@lo)/2}\ifdim\flab@r>3pt \def\flab@r{3pt}\fi
+  \draw[flabcord,line width=.8pt,line cap=round](\flab@in,\flab@t)--(\flab@in,\flab@b);
+  \draw[flabcord,line width=.8pt,rounded corners=\flab@r](\flab@in,\flab@c)--(\flab@mid,\flab@c)--(\flab@mid,\flab@y)--(\flab@x,\flab@y);
+  \path[fill=flabcord](\flab@x,\flab@y)circle[radius=1.3pt];
   \node[anchor=north west,inner sep=0pt,outer sep=0pt]at(\flab@nx,\flab@t){\box\flab@box\flab@k};}
 
 \AddToHook{shipout/foreground}{%
