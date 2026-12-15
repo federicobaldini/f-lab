@@ -114,12 +114,18 @@ const elementOf = (n: Node) => (n.nodeType === Node.ELEMENT_NODE ? (n as Element
 
 /** Map offsets of a selection, widened to whole formulas and trimmed of white space. */
 export function selectionOffsets(map: TextMap, range: Range): [number, number] {
+  const r = widened(range)
+  return trimmed(map.text, offsetAt(map, r.startContainer, r.startOffset), offsetAt(map, r.endContainer, r.endOffset))
+}
+
+/** The range with the formulas it starts or ends in taken whole. */
+function widened(range: Range): Range {
   const r = range.cloneRange()
   const startFormula = elementOf(r.startContainer)?.closest(FORMULA)
   const endFormula = elementOf(r.endContainer)?.closest(FORMULA)
   if (startFormula) r.setStartBefore(startFormula)
   if (endFormula) r.setEndAfter(endFormula)
-  return trimmed(map.text, offsetAt(map, r.startContainer, r.startOffset), offsetAt(map, r.endContainer, r.endOffset))
+  return r
 }
 
 /** The formulas under root that a highlight's range covers (selections are widened to whole formulas). */
@@ -134,7 +140,7 @@ export function formulasIn(root: Element, range: Range): Element[] {
 /** The passage as HTML for the notes page: formulas kept, everything that is not prose removed. */
 export function passageHtml(range: Range): string {
   const box = document.createElement('div')
-  box.append(range.cloneContents())
+  box.append(widened(range).cloneContents())
   box.querySelectorAll(NOT_PROSE).forEach((el) => el.remove())
   box.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
   return box.innerHTML.length <= 50_000 ? box.innerHTML : ''
