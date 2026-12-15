@@ -1,0 +1,18 @@
+% Uses fonts and symbols beyond today's content, so that the packed TeX files (files.txt) also serve
+% future modules. Compiled after src/book/preamble.tex; see README.md.
+\begin{document}
+\newcommand{\sample}{Aa \textbf{Bb} \textit{Cc} \textbf{\textit{Dd}} \textsl{Ee} \textsc{Ff} \textbf{\textsl{Gg}} }
+\sample {\sffamily\sample} {\ttfamily\sample}
+{\tiny\sample} {\scriptsize\sample} {\footnotesize\sample} {\small\sample} {\large\sample} {\Large\sample} {\LARGE\sample} {\Huge\sample}
+\texteuro\ \textdegree\ \textmu\ \textonehalf\ \textdagger\ \textbullet\ \textquotesingle\ \textregistered\ \texttrademark
+ąćęłńóśźż čďěňřšťž őű ğış åøæœß ÀÉÎÕÜ «» „“ § ¶
+\newcommand{\mathsample}{ABC abc 0123 \mathrm{Ab} \mathbf{Ab} \mathit{Ab} \mathsf{Ab} \mathtt{Ab} \mathcal{AB} \mathscr{AB} \mathfrak{Ab} \mathbb{AB}
+  \boldsymbol{\alpha\beta\Gamma\nabla AB} \bm{x} \Gamma\Delta\Omega \alpha\varepsilon\vartheta\varpi\varrho\varsigma
+  \hbar\ell\wp\imath\jmath\aleph\beth \leqslant\geqslant\lesssim\gtrsim\subsetneq\supsetneq\nsubseteq\nmid\nparallel\ntriangleleft
+  \hookrightarrow\twoheadrightarrow\rightleftharpoons\rightsquigarrow\longmapsto\Longleftrightarrow\upuparrows\nrightarrow
+  \oplus\otimes\odot\ltimes\rtimes\boxplus\bigstar\blacksquare\square\lozenge\checkmark\complement\therefore\because\models\vDash\Vdash}
+$\mathsample$ {\Large$\mathsample$} {\footnotesize$\mathsample$} {\boldmath$ABC\alpha\sum\int\mathcal{A}$}
+\[ \sum\prod\coprod\int\iint\iiint\oint\bigcup\bigoplus\bigotimes\bigwedge \Biggl(\frac{a}{b}\Biggr) \Biggl\{\sqrt[3]{\frac{1}{\frac{1}{2}}}\Biggr\}
+  \widehat{abc}\widetilde{abc}\overbrace{a+b}^{n}\underbrace{a+b}_{n}\overrightarrow{AB}\overleftarrow{AB}\xrightarrow[a]{b}\xleftarrow{c}
+  \left\lVert\begin{matrix}a\\b\\c\\d\end{matrix}\right\rVert \left\lfloor\frac{1}{2}\right\rceil \left\langle\frac{1}{2}\right\rangle \]
+\end{document}
