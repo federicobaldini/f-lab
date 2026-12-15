@@ -1,7 +1,7 @@
 /**
  * Integer arithmetic for number-theory models: the division theorem, gcd and Bézout coefficients,
  * residues, inverses and powers modulo n, primality and factorisation by trial division, Euler's φ,
- * multiplicative orders, primitive roots and discrete logarithms.
+ * multiplicative orders, primitive roots and discrete logarithms, Fibonacci numbers.
  * All inputs are safe integers (|n| < 2^53); products modulo n go through BigInt when they could
  * exceed 2^53. Pure logic, no Vue.
  */
@@ -182,4 +182,11 @@ export function discreteLog(a: number, g: number, n: number): number | null {
     x = mod(x * g, n)
   }
   return null
+}
+
+/** Fibonacci numbers F_0 = 0, F_1 = 1, F_{k+1} = F_k + F_{k−1}. */
+export function fibonacci(k: number): number {
+  let [f0, f1] = [0, 1]
+  for (let j = 0; j < k; j++) [f0, f1] = [f1, f0 + f1]
+  return f0
 }

@@ -6,7 +6,7 @@
 import { extendedGcd } from '@/numerics/integers'
 import { primesUpTo } from '@/numerics/primes'
 
-export { divMod, euclidSteps, type EuclidStep, extendedGcd, factorize, gcd, isPrime } from '@/numerics/integers'
+export { divMod, euclidSteps, type EuclidStep, extendedGcd, factorize, fibonacci, gcd, isPrime } from '@/numerics/integers'
 
 /** An axis-parallel square [x, x+size] × [y, y+size], tagged with the Euclid step that cut it off. */
 export interface TileSquare {
@@ -81,15 +81,6 @@ export function sieve(N: number): Int32Array {
     for (let m = p * p; m <= N; m += p) if (crossedBy[m] === 0) crossedBy[m] = p
   }
   return crossedBy
-}
-
-
-
-/** Fibonacci numbers F_0 = 0, F_1 = 1, F_{k+1} = F_k + F_{k−1}. */
-export function fibonacci(k: number): number {
-  let [f0, f1] = [0, 1]
-  for (let j = 0; j < k; j++) [f0, f1] = [f1, f0 + f1]
-  return f0
 }
 
 /** Elements of the monoid H = {1, 5, 9, 13, …} = 1 + 4ℕ that are irreducible in H (not a product of two elements of H other than 1). */

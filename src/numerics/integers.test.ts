@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discreteLog, divisors, divMod, euclidSteps, extendedGcd, factorize, gcd, inverseMod, isPrime, isPrimitiveRoot, isqrt, isSquare, leastPrimitiveRoot, mod, mulMod, multiplicativeOrder, phi, powMod, primeDivisors, units } from './integers'
+import { discreteLog, divisors, divMod, euclidSteps, extendedGcd, factorize, fibonacci, gcd, inverseMod, isPrime, isPrimitiveRoot, isqrt, isSquare, leastPrimitiveRoot, mod, mulMod, multiplicativeOrder, phi, powMod, primeDivisors, units } from './integers'
 
 describe('integer arithmetic', () => {
   it('divMod gives 0 ≤ r < |b| for every sign', () => {
@@ -101,5 +101,12 @@ describe('integer square roots', () => {
   it('isSquare recognises squares only', () => {
     expect([0, 1, 4, 9, 1681].every(isSquare)).toBe(true)
     expect([2, 3, 8, 1680, -4, 2.25].some(isSquare)).toBe(false)
+  })
+})
+
+describe('Fibonacci numbers', () => {
+  it('starts 0, 1, 1, 2, 3, 5, 8 and satisfies Cassini’s identity', () => {
+    expect([0, 1, 2, 3, 4, 5, 6].map(fibonacci)).toEqual([0, 1, 1, 2, 3, 5, 8])
+    for (let n = 1; n <= 30; n++) expect(fibonacci(n - 1) * fibonacci(n + 1) - fibonacci(n) ** 2).toBe((-1) ** n)
   })
 })
