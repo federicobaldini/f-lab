@@ -77,9 +77,10 @@ describe('annotate', () => {
 
   it('marks a passage piece by piece and puts its comment in the margin', () => {
     const { chapter, margin, end } = run([highlight({ quote: 'two three x2 four.\ny\nTheorem 1 (Name).\nFive', comment: 'why $x$?' })])
-    expect(chapter.body).toContain('One \\emph{\\flabfrom{1}{1}two} three $x^2$ four.\\flabto{1}{1}')
+    expect(chapter.body).toContain('One \\emph{\\flabfrom{1}{1}two} \\flabat{1}{1}three \\flabat{1}{1}$x^2$ \\flabat{1}{1}four.\\flabto{1}{1}')
     expect(chapter.body).toContain('\\flabmarkdisplay{1}{2}\\flabdisplay{y}')
-    expect(chapter.body).toContain('\\flabfrom{1}{3}Five\\flabto{1}{3} \\hyperref')
+    expect(chapter.body).toContain('\\flabfrom{1}{3}\\flabnumbered{flabtheorem}{Theorem}{Name}\\flabto{1}{3}')
+    expect(chapter.body).toContain('\\flabfrom{1}{4}Five\\flabto{1}{4} \\hyperref')
     expect(margin).toBe('\\flabnote{1}{why $x$?}')
     expect(end).toBe('')
   })

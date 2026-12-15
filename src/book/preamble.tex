@@ -64,6 +64,8 @@
   \ifinner\else\vadjust{\flab@save\flabposline{#1}{#2}{\@totalleftmargin}{\linewidth}}\fi
   \flab@save\flabposfrom{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
 \newcommand{\flabto}[2]{\flab@save\flabposto{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
+% Between the words of a passage: where its lines are, for a passage that a page break divides.
+\newcommand{\flabat}[2]{\flab@save\flabposat{#1}{#2}{.7\baselineskip}{.3\baselineskip}}
 % Before \flabdisplay: the whole formula is (part of) a passage.
 \newcommand{\flabmarkdisplay}[2]{\g@addto@macro\flab@displaymarks{\do{#1}{#2}}}
 \gdef\flab@displaymarks{}
@@ -81,6 +83,13 @@
     \@tempcnta=\numexpr\expandafter\expandafter\expandafter\@car\csname flab@from@#1-#2\endcsname\@nil\relax
     \@whilenum\@tempcnta<#3 \do{\advance\@tempcnta\@ne\edef\x{{\the\@tempcnta}}\expandafter\flab@onpage\x{#1}{#2}}%
   \fi}
+% The highest and the lowest point of a piece on each page. What else is there, such as a figure
+% at the top of the page or the space below a box, is not part of the passage.
+\newcommand{\flabposat}[7]{%
+  \flab@extreme{hi@#1-#2@#3}{>}{#5+#6}\flab@extreme{lo@#1-#2@#3}{<}{#5-#7}}
+\newcommand{\flab@extreme}[3]{%
+  \ifcsname flab@#1\endcsname\else\expandafter\xdef\csname flab@#1\endcsname{\the\dimexpr#3}\fi
+  \ifdim\dimexpr#3#2\csname flab@#1\endcsname\relax\expandafter\xdef\csname flab@#1\endcsname{\the\dimexpr#3}\fi}
 
 % Lengths of the page, from its lower left corner.
 \newcommand{\flab@left}{\flabmargin}
@@ -108,7 +117,8 @@
     \flab@rect{\flab@xa-1pt}{\flab@ya-\flab@da}{\flab@xb+1pt}{\flab@ya+\flab@ha}%
   \else
     % The first line, the last line, and what is between them on this page.
-    \edef\flab@from{\the\flab@top}\edef\flab@to{\the\flab@bottom}%
+    \edef\flab@from{\ifcsname flab@hi@#1-#2@\flab@page\endcsname\csname flab@hi@#1-#2@\flab@page\endcsname\else\the\flab@bottom\fi}%
+    \edef\flab@to{\ifcsname flab@lo@#1-#2@\flab@page\endcsname\csname flab@lo@#1-#2@\flab@page\endcsname\else\the\flab@top\fi}%
     \ifnum\flab@pa=\flab@page\relax
       \flab@rect{\flab@xa-1pt}{\flab@ya-\flab@da}{\flab@xr}{\flab@ya+\flab@ha}%
       \edef\flab@from{\the\dimexpr\flab@ya-\flab@da}\fi

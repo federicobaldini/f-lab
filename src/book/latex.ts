@@ -253,11 +253,13 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
     return `\\flabto{${p.id}}{${pieces.get(p.id)}}`
   }
   const closeAll = () => [...open].map(closeMark).join('')
+  /** Between words: the book needs to know on which lines a passage stands when a page ends inside it. */
+  const here = () => [...open].map((p) => `\\flabat{${p.id}}{${pieces.get(p.id)}}`).join('')
   const isIn = (p: Passage, length: number) => p.start < text.length + length && p.end > text.length
   /** One indivisible thing of the page, with the marks that start or end at it. */
-  function atom(site: string, tex: string): string {
+  function atom(site: string, tex: string, isText = false): string {
     const length = squeeze(site).length
-    if (!length) return tex
+    if (!length) return tex + (tex && isText ? here() : '')
     let before = ''
     for (const p of active)
       if (!open.has(p) && isIn(p, length)) {
@@ -265,7 +267,8 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
         open.add(p)
       }
     text += squeeze(site)
-    return before + tex + [...open].filter((p) => p.end <= text.length).map(closeMark).join('')
+    const at = here()
+    return before + (at && isText ? tex.replace(/[ \n]+/g, (space) => space + at) : tex) + [...open].filter((p) => p.end <= text.length).map(closeMark).join('')
   }
   function words(content: string): string {
     const from = text.length
@@ -278,7 +281,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
     let out = ''
     let run = ''
     const flush = () => {
-      out += atom(run, escapeText(run))
+      out += atom(run, escapeText(run), true)
       run = ''
     }
     for (const c of content) {
@@ -314,7 +317,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
           out += words(t.content)
           break
         case 'softbreak':
-          out += '\n'
+          out += `\n${here()}`
           break
         case 'hardbreak':
           out += '\\newline\n'
@@ -374,7 +377,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
   /** The argument of a heading command. Marks stay out of the table of contents and the page heads. */
   function headingTex(children: readonly Token[] | null): string {
     const tex = inline(children)
-    const plain = bookmarked(tex.replace(/\\flab(?:from|to)\{\d+\}\{\d+\}/g, ''), plainInline(children))
+    const plain = bookmarked(tex.replace(/\\flab(?:from|to|at)\{\d+\}\{\d+\}/g, ''), plainInline(children))
     return tex.includes('\\flabfrom') ? `[{${plain}}]{${tex}}` : `{${plain}}`
   }
 
@@ -486,13 +489,16 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
   function environment(kind: keyof typeof ENVIRONMENTS, t: Token): Block | null {
     const { label: title, numbered } = ENVIRONMENTS[kind]
     const name = t.info.trim().slice(kind.length).trim()
-    // The site shows "Theorem 5 (Fermat)." here; names carry no marks.
+    // The site shows "Theorem 5 (Fermat)." here. A passage that touches this heading marks all of it.
     if (numbered) boxes++
+    const before = text.length
     text += squeeze(`${title}${numbered ? boxes : ''}${name ? '(' : ''}`)
     active = []
     const nameTex = name ? inline(md.parseInline(name, {})[0]?.children ?? null) : ''
     active = passages
     text += `${name ? ')' : ''}${kind === 'solution' ? '' : '.'}`
+    const marks = active.filter((p) => p.start < text.length && p.end > before).map(piece)
+    const headed = (tex: string) => marks.map((m) => `\\flabfrom${m}`).join('') + tex + marks.map((m) => `\\flabto${m}`).join('')
     const anchor = name ? label(`${kind}-${slugify(name)}`) : ''
     // Labels are numbered in source order, so a solution finds the exercise before it.
     if (kind === 'exercise') exercises++
@@ -502,7 +508,7 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
 
     if (kind === 'solution') {
       const head = own ? `Exercise~\\ref{${options.id}:solved-${own}}` : 'Solution'
-      solutions.push(`\\flabsolution{${head}${nameTex ? ` (${nameTex})` : ''}}${anchor} ${content}`)
+      solutions.push(`\\flabsolution{${headed(`${head}${nameTex ? ` (${nameTex})` : ''}`)}}${anchor} ${content}`)
       return null
     }
     const colour = BOX_COLOUR[kind]
@@ -510,13 +516,13 @@ export function chapterTex(md: MarkdownExit, source: string, options: ChapterOpt
       // A proof that opens with a list or a formula needs its heading on a line of its own.
       const lead = body[0]?.kind === 'text' ? '' : '\\leavevmode\n'
       const env = kind === 'proof' ? 'proof' : 'flabderivation'
-      return { kind: 'other', tex: `\\begin{${env}}[{${title}${nameTex ? ` (${nameTex})` : ''}}]${anchor}${lead}\n${content}\n\\end{${env}}` }
+      return { kind: 'other', tex: `\\begin{${env}}[{${headed(`${title}${nameTex ? ` (${nameTex})` : ''}`)}}]${anchor}${lead}\n${content}\n\\end{${env}}` }
     }
     const mark = kind === 'exercise' ? label(`solved-${own}`) : ''
     const style = ITALIC.has(kind) ? '\\itshape' : ''
     return {
       kind: 'other',
-      tex: `\\begin{flabbox}{${colour}}\n${numbered ? '\\flabnumbered' : '\\flabplain'}{${colour}}{${title}}{${nameTex}}${anchor}${mark}${style}%\n${content}\n\\end{flabbox}`,
+      tex: `\\begin{flabbox}{${colour}}\n${headed(`${numbered ? '\\flabnumbered' : '\\flabplain'}{${colour}}{${title}}{${nameTex}}`)}${anchor}${mark}${style}%\n${content}\n\\end{flabbox}`,
     }
   }
 
