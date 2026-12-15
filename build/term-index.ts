@@ -9,11 +9,11 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
-import { createMarkdownExit, type MarkdownExit, type Token } from 'markdown-exit'
+import type { MarkdownExit, Token } from 'markdown-exit'
 import type { Plugin } from 'vite'
 import { MATH, queryProblem } from '../src/glossary/text'
 import type { IndexedBlock, IndexedTerm, Rich, TermIndex } from '../src/glossary/types'
-import { ENVIRONMENTS, setupMarkdown, slugify } from './markdown'
+import { createParser, ENVIRONMENTS, slugify } from './markdown'
 
 /** Boxes whose bold text is the term being defined. */
 const DEFINING = new Set(['definition', 'model', 'assumption'])
@@ -21,12 +21,6 @@ const DEFINING = new Set(['definition', 'model', 'assumption'])
 const UNNAMED = new Set(['proof', 'solution', 'derivation'])
 /** Longer bold text is an emphasised sentence, not a term. */
 const MAX_TERM_WORDS = 4
-
-export function createParser(): MarkdownExit {
-  const md = createMarkdownExit({ html: true, typographer: true, linkify: false })
-  setupMarkdown(md)
-  return md
-}
 
 /** Prose of inline tokens, with formulas set aside. */
 function rich(children: Token[] | null): Rich {

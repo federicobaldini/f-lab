@@ -8,7 +8,7 @@
  * - Site-relative links (`[text](/math/…)`) render as `<RouterLink>`.
  */
 import katex from 'katex'
-import type { MarkdownExit } from 'markdown-exit'
+import { createMarkdownExit, type MarkdownExit } from 'markdown-exit'
 import anchor from 'markdown-it-anchor'
 import container from 'markdown-it-container'
 import texmath from 'markdown-it-texmath'
@@ -132,4 +132,11 @@ export function setupMarkdown(md: MarkdownExit): void {
       },
     })
   }
+}
+
+/** A parser configured as for the site, for code that reads the tokens instead of the HTML. */
+export function createParser(): MarkdownExit {
+  const md = createMarkdownExit({ html: true, typographer: true, linkify: false })
+  setupMarkdown(md)
+  return md
 }

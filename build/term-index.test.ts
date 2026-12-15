@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MATH } from '../src/glossary/text'
-import { buildTermIndex, createParser, indexModule } from './term-index'
+import { createParser } from './markdown'
+import { buildTermIndex, indexModule } from './term-index'
 
 const source = `<script setup>
 import Fig from './components/Fig.vue'
